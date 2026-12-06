@@ -27,8 +27,7 @@ type checkKind struct {
 }
 
 var checkKinds = map[string]checkKind{
-	"creds":        {"try a device's default or given credentials", runCredsCheck, credTypes},
-	"logo-recover": {"recover Siemens LOGO! 8 access-control accounts over TCP/10005 (CVE-2019-10920)", runLOGORecover, func() []completionItem { return nil }},
+	"creds": {"try a device's default or given credentials", runCredsCheck, credTypes},
 }
 
 // credTarget is one device family "nyxr check creds" can test, over whatever
