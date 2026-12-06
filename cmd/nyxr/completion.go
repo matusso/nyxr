@@ -4,6 +4,8 @@ import (
 	"embed"
 	"fmt"
 	"io"
+	"maps"
+	"slices"
 	"strings"
 	"text/template"
 
@@ -22,8 +24,15 @@ type completionItem struct {
 	Name, Description string
 }
 
+// completionCheck is one "nyxr check" kind with its target types.
+type completionCheck struct {
+	Name, Description string
+	Types             []completionItem
+}
+
 type completionData struct {
 	Profiles []completionItem
+	Checks   []completionCheck
 	PortSets []string
 }
 
@@ -71,6 +80,10 @@ func runCompletion(args []string, out io.Writer) error {
 		if p.Availability == config.StatusAvailable {
 			data.Profiles = append(data.Profiles, completionItem{p.Name, p.Description})
 		}
+	}
+	for _, name := range slices.Sorted(maps.Keys(checkKinds)) {
+		k := checkKinds[name]
+		data.Checks = append(data.Checks, completionCheck{name, k.description, k.types()})
 	}
 	return tmpl.Execute(out, data)
 }

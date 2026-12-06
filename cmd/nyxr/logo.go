@@ -2,109 +2,29 @@ package main
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
-	"flag"
 	"fmt"
 	"hash/crc32"
 	"io"
 	"math/rand/v2"
-	"net"
 	"net/http"
 	"net/netip"
 	"strconv"
 	"strings"
 	"time"
-
-	"github.com/matusso/nyxr/internal/config"
 )
 
-// runLogo drives Siemens LOGO! 8 active checks. Unlike scan and listen, which
-// only read, "logo login" submits credentials over the device's own web API,
-// so it is gated behind an explicit --allow-targets scope. It speaks the
-// LOGO!Soft UAM challenge/response (UAMCHAL then UAMLOGIN) in the clear; when
-// a device negotiates an encrypted channel the plaintext challenge is refused
-// and the check reports that rather than guessing crypto.
-func runLogo(args []string, out io.Writer) error {
-	if len(args) == 0 || args[0] != "login" {
-		return errors.New(`logo requires the login subcommand: nyxr logo login --allow-targets CIDR [flags] TARGET`)
-	}
-	fs := flag.NewFlagSet("logo login", flag.ContinueOnError)
-	fs.SetOutput(io.Discard)
-	allow := fs.String("allow-targets", "", "authorized IP/CIDR scope (required)")
-	port := fs.Uint("port", 80, "LOGO! web server port")
-	username := fs.String("username", "Web User", "LOGO! web account name")
-	var passwords multiFlag
-	fs.Var(&passwords, "password", "password to try (repeatable); defaults to the known LOGO! defaults")
-	jsonOut := fs.Bool("json", false, "machine-readable results")
-	timeout := fs.Duration("timeout", 8*time.Second, "per-request timeout")
-	if err := fs.Parse(args[1:]); err != nil {
-		return err
-	}
-	if *allow == "" || fs.NArg() != 1 {
-		return errors.New("logo login requires --allow-targets and exactly one TARGET")
-	}
-	if *port == 0 || *port > 65535 {
-		return errors.New("invalid --port")
-	}
-	target, err := netip.ParseAddr(fs.Arg(0))
-	if err != nil {
-		return fmt.Errorf("TARGET must be an IP address: %w", err)
-	}
-	scope, err := config.ParseAllowTargets([]string{*allow})
-	if err != nil {
-		return err
-	}
-	if !inScope(target, scope) {
-		return fmt.Errorf("TARGET %s is outside --allow-targets", target)
-	}
-	if len(passwords) == 0 {
-		passwords = defaultLOGOPasswords
-	}
-	if len(passwords) > 64 {
-		return errors.New("refusing more than 64 passwords: this is a default-credential check, not a brute-force tool")
-	}
-
-	base := fmt.Sprintf("http://%s", net.JoinHostPort(target.String(), strconv.Itoa(int(*port))))
-	client := &http.Client{Timeout: *timeout}
-	ctx := context.Background()
-	var results []logoResult
-	for _, pw := range passwords {
-		code, meaning, err := logoLogin(ctx, client, base, *username, pw)
-		r := logoResult{Password: pw, Code: code, Result: meaning}
-		if err != nil {
-			r.Result = "error: " + err.Error()
-		}
-		results = append(results, r)
-		if code == logoOK || code == logoWebDisabled {
-			// A success needs no further guesses; a disabled web server
-			// refuses every password, so stop rather than hammer it.
-			break
-		}
-		time.Sleep(250 * time.Millisecond) // gentle on the controller
-	}
-
-	if *jsonOut {
-		enc := json.NewEncoder(out)
-		enc.SetEscapeHTML(false)
-		return enc.Encode(results)
-	}
-	for _, r := range results {
-		fmt.Fprintf(out, "password %-12q -> %d %s\n", r.Password, r.Code, r.Result)
-	}
-	return nil
+// tryLOGO adapts one LOGO!Soft UAM login to "nyxr check creds": success
+// needs no further guesses, and a disabled web server refuses every password.
+func tryLOGO(ctx context.Context, addr netip.AddrPort, user, pw string, timeout time.Duration) (int, string, bool, error) {
+	code, meaning, err := logoLogin(ctx, &http.Client{Timeout: timeout}, "http://"+addr.String(), user, pw)
+	return code, meaning, code == logoOK || code == logoWebDisabled, err
 }
 
 // defaultLOGOPasswords are the credentials left in place most often: an empty
 // password and the string LOGO! ships in its own tutorials. There is no single
 // factory default; the password is set in LOGO!Soft Comfort.
-var defaultLOGOPasswords = multiFlag{"", "LOGO"}
-
-type logoResult struct {
-	Password string `json:"password"`
-	Code     int    `json:"code"`
-	Result   string `json:"result"`
-}
+var defaultLOGOPasswords = []string{"", "LOGO"}
 
 // LOGO! UAM result codes, from the device's own pagecommon.js.
 const (
@@ -194,22 +114,4 @@ func logoAJAX(ctx context.Context, client *http.Client, base, fn, param, hint st
 		return nil, fmt.Errorf("HTTP %d from /AJAX", resp.StatusCode)
 	}
 	return io.ReadAll(io.LimitReader(resp.Body, 4096))
-}
-
-func inScope(a netip.Addr, scope []netip.Prefix) bool {
-	for _, p := range scope {
-		if p.Contains(a) {
-			return true
-		}
-	}
-	return false
-}
-
-// multiFlag collects a repeated string flag; it also carries the defaults.
-type multiFlag []string
-
-func (m *multiFlag) String() string { return strings.Join(*m, ",") }
-func (m *multiFlag) Set(v string) error {
-	*m = append(*m, v)
-	return nil
 }

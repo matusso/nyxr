@@ -168,13 +168,15 @@ devices you are allowed to test, ideally outside production hours.
 
 ### Active login check
 
-`nyxr logo login` is **active**, not part of `ot-safe` or any scan: it submits
-credentials to the module's own web API, so it is gated behind an explicit
-`--allow-targets` scope and a single positional target.
+`nyxr check creds --target-type siemens-logo` is **active**, not part of
+`ot-safe` or any scan: it submits credentials to the module's own web API, so
+it is gated behind an explicit `--allow-targets` scope and a single positional
+target. `nyxr check` groups such active checks; `creds` is the
+default-credential check and `--target-type` picks the device family.
 
 ```sh
-nyxr logo login --allow-targets 192.0.2.10/32 192.0.2.10            # the known defaults
-nyxr logo login --allow-targets 192.0.2.10/32 --password hunter2 --json 192.0.2.10
+nyxr check creds --target-type siemens-logo --allow-targets 192.0.2.10/32 192.0.2.10   # the known defaults
+nyxr check creds --target-type siemens-logo --allow-targets 192.0.2.10/32 --password hunter2 --json 192.0.2.10
 ```
 
 It speaks the LOGO!Soft UAM challenge/response over HTTP (`UAMCHAL` then
