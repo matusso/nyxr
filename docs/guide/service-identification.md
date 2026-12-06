@@ -116,11 +116,11 @@ Unrecognized or absent responses produce `fingerprint: "unknown"` with the raw
 bytes retained, so they can seed future signatures.
 
 All probes are unauthenticated, read-only handshakes. `ot-safe` permits only
-the Modbus, EtherNet/IP, S7 and OPC UA identity reads; see
+the Modbus, EtherNet/IP, S7, OPC UA and LOGO!Soft (`logo`, TCP/10005) reads; see
 [OT and IoT](ot-and-iot.md#industrial-identity-probes).
 
 Available probes for `--service-probes`: `banner`, `ssh`, `tls`, `http`, `dns`,
-`socks`, `modbus`, `ethernetip`, `s7`, `opcua`, `database`, `nmap`, `smb`,
+`socks`, `modbus`, `ethernetip`, `s7`, `opcua`, `logo`, `database`, `nmap`, `smb`,
 `rdp`, `msrpc`, `ldap`, `kerberos`, `nfs`.
 
 The `smb`, `rdp`, `msrpc`, `ldap` and `kerberos` probes identify the services

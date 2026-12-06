@@ -52,6 +52,8 @@ func (e *Engine) executeProbe(ctx context.Context, t Target, name string, redisH
 		machine = probeFunc(e.probeEtherNetIP)
 	case ProbeS7:
 		machine = probeFunc(e.probeS7)
+	case ProbeLOGO:
+		machine = probeFunc(e.probeLOGO)
 	case ProbeOPCUA:
 		machine = probeFunc(e.probeOPCUA)
 	case ProbeDatabase:

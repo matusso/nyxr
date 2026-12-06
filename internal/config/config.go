@@ -428,8 +428,8 @@ func (n TargetNames) add(name string, a netip.Addr) {
 }
 
 // otSafePorts are reviewed identity-read ports: HTTP(S), S7 (102), Modbus
-// (502), OPC UA (4840) and EtherNet/IP (44818).
-var otSafePorts = map[uint16]bool{80: true, 102: true, 443: true, 502: true, 4840: true, 44818: true}
+// (502), OPC UA (4840), EtherNet/IP (44818) and LOGO!Soft (10005).
+var otSafePorts = map[uint16]bool{80: true, 102: true, 443: true, 502: true, 4840: true, 10005: true, 44818: true}
 
 // ParseTargets accepts addresses, CIDRs, inclusive address ranges, and DNS
 // names. Large ranges are refused before scan tasks are generated.

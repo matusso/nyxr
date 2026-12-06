@@ -8,6 +8,7 @@ only classifies a device when independent signals agree.
 - [The `ot-safe` profile](#the-ot-safe-profile)
 - [Industrial identity probes](#industrial-identity-probes)
 - [Siemens S7](#siemens-s7)
+- [Siemens LOGO! 8](#siemens-logo-8)
 - [OPC UA](#opc-ua)
 - [BACnet](#bacnet)
 - [Device fingerprinting](#device-fingerprinting)
@@ -62,8 +63,9 @@ and read-only behavior:
 
 - **Scope.** They run only on ports the operator lists, against addresses
   inside `--allow-targets`, after discovery has finished.
-- **Rate.** S7 opens at most two connections per port (one per rack/slot
-  attempt) and OPC UA one. Both count against the 1–5 connections per second
+- **Rate.** S7 opens at most six connections per port (one per TSAP
+  attempt, and only while the peer answers COTP but refuses the TSAP) and
+  OPC UA one. Both count against the 1–5 connections per second
   and four-worker caps; S7 has a 4-second and OPC UA a 5-second budget per
   connection.
 - **Read-only.** S7 sends only a connection request, Setup Communication and
@@ -83,8 +85,12 @@ The S7 probe speaks S7comm over ISO-on-TCP
 ([RFC 1006](https://www.rfc-editor.org/rfc/rfc1006)):
 
 1. COTP connection request to rack 0, slot 2 (S7-300/400). If the CPU answers
-   at the COTP layer but refuses that TSAP, one more connection tries slot 1
-   (S7-1200/1500). A peer that does not speak COTP gets no second attempt.
+   at the COTP layer but refuses that TSAP, the next connection tries slot 1
+   (S7-1200/1500), then the TSAPs of small controllers: LOGO! 0BA7/0BA8
+   (`1000/2000`, `0100/0200`), S7-200 with CP243 (`1000/1001`) and
+   S7-200 SMART (`1000/0300`). A peer that does not speak COTP gets no second
+   attempt, and once a TSAP accepts Setup Communication no further TSAP is
+   tried.
 2. Setup Communication, which negotiates the PDU size.
 3. Read SZL 0x0011 (module identification) and 0x001C (component
    identification), index 0.
@@ -94,13 +100,101 @@ The S7 probe speaks S7comm over ISO-on-TCP
 | `s7.module`, `s7.hardware` | SZL 0x0011 order numbers (MLFB) of the module and hardware |
 | `s7.firmware` | SZL 0x0011 firmware version, for example `V2.9.4` |
 | `s7.system_name`, `s7.module_name`, `s7.plant_id`, `s7.serial`, `s7.module_type`, `s7.memory_serial`, `s7.location` | SZL 0x001C component identification |
-| `s7.rack`, `s7.slot`, `s7.pdu_size` | The TSAP that accepted the connection and the negotiated PDU size |
+| `s7.tsap`, `s7.rack`, `s7.slot`, `s7.pdu_size` | The local/remote TSAP pair that accepted the connection, its rack and slot (rack/slot addressing only) and the negotiated PDU size |
+| `s7.family` | `LOGO!`, `S7-200` or `S7-200 SMART` when a small-controller TSAP accepted |
 | `s7.partial` | Why a list was refused, malformed or fragmented |
 
 `product` is the module type name, or the order number when there is none.
 `version` is the firmware version. A field the CPU does not send is left
 out, never filled with a default. Further SZL fragments are not requested;
 `s7.partial` says when the CPU had more.
+
+LOGO! and S7-200 devices serve no SZL identity lists. A LOGO! 8 accepts
+S7comm on the ordinary slot-2 TSAP and simply refuses the SZL reads, which
+leaves the S7 probe unable to tell it from any other SZL-refusing CPU; it is
+identified instead by its web application (see [Siemens LOGO! 8](#siemens-logo-8)).
+As a fallback, when one of the LOGO!/S7-200 configuration TSAPs is the one
+that accepts Setup Communication and the SZL reads are refused or dropped,
+`product` is `Siemens <family>` at confidence 70, inferred from the accepting
+TSAP rather than read from the device.
+
+## Siemens LOGO! 8
+
+The LOGO! 8 base module serves its web application from an embedded CNIX HTTP
+server. When the HTTP probe sees a `CNIX HTTP Server` banner, one read-only
+`GET /logo_login.shtm` confirms the module from the LOGO! application's own
+markers (`logo_public_key`, `logo_login`, `Logo_Hardware`,
+`logo_current_password`); at least two must appear, so a non-Siemens CNIX
+device is not mislabelled.
+
+| Attribute | Meaning |
+| --- | --- |
+| `logo.web` | The CNIX server banner that triggered validation |
+| `logo.mgmt_port` | `10005/tcp`, the S7/LOGO!Soft Comfort management interface |
+| `logo.advisory` | The [SSA-542701](https://cert-portal.siemens.com/productcert/pdf/ssa-542701.pdf) exposure of TCP/10005 before firmware V8.3 |
+| `logo.confidence` | Planner confidence in the LOGO! match |
+
+`product` is `Siemens LOGO! 8`. The web validator reads only: it sends no
+credentials and sends nothing to port 10005 — the `logo.mgmt_port` note is
+recorded from the open port alone; the separate `logo` probe below is what
+tests TCP/10005. Firmware and password-protected details
+live behind the device's RSA-encrypted login and are out of scope. The web
+server reports no firmware version before login, so `logo.advisory` flags
+TCP/10005 as *potential* exposure; confirm the firmware against V8.3 to
+judge whether [CVE-2019-10919](https://nvd.nist.gov/vuln/detail/CVE-2019-10919)
+and [CVE-2019-10920](https://nvd.nist.gov/vuln/detail/CVE-2019-10920) apply.
+
+### LOGO!Soft GetProfile check (TCP/10005)
+
+The `logo` probe, enabled in `ot-safe`, performs the same detection as SySS's
+`slig.nse`: one connection to TCP/10005 sends the 28-byte LOGO!Soft
+`GetProfile` frame. A module before firmware V8.3 answers without
+authentication with a 144-byte reply (`0x4b` header plus the 3DES-encrypted
+user/password table), which is
+[CVE-2019-10919](https://nvd.nist.gov/vuln/detail/CVE-2019-10919).
+
+| Attribute | Meaning |
+| --- | --- |
+| `logo.vulnerability` | `CVE-2019-10919` when the table was returned |
+| `logo.disclosure` | What was returned and that it was not decrypted |
+| `logo.advisory` | SSA-542701 remediation: firmware V8.3+, block TCP/10005 |
+
+Unlike `slig.nse`, Nyxr does not decrypt the table or print passwords, and
+keeps only the 16-byte reply header as evidence. It does not send
+`GetPrgHead`, whose program-protection fields are also inside the encrypted
+payload. The frame is the one LOGO!Soft Comfort itself sends, but SSA-542701
+also notes that malformed TCP/10005 traffic can crash a module, so scan only
+devices you are allowed to test, ideally outside production hours.
+
+### Active login check
+
+`nyxr logo login` is **active**, not part of `ot-safe` or any scan: it submits
+credentials to the module's own web API, so it is gated behind an explicit
+`--allow-targets` scope and a single positional target.
+
+```sh
+nyxr logo login --allow-targets 192.0.2.10/32 192.0.2.10            # the known defaults
+nyxr logo login --allow-targets 192.0.2.10/32 --password hunter2 --json 192.0.2.10
+```
+
+It speaks the LOGO!Soft UAM challenge/response over HTTP (`UAMCHAL` then
+`UAMLOGIN`): a CRC-32 password token mixed with the server's session key, the
+same computation LOGO!Soft Comfort's `login.js` performs. It reports the
+device's own result code:
+
+| Code | Meaning |
+| --- | --- |
+| `700` | success (the session is immediately logged out again) |
+| `702` | wrong password |
+| `707` | web/remote access is disabled on the device — no password can succeed |
+
+With no `--password`, it tries only the credentials left in place most often
+(an empty password and `LOGO`); there is no single factory default. It stops
+on the first success or on `707`, waits between attempts, and refuses more than
+64 passwords — it is a default-credential check, not a brute-force tool. Only
+the plaintext channel is implemented; a module configured for an encrypted
+channel answers the challenge differently and the check says so rather than
+guessing crypto.
 
 ## OPC UA
 
