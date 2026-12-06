@@ -107,7 +107,7 @@ nyxr history --unknown --json                      # unrecognized responses, for
 | `--diff NAME` | Explain what changed on a network: compare the last two finished scans with this name, read from the network's database when it has one |
 | `--diff BEFORE,AFTER` | Explain what changed between two scan IDs; see [Compare two scans](#compare-two-scans) |
 | `--topology` | Show imported LLDP neighbors and their current identity links |
-| `--import-pcap FILE` | Import passive IP and LLDP observations |
+| `--import-pcap FILE` | Import passive observations and link-layer neighbors; see [Passive discovery](passive-discovery.md) |
 | `--import-identifiers FILE` | Import scoped Kubernetes/cloud inventory IDs |
 | `--kube-api URL` | Collect Kubernetes node UIDs and IP addresses; requires `--kube-token-file` and `--kube-cluster-scope`, with optional `--kube-ca-file` |
 | `--cloud-provider aws\|azure\|gcp` | Collect read-only VM addresses for one account/subscription/project; requires `--cloud-scope` and `--cloud-credentials-file` (and `--cloud-region` for AWS). See [asset identity](asset-identity.md#cloud-inventory) |
