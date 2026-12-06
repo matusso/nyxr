@@ -67,13 +67,13 @@ profile     ot-safe
 targets     1 (192.0.2.10)
 allow       192.0.2.0/24
 protocols   tcp
-ports       80,102,443,502,4840,44818
+ports       80,102,443,502,4840,10005,44818
 timeout     3s
 rate        5/s
 workers     4
 tcp-mode    connect
-tasks       6
-service     modbus, ethernetip, s7, opcua (fallback none)
+tasks       7
+service     modbus, ethernetip, s7, opcua, logo (fallback none)
 svc-timeout 5s, 4 workers, 5/s
 db          ~/.nyxr/nyxr.db
 fingerprint enabled

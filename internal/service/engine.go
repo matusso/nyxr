@@ -30,6 +30,7 @@ const (
 	ProbeEtherNetIP = "ethernetip" // ListIdentity encapsulation request
 	ProbeS7         = "s7"         // S7comm setup and read-only SZL module/component identity
 	ProbeOPCUA      = "opcua"      // OPC UA Hello and sessionless GetEndpoints discovery
+	ProbeLOGO       = "logo"       // LOGO!Soft GetProfile on TCP/10005; flags CVE-2019-10919 without decrypting the reply
 	ProbeNmap       = "nmap"       // match a connect banner against an imported nmap-service-probes database
 	ProbeDatabase   = "database"   // read-only SQL/NoSQL/graph/cache identity exchanges
 	ProbeSMB        = "smb"        // SMB2 negotiate plus an NTLM challenge read for host and OS identity
@@ -48,7 +49,7 @@ func UDPProbe(name string) bool { return name == ProbeQUIC || name == ProbeDTLS 
 
 // Names lists every probe in the order they are documented.
 func Names() []string {
-	return []string{ProbeBanner, ProbeSSH, ProbeTLS, ProbeHTTP, ProbeDNS, ProbeSOCKS, ProbeModbus, ProbeEtherNetIP, ProbeS7, ProbeOPCUA, ProbeNmap, ProbeDatabase, ProbeSMB, ProbeRDP, ProbeMSRPC, ProbeLDAP, ProbeKerberos, ProbeNFS, ProbeQUIC, ProbeDTLS, ProbeIKE}
+	return []string{ProbeBanner, ProbeSSH, ProbeTLS, ProbeHTTP, ProbeDNS, ProbeSOCKS, ProbeModbus, ProbeEtherNetIP, ProbeS7, ProbeOPCUA, ProbeLOGO, ProbeNmap, ProbeDatabase, ProbeSMB, ProbeRDP, ProbeMSRPC, ProbeLDAP, ProbeKerberos, ProbeNFS, ProbeQUIC, ProbeDTLS, ProbeIKE}
 }
 
 // Per-probe time budgets. Config.Timeout caps each of them.
@@ -62,6 +63,7 @@ var probeTimeouts = map[string]time.Duration{
 	ProbeEtherNetIP: 3 * time.Second,
 	ProbeS7:         4 * time.Second,
 	ProbeOPCUA:      5 * time.Second,
+	ProbeLOGO:       4 * time.Second,
 	ProbeDatabase:   4 * time.Second,
 	ProbeSMB:        5 * time.Second,
 	ProbeRDP:        5 * time.Second,

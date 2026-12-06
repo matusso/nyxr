@@ -20,16 +20,34 @@ import (
 
 const s7MaxRecords = 32
 
-// s7Endpoints are the rack/slot pairs tried, in order: S7-300/400 CPUs sit
-// in slot 2, S7-1200/1500 in slot 1. Each attempt is one connection.
-var s7Endpoints = []struct{ rack, slot byte }{{0, 2}, {0, 1}}
+// s7Endpoint is one local/remote TSAP pair. family names the device class
+// that conventionally listens on a non-rack/slot TSAP; it is empty for the
+// PG rack/slot addressing of S7-300/400/1200/1500 CPUs.
+type s7Endpoint struct {
+	local, remote uint16
+	family        string
+}
 
-func s7ConnectRequest(rack, slot byte) []byte {
+// s7Endpoints are tried in order, one connection each: S7-300/400 CPUs sit
+// in slot 2, S7-1200/1500 in slot 1. LOGO! 0BA7/0BA8 and the S7-200 family
+// only accept the TSAPs their configuration tools set up and serve no SZL
+// identity lists, so the accepting TSAP is what identifies them. TSAPs are
+// the defaults of python-snap7's Logo client and S7.Net's CPU types.
+var s7Endpoints = []s7Endpoint{
+	{0x0100, 0x0102, ""},
+	{0x0100, 0x0101, ""},
+	{0x1000, 0x2000, "LOGO!"},
+	{0x0100, 0x0200, "LOGO!"},
+	{0x1000, 0x1001, "S7-200"},
+	{0x1000, 0x0300, "S7-200 SMART"},
+}
+
+func s7ConnectRequest(local, remote uint16) []byte {
 	return []byte{
 		3, 0, 0, 22, // TPKT
 		17, 0xe0, 0, 0, 0, 1, 0, // COTP CR, class 0
-		0xc1, 2, 1, 0, // calling TSAP: PG/PC
-		0xc2, 2, 1, rack<<5 | slot, // called TSAP: rack and slot
+		0xc1, 2, byte(local >> 8), byte(local), // calling TSAP
+		0xc2, 2, byte(remote >> 8), byte(remote), // called TSAP
 		0xc0, 1, 10, // TPDU size 1024
 	}
 }
@@ -96,20 +114,20 @@ func (e *Engine) probeS7(ctx context.Context, t Target, o *observe.Observation) 
 		if ctx.Err() != nil {
 			return false
 		}
-		matched, connected := e.s7Identity(ctx, t, ep.rack, ep.slot, o)
-		if matched {
-			return true
-		}
-		if !connected {
-			return false // the port did not speak ISO-on-TCP; a second TSAP will not help
+		matched, retry := e.s7Identity(ctx, t, ep, o)
+		if matched || !retry {
+			// Either the port did not speak ISO-on-TCP, or a TSAP accepted
+			// Setup Communication: further TSAPs would only guess a family.
+			return matched
 		}
 	}
 	return false
 }
 
-// s7Identity runs one connection. connected reports that the peer answered
-// the COTP layer, which justifies trying another TSAP.
-func (e *Engine) s7Identity(ctx context.Context, t Target, rack, slot byte, o *observe.Observation) (matched, connected bool) {
+// s7Identity runs one connection. retry reports that the peer answered the
+// COTP layer but did not accept S7comm on this TSAP, which justifies trying
+// another one.
+func (e *Engine) s7Identity(ctx context.Context, t Target, ep s7Endpoint, o *observe.Observation) (matched, retry bool) {
 	ev := observe.Evidence{Probe: ProbeS7, Layer: "tcp", Started: time.Now().UTC()}
 	defer func() { o.Evidence = append(o.Evidence, ev) }()
 	timeout := e.timeout(ProbeS7)
@@ -124,9 +142,9 @@ func (e *Engine) s7Identity(ctx context.Context, t Target, rack, slot byte, o *o
 	defer stop()
 	fail := func(err error) (bool, bool) {
 		e.finish(&ev, rc, err)
-		return false, connected
+		return false, retry
 	}
-	if _, err := rc.Write(s7ConnectRequest(rack, slot)); err != nil {
+	if _, err := rc.Write(s7ConnectRequest(ep.local, ep.remote)); err != nil {
 		return fail(err)
 	}
 	cc, err := readTPKT(rc)
@@ -138,7 +156,7 @@ func (e *Engine) s7Identity(ctx context.Context, t Target, rack, slot byte, o *o
 	}
 	// Any well-formed COTP reply, including a disconnect for an unknown
 	// TSAP, shows an ISO-on-TCP peer worth one more rack/slot attempt.
-	connected = true
+	retry = true
 	if cc[1]&0xf0 != 0xd0 {
 		return fail(fmt.Errorf("COTP connection refused (TPDU %#02x)", cc[1]))
 	}
@@ -152,8 +170,14 @@ func (e *Engine) s7Identity(ctx context.Context, t Target, rack, slot byte, o *o
 	if setup.rosctr != 3 || setup.errorClass != 0 || setup.errorCode != 0 || len(setup.param) < 8 || setup.param[0] != 0xf0 {
 		return fail(fmt.Errorf("S7 setup refused (class %d code %d)", setup.errorClass, setup.errorCode))
 	}
-	attrs := map[string]string{"s7.rack": fmt.Sprint(rack), "s7.slot": fmt.Sprint(slot),
+	retry = false
+	attrs := map[string]string{"s7.tsap": fmt.Sprintf("%04x/%04x", ep.local, ep.remote),
 		"s7.pdu_size": fmt.Sprint(binary.BigEndian.Uint16(setup.param[6:]))}
+	if ep.family == "" {
+		attrs["s7.rack"], attrs["s7.slot"] = fmt.Sprint(ep.remote>>5&7), fmt.Sprint(ep.remote&0x1f)
+	} else {
+		attrs["s7.family"] = ep.family
+	}
 	var partial []string
 	for i, szl := range []uint16{0x0011, 0x001c} {
 		if ctx.Err() != nil {
@@ -164,6 +188,11 @@ func (e *Engine) s7Identity(ctx context.Context, t Target, rack, slot byte, o *o
 			return fail(err)
 		}
 		pdu, err := readS7(rc)
+		if err != nil && ep.family != "" {
+			// LOGO! and S7-200 may drop SZL reads; the accepted setup stands.
+			partial = append(partial, fmt.Sprintf("SZL %#04x: %v", szl, err))
+			break
+		}
 		if err != nil {
 			return fail(err)
 		}
@@ -183,9 +212,10 @@ func (e *Engine) s7Identity(ctx context.Context, t Target, rack, slot byte, o *o
 		applySZL(attrs, szl, records)
 	}
 	e.finish(&ev, rc, nil)
-	if attrs["s7.module"] == "" && attrs["s7.module_type"] == "" && attrs["s7.system_name"] == "" {
+	identified := attrs["s7.module"] != "" || attrs["s7.module_type"] != "" || attrs["s7.system_name"] != ""
+	if !identified && ep.family == "" {
 		ev.Error = strings.Join(partial, "; ")
-		return false, true
+		return false, false
 	}
 	if len(partial) > 0 {
 		attrs["s7.partial"] = strings.Join(partial, "; ")
@@ -199,6 +229,11 @@ func (e *Engine) s7Identity(ctx context.Context, t Target, rack, slot byte, o *o
 	o.Version = strings.TrimPrefix(attrs["s7.firmware"], "V")
 	o.Confidence, o.Probe = 100, ProbeS7
 	o.Reason = "validated S7comm Setup Communication and SZL identity response"
+	if !identified {
+		// No identity list: the family is inferred from the accepting TSAP only.
+		o.Product, o.Confidence = "Siemens "+ep.family, 70
+		o.Reason = "S7comm Setup Communication accepted on the " + ep.family + " TSAP; no SZL identity served"
+	}
 	ev.Matched = ProbeS7
 	return true, true
 }

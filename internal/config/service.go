@@ -267,7 +267,7 @@ func (s Service) ValidateFor(cfg Config) error {
 // otSafeProbes are the identity reads reviewed for ot-safe: each is a
 // bounded, documented read-only exchange with no writes, mode changes,
 // sessions or credentials.
-var otSafeProbes = []string{service.ProbeModbus, service.ProbeEtherNetIP, service.ProbeS7, service.ProbeOPCUA}
+var otSafeProbes = []string{service.ProbeModbus, service.ProbeEtherNetIP, service.ProbeS7, service.ProbeOPCUA, service.ProbeLOGO}
 
 // tlsProfileList parses alternative ClientHello profiles: a comma list,
 // "all", or "none"/empty for the default ClientHello only.

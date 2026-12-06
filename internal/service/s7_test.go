@@ -18,11 +18,14 @@ import (
 // s7Sim is an S7-1500-like CPU simulator. It accepts only the messages the
 // probe is allowed to send and records every byte it received.
 type s7Sim struct {
-	slot        byte // accepted slot
-	refuse001C  bool // return "object does not exist" for SZL 0x001C
-	noFirmware  bool // omit the firmware record of SZL 0x0011
-	truncateSZL bool // close in the middle of the first SZL response
-	moreData    bool // announce a further fragment for SZL 0x0011
+	slot        byte   // accepted slot
+	tsap        uint16 // when set, the only accepted called TSAP (LOGO!-like)
+	noSZL       bool   // refuse every SZL read, as LOGO! does
+	dropSZL     bool   // close the connection on the first SZL read
+	refuse001C  bool   // return "object does not exist" for SZL 0x001C
+	noFirmware  bool   // omit the firmware record of SZL 0x0011
+	truncateSZL bool   // close in the middle of the first SZL response
+	moreData    bool   // announce a further fragment for SZL 0x0011
 	mu          sync.Mutex
 	received    [][]byte // per connection
 	violation   string
@@ -72,7 +75,7 @@ func (s *s7Sim) szlResponse(ref, id uint16) []byte {
 	if id == 0x0011 && s.moreData {
 		last = 1
 	}
-	if id == 0x001c && s.refuse001C {
+	if (id == 0x001c && s.refuse001C) || s.noSZL {
 		data = []byte{0x0a, 0, 0, 0} // object does not exist
 	}
 	param := []byte{0, 1, 0x12, 8, 0x12, 0x84, 1, 1, 0, last, 0, 0}
@@ -121,7 +124,7 @@ func (s *s7Sim) serve(c net.Conn) {
 		s.fail("unexpected COTP request")
 		return
 	}
-	if cr[14] != s.slot {
+	if (s.tsap == 0 && cr[14] != s.slot) || (s.tsap != 0 && binary.BigEndian.Uint16(cr[13:]) != s.tsap) {
 		// Record before refusing: the probe dials the next slot as soon as
 		// it sees the disconnect, and connections must be logged in order.
 		recordNow()
@@ -143,6 +146,9 @@ func (s *s7Sim) serve(c net.Conn) {
 		// Only userdata, CPU functions, read SZL (group 4, subfunction 1).
 		if len(req) != 29 || req[4] != 7 || req[17] != 0x11 || req[18] != 0x44 || req[19] != 1 {
 			s.fail("non-SZL request")
+			return
+		}
+		if s.dropSZL {
 			return
 		}
 		resp := s.szlResponse(binary.BigEndian.Uint16(req[7:]), binary.BigEndian.Uint16(req[25:]))
@@ -201,7 +207,7 @@ func TestS7IdentityRead(t *testing.T) {
 		t.Error("a field the CPU did not send must stay absent")
 	}
 	checkAudit(t, o, &sim.mu, &sim.received)
-	wantRequest := append(append(append(s7ConnectRequest(0, 2), s7SetupRequest...), s7ReadSZL(2, 0x11, 0)...), s7ReadSZL(3, 0x1c, 0)...)
+	wantRequest := append(append(append(s7ConnectRequest(0x0100, 0x0102), s7SetupRequest...), s7ReadSZL(2, 0x11, 0)...), s7ReadSZL(3, 0x1c, 0)...)
 	if !bytes.Equal(o.Evidence[0].Request, wantRequest) || o.Evidence[0].Matched != ProbeS7 {
 		t.Fatalf("transmitted bytes are not exactly the documented read-only exchange: %x", o.Evidence[0].Request)
 	}
@@ -287,5 +293,29 @@ func TestS7SnapServerResponses(t *testing.T) {
 	data1c[3] = byte(len(data1c) - 4)
 	if _, _, err := parseSZL(s7PDU{rosctr: 7, param: param, data: data1c}, 0x001c); err == nil {
 		t.Fatal("a list without a record size must be refused, not guessed")
+	}
+}
+
+func TestS7LogoIdentifiedByTSAP(t *testing.T) {
+	for _, sim := range []*s7Sim{{tsap: 0x2000, noSZL: true}, {tsap: 0x0200, dropSZL: true}} {
+		o := identityEngine(t, ProbeS7, sim.serve).Interrogate(context.Background(), s7Target)
+		if sim.violation != "" {
+			t.Fatal(sim.violation)
+		}
+		if o.Service != ProbeS7 || o.Product != "Siemens LOGO!" || o.Confidence != 70 || o.Attributes["s7.family"] != "LOGO!" ||
+			o.Attributes["s7.slot"] != "" || o.Attributes["s7.partial"] == "" || o.Evidence[len(o.Evidence)-1].Matched != ProbeS7 {
+			t.Fatalf("TSAP %#04x: %+v", sim.tsap, o)
+		}
+		checkAudit(t, o, &sim.mu, &sim.received)
+	}
+}
+
+func TestS7StopsAfterAcceptedSetup(t *testing.T) {
+	// A CPU that accepts slot 2 but serves no SZL must not be re-probed on
+	// LOGO!/S7-200 TSAPs, which would only guess a family.
+	sim := &s7Sim{slot: 2, noSZL: true}
+	o := identityEngine(t, ProbeS7, sim.serve).Interrogate(context.Background(), s7Target)
+	if o.Service != "" || len(o.Evidence) != 1 {
+		t.Fatalf("one connection, no identity: %+v", o)
 	}
 }
