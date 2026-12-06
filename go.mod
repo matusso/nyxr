@@ -6,7 +6,7 @@ require (
 	github.com/gopacket/gopacket v1.7.3
 	github.com/jackc/pgx/v5 v5.12.0
 	github.com/mattn/go-isatty v0.0.24
-	github.com/pion/dtls/v3 v3.1.13
+	github.com/pion/dtls/v3 v3.1.14
 	github.com/quic-go/quic-go v0.63.0
 	golang.org/x/crypto v0.57.0
 	golang.org/x/net v0.60.0
