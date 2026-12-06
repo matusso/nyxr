@@ -14,6 +14,38 @@ _nyxr_profiles() {
     _describe -t profiles 'scan profile' profiles
 }
 
+_nyxr_check_types() {
+    _describe -t types 'target type' types
+}
+
+_nyxr_check() {
+    local -a kinds types
+    if (( CURRENT == 2 )); then
+        kinds=(
+{{- range .Checks}}
+            {{sh (printf "%s:%s" .Name .Description)}}
+{{- end}}
+        )
+        _describe -t kinds 'check' kinds
+        return
+    fi
+    case $words[2] in
+{{- range .Checks}}
+        {{.Name}}) types=({{range .Types}} {{sh (printf "%s:%s" .Name .Description)}}{{end}}) ;;
+{{- end}}
+    esac
+    _arguments \
+        '--target-type=[device family to test]:target type:_nyxr_check_types' \
+        '--allow-targets=[authorized IP/CIDR scope (required)]:CIDR:' \
+        '--port=[service port]:port:' \
+        '--username=[account name]:username:' \
+        '*--password=[password to try]:password:' \
+        '--timeout=[per-attempt timeout]:duration:' \
+        '--json[machine-readable results]' \
+        '--help[show help]' \
+        '1:target IP:'
+}
+
 _nyxr_ports() {
     _values -s , 'port set' {{join .PortSets " "}}
 }
@@ -38,6 +70,7 @@ _nyxr() {
                 'probe:import, validate, clone and replay probe definitions'
                 'evidence:navigate a claim to its exchanges and capture packets'
                 'horizon:bounded HORIZON experiments and offline evidence replay'
+                'check:active checks such as default credentials'
                 'serve:serve the REST API and web UI'
                 'agent:run a fleet agent for a controller'
                 'central:consolidate databases, artifacts and identities centrally'
@@ -49,6 +82,7 @@ _nyxr() {
             ;;
         args)
             case $line[1] in
+                check) _nyxr_check && ret=0 ;;
                 scan)
                     _arguments \
                         '--name=[label for this scan, e.g. its network]:name:' \

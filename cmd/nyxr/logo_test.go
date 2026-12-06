@@ -100,15 +100,19 @@ func TestLogoLoginRejectsEncryptedChannel(t *testing.T) {
 
 func TestLogoScopeAndArgs(t *testing.T) {
 	var out bytes.Buffer
-	if err := runLogo([]string{"login", "--allow-targets", "10.0.0.0/8", "192.168.0.1"}, &out); err == nil ||
+	if err := runCheck([]string{"creds", "--target-type", "siemens-logo", "--allow-targets", "10.0.0.0/8", "192.168.0.1"}, &out); err == nil ||
 		!strings.Contains(err.Error(), "outside --allow-targets") {
 		t.Fatalf("out-of-scope target must be refused: %v", err)
 	}
 	out.Reset()
-	if err := runLogo([]string{"login", "203.0.113.5"}, &out); err == nil {
+	if err := runCheck([]string{"creds", "--target-type", "siemens-logo", "203.0.113.5"}, &out); err == nil {
 		t.Fatal("missing --allow-targets must be refused")
 	}
-	if err := runLogo([]string{"status"}, &out); err == nil {
-		t.Fatal("unknown subcommand must be refused")
+	if err := runCheck([]string{"status"}, &out); err == nil {
+		t.Fatal("unknown check kind must be refused")
+	}
+	if err := runCheck([]string{"creds", "--target-type", "nope", "--allow-targets", "10.0.0.0/8", "10.0.0.1"}, &out); err == nil ||
+		!strings.Contains(err.Error(), "siemens-logo") {
+		t.Fatalf("unknown target type must be refused with the list: %v", err)
 	}
 }

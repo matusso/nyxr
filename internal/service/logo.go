@@ -3,8 +3,11 @@ package service
 import (
 	"context"
 	"fmt"
+	"net"
+	"strings"
 	"time"
 
+	"github.com/matusso/nyxr/internal/logo"
 	"github.com/matusso/nyxr/internal/observe"
 )
 
@@ -60,5 +63,46 @@ func (e *Engine) probeLOGO(ctx context.Context, t Target, o *observe.Observation
 		"logo.advisory":      "SSA-542701: update to firmware V8.3 or later and block TCP/10005 from untrusted networks",
 	}
 	o.Reason = "LOGO!Soft GetProfile answered without authentication"
+	// The device is confirmed; a few more read-only commands pin the firmware
+	// and run state, which decide whether the SSA-542701 CVEs actually apply.
+	enrichLOGO(conn, o, timeout)
 	return true
+}
+
+// logoStates names the run states LOGO!Soft Comfort distinguishes (CheckState).
+var logoStates = map[byte]string{1: "RUN", 2: "STOP", 3: "EDITING (on-device menu)", 32: "RUN"}
+
+// enrichLOGO reads firmware, hardware id and run state from a confirmed LOGO! 8.
+// These are read-only queries; it never decrypts the profile block, so no
+// credential material enters the observation. Failures are left unreported
+// because the detection already stands on the GetProfile reply.
+func enrichLOGO(conn net.Conn, o *observe.Observation, timeout time.Duration) {
+	if res, p, err := logo.Exchange(conn, "GetFW", nil, timeout); err == nil && res == 0 && len(p) > 3 {
+		if fw := strings.TrimSpace(logoPrintable(p[:len(p)-3])); fw != "" {
+			o.Version = fw
+			o.Attributes["logo.firmware"] = fw
+		}
+	}
+	if res, p, err := logo.Exchange(conn, "GetHWId", nil, timeout); err == nil && res == 0 && len(p) > 0 {
+		o.Attributes["logo.hw_id"] = fmt.Sprintf("%d", p[0])
+		if p[0] == 96 {
+			o.Attributes["logo.model"] = "0BA8 (LOGO! 8)"
+		}
+	}
+	if res, p, err := logo.Exchange(conn, "CheckState", nil, timeout); err == nil && res == 0 && len(p) > 0 {
+		if st, ok := logoStates[p[0]]; ok {
+			o.Attributes["logo.state"] = st
+		} else {
+			o.Attributes["logo.state"] = fmt.Sprintf("other (%d)", p[0])
+		}
+	}
+}
+
+func logoPrintable(b []byte) string {
+	return strings.Map(func(r rune) rune {
+		if r >= 32 && r < 127 {
+			return r
+		}
+		return -1
+	}, string(b))
 }

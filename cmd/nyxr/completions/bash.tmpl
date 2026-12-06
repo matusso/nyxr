@@ -33,7 +33,7 @@ _nyxr() {
     done
 
     if [[ -z "$cmd" ]]; then
-        COMPREPLY=($(compgen -W "scan profiles decode sniff history probe evidence horizon serve agent central completion version help" -- "$cur"))
+        COMPREPLY=($(compgen -W "scan profiles decode sniff history probe evidence horizon check serve agent central completion version help" -- "$cur"))
         return 0
     fi
 
@@ -69,6 +69,24 @@ _nyxr() {
             esac
             if [[ "$cur" == -* ]]; then
                 COMPREPLY=($(compgen -W "--name --profile --ports --protocols --timeout --rate --workers --udp-retries --tcp-mode --interface --source-ip --source-mac --next-hop-mac --allow-targets --payload --send-hex --send-base64 --payload-file --nmap-udp-probes --config --service --service-probes --service-fallback --service-timeout --service-workers --service-rate --nmap-service-probes --protocol-definitions --nse-scripts --nse-timeout --pcapng --pcapng-max-mb --no-last-pcapng --db --no-db --fingerprint --packetd --known-open --json --dry-run --help" -- "$cur"))
+            fi
+            ;;
+        check)
+            if [[ "$prev" == "--target-type" || "$prev" == "-target-type" ]]; then
+                case "$sub" in
+{{- range .Checks}}
+                    {{.Name}}) COMPREPLY=($(compgen -W "{{range .Types}}{{.Name}} {{end}}" -- "$cur")) ;;
+{{- end}}
+                esac
+                return 0
+            fi
+            case "$prev" in
+                --allow-targets|-allow-targets|--port|-port|--username|-username|--password|-password|--timeout|-timeout) return 0 ;;
+            esac
+            if [[ -z "$sub" ]]; then
+                COMPREPLY=($(compgen -W "{{range .Checks}}{{.Name}} {{end}}" -- "$cur"))
+            elif [[ "$cur" == -* ]]; then
+                COMPREPLY=($(compgen -W "--target-type --allow-targets --port --username --password --json --timeout --help" -- "$cur"))
             fi
             ;;
         horizon)

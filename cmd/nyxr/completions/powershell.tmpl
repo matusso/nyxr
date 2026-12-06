@@ -32,11 +32,44 @@ Register-ArgumentCompleter -Native -CommandName 'nyxr', 'nyxr.exe' -ScriptBlock 
     }
 
     if (-not $cmd) {
-        & $emit @('scan', 'profiles', 'decode', 'sniff', 'history', 'probe', 'evidence', 'horizon', 'serve', 'agent', 'central', 'completion', 'version', 'help') 'Command'
+        & $emit @('scan', 'profiles', 'decode', 'sniff', 'history', 'probe', 'evidence', 'horizon', 'check', 'serve', 'agent', 'central', 'completion', 'version', 'help') 'Command'
         return
     }
 
     switch ($cmd) {
+        'check' {
+            $kind = $null
+            for ($i = $cmdIndex + 1; $i -lt $words.Count; $i++) {
+                if (-not $words[$i].StartsWith('-')) { $kind = $words[$i]; break }
+            }
+            if (-not $kind) {
+                $tips = @{
+{{- range .Checks}}
+                    {{ps .Name}} = {{ps .Description}}
+{{- end}}
+                }
+                & $emit @({{range $i, $c := .Checks}}{{if $i}}, {{end}}{{ps $c.Name}}{{end}}) 'ParameterValue' $tips
+                return
+            }
+            if ($prev -match '^--?target-type$') {
+                switch ($kind) {
+{{- range .Checks}}
+                    {{ps .Name}} {
+                        $tips = @{
+{{- range .Types}}
+                            {{ps .Name}} = {{ps .Description}}
+{{- end}}
+                        }
+                        & $emit @({{range $i, $t := .Types}}{{if $i}}, {{end}}{{ps $t.Name}}{{end}}) 'ParameterValue' $tips
+                    }
+{{- end}}
+                }
+                return
+            }
+            if ($prev -match '^--?(allow-targets|port|username|password|timeout)$') { return }
+            & $emit @('--target-type', '--allow-targets', '--port', '--username', '--password', '--json', '--timeout', '--help') 'ParameterName'
+            return
+        }
         'scan' {
             switch -Regex ($prev) {
                 '^--?profile$' {

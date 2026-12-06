@@ -68,8 +68,8 @@ func run(args []string, out io.Writer) error {
 		return runEvidence(args[1:], out, style)
 	case "horizon":
 		return runHorizon(args[1:], out)
-	case "logo":
-		return runLogo(args[1:], out)
+	case "check":
+		return runCheck(args[1:], out)
 	case "calibration":
 		return runCalibration(args[1:], out)
 	case "version":
@@ -117,7 +117,7 @@ Usage:
   nyxr probe clone|replay [flags] id     clone a retained exchange into a definition and replay it
   nyxr evidence show [flags] id          navigate a claim to its exchanges and capture packets
   nyxr horizon resolve|replay|explain|references    run bounded HZ-001 trials or inspect evidence
-  nyxr logo login --allow-targets CIDR [flags] IP   active Siemens LOGO! 8 web default-credential check
+  nyxr check creds --target-type T --allow-targets CIDR IP  active default-credential check (siemens-logo)
   nyxr calibration evaluate --dataset file        evaluate labeled ordinary claims offline
   nyxr serve [--db file] [flags]         serve the REST API and web UI (unprivileged)
   nyxr agent --controller addr --allow-targets CIDRs  run a fleet agent for a controller

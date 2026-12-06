@@ -93,7 +93,7 @@ func TestCompletionScripts(t *testing.T) {
 				t.Fatal(err)
 			}
 			s := out.String()
-			for _, want := range []string{"scan", "dry-run", "ot-safe", "top100"} {
+			for _, want := range []string{"scan", "dry-run", "ot-safe", "top100", "check", "creds", "target-type", "siemens-logo"} {
 				if !strings.Contains(s, want) {
 					t.Fatalf("%s completion missing %q", shell, want)
 				}
