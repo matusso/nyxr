@@ -540,9 +540,10 @@ func runHistory(args []string, out io.Writer, style *ui.Styler) error {
 		if *jsonFlag {
 			return enc.Encode(links)
 		}
-		rows := [][]string{header(style, "INTERFACE", "VLAN", "CHASSIS", "PORT", "ADDRESS", "IDENTITY")}
+		rows := [][]string{header(style, "PROTOCOL", "INTERFACE", "VLAN", "CHASSIS", "PORT", "NAME", "ADDRESS", "IDENTITY")}
 		for _, link := range links {
-			rows = append(rows, []string{link.LocalInterface, fmt.Sprint(link.VLANID), link.ChassisID, link.PortID, link.ManagementAddress, link.IdentityID})
+			rows = append(rows, []string{link.Protocol, link.LocalInterface, fmt.Sprint(link.VLANID), link.ChassisID, link.PortID,
+				link.Attributes["system_name"], link.ManagementAddress, link.IdentityID})
 		}
 		return style.Table(out, rows)
 	case *timelineFlag:

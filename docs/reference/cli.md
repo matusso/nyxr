@@ -6,6 +6,7 @@ nyxr profiles [--json]                 list scan profiles
 nyxr decode [--tui] capture.pcap[ng]   summarize hosts and open ports, or browse packets
 nyxr decode [--tui] --last             decode the last scan's capture (~/.nyxr/last.pcapng)
 nyxr sniff --interface eth0 [flags]    capture and decode live frames
+nyxr listen --interface eth0 [flags]   passively learn hosts, services and network devices (sends nothing)
 nyxr history [--db file] [flags]       list or query stored scans, assets and evidence
 nyxr probe import file [--json]        import and summarize an nmap-service-probes file
 nyxr probe validate file [--json]      validate a Nyxr Protocol DSL file
@@ -207,6 +208,20 @@ Capture and decode live frames. Needs raw packet privileges.
 | `--count N` | 100 | Number of decoded packets |
 | `--timeout DURATION` | 10s | Capture duration |
 
+## nyxr listen
+
+Passively learn hosts, services, VLANs and network devices from live traffic
+and store them in the database. Transmits nothing. Needs raw packet privileges.
+
+| Flag | Default | Meaning |
+| --- | --- | --- |
+| `--interface NAME` | | Network interface |
+| `--timeout DURATION` | 5m | Listening duration; Ctrl-C stops early and keeps what was learned |
+| `--db FILE` | `~/.nyxr/nyxr.db` | SQLite database |
+| `--json` | | Print the stored passive scan as JSON |
+
+Guide: [Passive discovery](../guide/passive-discovery.md).
+
 ## nyxr history
 
 Query and maintain the scan database.
@@ -222,7 +237,7 @@ Query and maintain the scan database.
 | `--network NAME` | Read the database of this named network; not with `--db` |
 | `--diff NAME` | Coverage-aware changes between the last two finished scans named `NAME` |
 | `--diff BEFORE,AFTER` | Coverage-aware changes between two scan IDs, older first; see [Compare two scans](../guide/storage-and-history.md#compare-two-scans) |
-| `--topology` | LLDP neighbors imported from captures |
+| `--topology` | Link-layer neighbors (LLDP, CDP, EDP, FDP, SONMP, MNDP, STP, LACP, …) from captures and `nyxr listen` |
 | `--topology-timeline` | Versioned address/interface/VLAN sightings and TTL-bounded LLDP adjacency; `--limit` bounds results |
 | `--topology-review FILE` | Record one reviewed interface assignment or separation from JSON |
 | `--at RFC3339` | With `--topology-timeline`, show claims valid at one instant |

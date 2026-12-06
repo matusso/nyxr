@@ -293,6 +293,10 @@ var migrations = []string{
 	`ALTER TABLE scans ADD COLUMN name TEXT NOT NULL DEFAULT '';
 	ALTER TABLE scans ADD COLUMN scope TEXT NOT NULL DEFAULT '';`,
 	networksMigration,
+	// Passive links carry every link-layer discovery protocol, not only LLDP.
+	`ALTER TABLE passive_links ADD COLUMN protocol TEXT NOT NULL DEFAULT 'lldp';
+	ALTER TABLE passive_links ADD COLUMN attributes TEXT NOT NULL DEFAULT '';
+	CREATE INDEX passive_links_protocol ON passive_links(protocol, observed_at);`,
 }
 
 // Store is safe for concurrent use.

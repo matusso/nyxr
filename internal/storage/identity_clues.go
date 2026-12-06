@@ -69,20 +69,26 @@ func identityClues(o observe.Observation) []identityValue {
 			add("mac_oui", hex.EncodeToString(mac[:3]))
 		}
 	}
-	if o.State == "observed" && (o.Probe == "pcap-passive" || o.Probe == "lldp-passive") {
+	// Passive clues are weak relations: capture.* fields are only present
+	// when the address itself sent the frame.
+	if protocol, ok := strings.CutSuffix(o.Probe, "-passive"); ok && o.State == "observed" {
 		if name := strings.TrimSpace(o.Fields["capture.interface"]); len(name) > 0 && len(name) <= 64 {
 			add("capture_interface", name)
 		}
 		if vlan := o.Fields["vlan.id"]; validVLAN(vlan) {
 			add("vlan_id", vlan)
 		}
-		if o.Probe == "lldp-passive" {
-			if chassis := o.Fields["lldp.chassis_id"]; len(chassis) > 2 && len(chassis) <= 520 {
-				add("lldp_chassis_id", chassis)
-			}
-			if port := o.Fields["lldp.port_id"]; len(port) > 2 && len(port) <= 520 {
-				add("lldp_port_id", port)
-			}
+		if chassis := o.Fields[protocol+".chassis_id"]; len(chassis) > 2 && len(chassis) <= 520 {
+			add(protocol+"_chassis_id", chassis)
+		}
+		if port := o.Fields[protocol+".port_id"]; len(port) > 2 && len(port) <= 520 {
+			add(protocol+"_port_id", port)
+		}
+		if name := normalizedHostname(o.Fields["host.name"]); name != "" {
+			add("hostname", name)
+		}
+		if uuid := strings.ToLower(o.Fields["ssdp.uuid"]); validUUID(uuid) {
+			add("upnp_uuid", uuid)
 		}
 	}
 	return clues

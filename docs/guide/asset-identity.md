@@ -173,7 +173,8 @@ The graph synthesizes a device class from device or Nmap observations, a
 model from validated Modbus/EtherNet/IP identity, and OS from SMB or Nmap
 evidence. Every claim keeps its address, scan, probe, timestamp, and confidence.
 If current claims disagree, the summary field stays empty and the claims
-remain visible. Live passive ingestion remains future work. The topology
+remain visible. `nyxr listen` ingests the same passive claims live; see
+[Passive discovery](passive-discovery.md). The topology
 timeline does not infer continuous address ownership from isolated packets.
 
 ## Cloud inventory

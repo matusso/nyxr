@@ -50,6 +50,8 @@ func run(args []string, out io.Writer) error {
 		return runDecode(args[1:], out, style)
 	case "sniff":
 		return runSniff(args[1:], out)
+	case "listen":
+		return runListen(args[1:], out)
 	case "completion":
 		return runCompletion(args[1:], out)
 	case "serve":
@@ -106,6 +108,7 @@ Usage:
   nyxr decode [--tui] capture.pcap[ng]   summarize hosts and open ports, or browse packets
   nyxr decode [--tui] --last             decode the last scan's capture (~/.nyxr/last.pcapng)
   nyxr sniff --interface eth0 [flags]    capture and decode live frames
+  nyxr listen --interface eth0 [flags]   passively learn hosts, services and network devices (sends nothing)
   nyxr history [--db file] [flags]       list or query stored scans, assets and evidence
   nyxr probe import file [--json]        import and summarize an nmap-service-probes file
   nyxr probe validate file [--json]      validate a Nyxr Protocol DSL file
