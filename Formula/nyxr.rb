@@ -2,28 +2,28 @@
 class Nyxr < Formula
   desc "Network scanner with service identification and packet capture"
   homepage "https://github.com/matusso/nyxr"
-  version "0.24.1"
+  version "0.24.2"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/matusso/nyxr/releases/download/v0.24.1/nyxr-v0.24.1-darwin-arm64.tar.gz"
-      sha256 "4de66e7688304f9d23625406b623343b0259691d4f7e20e4e47ff3a8cdcaefe0"
+      url "https://github.com/matusso/nyxr/releases/download/v0.24.2/nyxr-v0.24.2-darwin-arm64.tar.gz"
+      sha256 "3f29d852d2e7b76306f18cd7b63e6753d6b57d41281537ddbdd7ac22fe63058c"
     end
     on_intel do
-      url "https://github.com/matusso/nyxr/releases/download/v0.24.1/nyxr-v0.24.1-darwin-amd64.tar.gz"
-      sha256 "0d4bb50d9d79d0691a696539687e0b140689985839e5300c9a71c337ead5003d"
+      url "https://github.com/matusso/nyxr/releases/download/v0.24.2/nyxr-v0.24.2-darwin-amd64.tar.gz"
+      sha256 "aabc1f801081d754765bfe6438dc3e95585c73da56183bc2cd37d6929e8fc0d5"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/matusso/nyxr/releases/download/v0.24.1/nyxr-v0.24.1-linux-arm64.tar.gz"
-      sha256 "81d8938178c5e8ac6d970b0902bd98a456361deeae89311c20a08f57c690f070"
+      url "https://github.com/matusso/nyxr/releases/download/v0.24.2/nyxr-v0.24.2-linux-arm64.tar.gz"
+      sha256 "162a66a6138f0a5ce59b0946b8a5155790c3d0bf16a670d0c1d299c10ebefcb0"
     end
     on_intel do
-      url "https://github.com/matusso/nyxr/releases/download/v0.24.1/nyxr-v0.24.1-linux-amd64.tar.gz"
-      sha256 "bad7abeb9ca719e5ffeae6ccbe8d54d7d3462205efcd9d9e56806329c1f24e58"
+      url "https://github.com/matusso/nyxr/releases/download/v0.24.2/nyxr-v0.24.2-linux-amd64.tar.gz"
+      sha256 "9da351caf9f48e3d1db780bdff894e9ab290df768a276f0a91b463fc8730bf4e"
     end
   end
 
