@@ -1,0 +1,4 @@
+✓ scan finished in 0:01 (1.4s)
+  tasks      6/6 • 4 found • 4.4/s
+  workers    128
+  packets    ↑ 14 sent (1.0 KB, 10 pkt/s) • ↓ 11 recv (1.0 KB, 8 pkt/s) on bridge101

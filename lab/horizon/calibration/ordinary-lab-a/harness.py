@@ -301,7 +301,7 @@ def sha(path):
 
 def packets(pcap, target, port=None):
     """(scanner-to-target packets, ns span of packets) from the tcpdump capture."""
-    lines = run(["tcpdump", "-nn", "-tt", "-r", str(pcap)], stderr=subprocess.DEVNULL).splitlines()
+    lines = run(["tcpdump", "-nn", "-tt", "-r", str(pcap)]).splitlines()
     tx, stamps = 0, []
     for line in lines:
         mm = re.match(r"([\d.]+) IP ([\d.]+?)\.(\d+) > ([\d.]+?)\.(\d+):", line)
@@ -319,7 +319,7 @@ def observations(path):
     out = {}
     for line in Path(path).read_text().splitlines():
         o = json.loads(line)
-        if o.get("kind") == "port" and o.get("port"):
+        if o.get("kind") in ("port", "service") and o.get("port"):
             out.setdefault(o["port"], []).append(o)
     return out
 
