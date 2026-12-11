@@ -1,0 +1,41 @@
+2026-12-11T20:26:27Z
+Linux 7.0.14-29-pve
+12.7
+2: eth0    inet 192.168.1.172/24 brd 192.168.1.255 scope global dynamic eth0\       valid_lft 82085sec preferred_lft 82085sec
+3: eth1    inet 192.168.1.107/24 brd 192.168.1.255 scope global dynamic eth1\       valid_lft 82085sec preferred_lft 82085sec
+LISTEN 0      100    127.0.0.1:25   0.0.0.0:* users:(("master",pid=372,fd=13))                                                     
+LISTEN 0      511      0.0.0.0:6379 0.0.0.0:* users:(("redis-server",pid=2019,fd=6))                                               
+LISTEN 0      100        [::1]:25      [::]:* users:(("master",pid=372,fd=14))                                                     
+LISTEN 0      4096           *:22         *:* users:(("sshd",pid=226,fd=3),("systemd",pid=1,fd=54))                                
+LISTEN 0      128            *:21         *:* users:(("proftpd",pid=2014,fd=0))                                                    
+LISTEN 0      511            *:80         *:* users:(("apache2",pid=1957,fd=4),("apache2",pid=1956,fd=4),("apache2",pid=1954,fd=4))
+LISTEN 0      511            *:443        *:* users:(("apache2",pid=1957,fd=6),("apache2",pid=1956,fd=6),("apache2",pid=1954,fd=6))
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy accept;
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
+table inet lab {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		tcp dport 9100 drop
+	}
+}
+apache2	2.4.72-1~deb12u1
+openssh-server	1:9.2p1-2+deb12u3
+postfix	3.7.11-0+deb12u1
+proftpd-basic	1.3.8+dfsg-4+deb12u5
+redis-server	5:7.0.15-1~deb12u10
+256 SHA256:pR/FmInDB9x13wZgL8K5+2eImQPlGZcMZcf83lDeCQ4 root@nyxr78-h-web (ECDSA)
+256 SHA256:TxMPTu+EUf76VvK4BIPGlZp3oyX7RMGbE/6CE4VgZO8 root@nyxr78-h-web (ED25519)
+3072 SHA256:t+fSBDTwdvrfIQc1w8SDgItXI+2zdodCBW9oo8cJMqI root@nyxr78-h-web (RSA)
+sha256 Fingerprint=D5:A1:C2:42:C1:12:83:AB:7B:07:22:1D:B4:1E:16:AA:EF:AB:C0:8B:7F:80:CC:01:17:D7:50:72:76:37:DA:30
+subject=CN = lab-shared-h.lab.invalid

@@ -1,0 +1,73 @@
+{
+  "study": "ordinary-lab-a",
+  "population": "Eight operator-owned lab machines built for this study: six throwaway Debian 11/12/13 unprivileged LXCs on Proxmox node pve2 (bridge vmbr0, one shared Linux kernel, DHCP IPv4 on the operator LAN) and two VMware Fusion guests on the Apple-silicon scanner host (FreeBSD 15.1 arm64 and Windows 11 arm64 with its firewall disabled for the study, host-only 192.168.254.0/24). TCP IPv4 only. Scanner: macOS on Apple silicon (en0 to the LAN, bridge101 to Fusion guests).",
+  "scanner": {
+    "connect": ["scan", "--service", "--json", "--no-progress"],
+    "fingerprint": ["scan", "--tcp-mode", "syn", "--fingerprint", "--json", "--no-progress", "--no-db"]
+  },
+  "models": {
+    "port_state": "nyxr-rules/v1",
+    "protocol": "nyxr-planner/v1",
+    "product": "nyxr-rules/v1",
+    "os": "nyxr-tcp-stack/v1",
+    "asset_link": "nyxr-identity/v2"
+  },
+  "product_aliases": {
+    "openssh": ["openssh"],
+    "nginx": ["nginx"],
+    "apache": ["apache", "apache httpd"],
+    "lighttpd": ["lighttpd"],
+    "postfix": ["postfix", "postfix smtpd"],
+    "exim": ["exim", "exim smtpd"],
+    "dovecot": ["dovecot"],
+    "vsftpd": ["vsftpd"],
+    "proftpd": ["proftpd"],
+    "mariadb": ["mariadb"],
+    "postgresql": ["postgresql"],
+    "redis": ["redis"],
+    "memcached": ["memcached"],
+    "unbound": ["unbound"],
+    "lpd": ["lpd", "bsd lpd"],
+    "microsoft windows": ["microsoft windows", "windows"],
+    "microsoft httpapi": ["microsoft httpapi", "microsoft-httpapi", "microsoft-httpapi/2.0"]
+  },
+  "machines": [
+    {"name": "t-web", "split": "tuning", "platform": "lxc", "vmid": 7811, "template": "debian-12", "stratum": "lan-l2-ipv4",
+     "services": ["nginx-tls:lab-shared-t", "redis", "vsftpd"], "second_address": true,
+     "ports": {"21": ["ftp", "vsftpd"], "22": ["ssh", "openssh"], "80": ["http", "nginx"], "443": ["https", "nginx"], "6379": ["redis", "redis"]}},
+    {"name": "t-mail", "split": "tuning", "platform": "lxc", "vmid": 7812, "template": "debian-11", "stratum": "lan-l2-ipv4",
+     "services": ["postfix", "dovecot", "mariadb"],
+     "ports": {"22": ["ssh", "openssh"], "25": ["smtp", "postfix"], "110": ["pop3", "dovecot"], "143": ["imap", "dovecot"], "3306": ["mysql", "mariadb"]}},
+    {"name": "t-db", "split": "tuning", "platform": "lxc", "vmid": 7813, "template": "debian-13", "stratum": "lan-l2-ipv4",
+     "services": ["apache-tls:lab-shared-t", "postgresql", "memcached"],
+     "ports": {"22": ["ssh", "openssh"], "80": ["http", "apache"], "443": ["https", "apache"], "5432": ["postgresql", "postgresql"], "11211": ["memcached", "memcached"]}},
+    {"name": "t-bsd", "split": "tuning", "platform": "fusion-freebsd", "address": "192.168.254.131", "stratum": "hostonly-l2-ipv4",
+     "services": ["local-unbound", "lpd"], "no_filtered": true,
+     "ports": {"22": ["ssh", "openssh"], "53": ["dns", "unbound"], "515": ["printer", "lpd"]}},
+    {"name": "h-web", "split": "holdout", "platform": "lxc", "vmid": 7821, "template": "debian-12", "stratum": "lan-l2-ipv4",
+     "services": ["apache-tls:lab-shared-h", "proftpd", "redis"], "second_address": true,
+     "ports": {"21": ["ftp", "proftpd"], "22": ["ssh", "openssh"], "80": ["http", "apache"], "443": ["https", "apache"], "6379": ["redis", "redis"]}},
+    {"name": "h-mix", "split": "holdout", "platform": "lxc", "vmid": 7822, "template": "debian-11", "stratum": "lan-l2-ipv4",
+     "services": ["nginx-tls:lab-shared-h", "exim", "postgresql"],
+     "ports": {"22": ["ssh", "openssh"], "25": ["smtp", "exim"], "80": ["http", "nginx"], "443": ["https", "nginx"], "5432": ["postgresql", "postgresql"]}},
+    {"name": "h-clone", "split": "holdout", "platform": "lxc", "vmid": 7823, "template": "debian-13", "stratum": "lan-l2-ipv4",
+     "services": ["ssh-hostkeys-from:h-mix", "lighttpd", "dovecot", "mariadb", "memcached"],
+     "ports": {"22": ["ssh", "openssh"], "80": ["http", "lighttpd"], "110": ["pop3", "dovecot"], "143": ["imap", "dovecot"], "3306": ["mysql", "mariadb"], "11211": ["memcached", "memcached"]}},
+    {"name": "h-win", "split": "holdout", "platform": "fusion-windows", "address": "192.168.254.130", "stratum": "hostonly-l2-ipv4",
+     "services": ["firewall disabled for the study", "rdp disabled"], "no_filtered": true,
+     "ports": {"135": ["msrpc", "microsoft windows"], "139": ["smb", "microsoft windows"], "445": ["smb", "microsoft windows"], "5985": ["http", "microsoft httpapi"]}}
+  ],
+  "closed_port": 8080,
+  "filtered_port": 9100,
+  "os_groups": {"lxc": "pve2-shared-kernel", "fusion-freebsd": "t-bsd", "fusion-windows": "h-win"},
+  "os_truth": {"lxc": "Linux", "fusion-freebsd": "BSD/macOS", "fusion-windows": "Windows"},
+  "pairs": [
+    {"id": "t-web-two-addresses", "split": "tuning", "a": "t-web", "b": "t-web#2", "truth": "same", "why": "one container, two DHCP addresses on separate interfaces"},
+    {"id": "t-web-t-db-shared-cert", "split": "tuning", "a": "t-web", "b": "t-db", "truth": "separate", "why": "distinct containers serving the same TLS key and certificate"},
+    {"id": "t-mail-t-bsd-unrelated", "split": "tuning", "a": "t-mail", "b": "t-bsd", "truth": "separate", "why": "unrelated machines"},
+    {"id": "h-web-two-addresses", "split": "holdout", "a": "h-web", "b": "h-web#2", "truth": "same", "why": "one container, two DHCP addresses on separate interfaces"},
+    {"id": "h-web-h-mix-shared-cert", "split": "holdout", "a": "h-web", "b": "h-mix", "truth": "separate", "why": "distinct containers serving the same TLS key and certificate"},
+    {"id": "h-mix-h-clone-shared-hostkey", "split": "holdout", "a": "h-mix", "b": "h-clone", "truth": "separate", "why": "distinct containers with copied SSH host keys (cloned image)"},
+    {"id": "h-clone-h-win-unrelated", "split": "holdout", "a": "h-clone", "b": "h-win", "truth": "separate", "why": "unrelated machines"}
+  ]
+}

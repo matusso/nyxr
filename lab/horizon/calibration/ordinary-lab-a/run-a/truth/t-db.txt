@@ -1,0 +1,41 @@
+2026-12-11T20:26:25Z
+Linux 7.0.14-29-pve
+13.1
+2: eth0    inet 192.168.1.153/24 brd 192.168.1.255 scope global dynamic eth0\       valid_lft 82008sec preferred_lft 82008sec
+LISTEN 0      200      0.0.0.0:5432  0.0.0.0:* users:(("postgres",pid=3957,fd=6))                                                   
+LISTEN 0      1024     0.0.0.0:11211 0.0.0.0:* users:(("memcached",pid=3982,fd=26))                                                 
+LISTEN 0      100    127.0.0.1:25    0.0.0.0:* users:(("master",pid=344,fd=13))                                                     
+LISTEN 0      100        [::1]:25       [::]:* users:(("master",pid=344,fd=14))                                                     
+LISTEN 0      511            *:443         *:* users:(("apache2",pid=3892,fd=6),("apache2",pid=3891,fd=6),("apache2",pid=3889,fd=6))
+LISTEN 0      4096           *:22          *:* users:(("sshd",pid=132,fd=3),("systemd",pid=1,fd=93))                                
+LISTEN 0      511            *:80          *:* users:(("apache2",pid=3892,fd=4),("apache2",pid=3891,fd=4),("apache2",pid=3889,fd=4))
+LISTEN 0      200         [::]:5432     [::]:* users:(("postgres",pid=3957,fd=7))                                                   
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy accept;
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
+table inet lab {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		tcp dport 9100 drop
+	}
+}
+apache2	2.4.72-1~deb13u1
+memcached	1.6.38-1
+openssh-server	1:10.0p1-7
+postfix	3.10.4-1~deb13u1
+postgresql	17+278+deb13u1
+256 SHA256:RxM+W0FmkuqsnATU74/MuutzwWgaGuqL9+tc9R5E88A root@nyxr78-t-db (ECDSA)
+256 SHA256:0n+ZBWKjkHc1n3yf5vD6CMp+ujqsjXhvnqsiEYmpHnA root@nyxr78-t-db (ED25519)
+3072 SHA256:xiqkLsthrL4ZKwgzIF+gGq7s8JoyQQTOj970IELP/Fo root@nyxr78-t-db (RSA)
+sha256 Fingerprint=C9:44:6B:1F:0B:34:81:E9:8B:AF:51:58:E6:89:74:CA:99:ED:FB:62:CD:6B:39:A6:85:2B:71:71:42:85:3F:6B
+subject=CN=lab-shared-t.lab.invalid
