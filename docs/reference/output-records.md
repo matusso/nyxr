@@ -81,6 +81,7 @@ or `GET /api/v1/scans/<id>`.
 | `evidence` | list | [Probe exchanges](#evidence) |
 | `signals` | list | For `device`: the observations that support the claim (`source`, `transport`, `port`, `detail`) |
 | `tcp_stack` | object | Fingerprinted SYN replies: `signature`, `status`, `probe_profile`, `observation_window_ns`, `collection_complete`, family `candidates` with confidence/reasons, up to eight `samples`, `ip_id_behavior`, `retransmission_behavior`, `repeat_intervals_ns`, `rst_behavior` and optional `truncated` |
+| `udp_transaction` | object | UDP discovery conversation (`nyxr-udp-transaction/v1`): `source_ports`, `peer_port`, `token`, `attempt`, `datagrams`, `bytes`, `duplicates`, `late`, `capped`, `protocol_truncated`, `segments` and `retry_delays_ns`; see [UDP transactions](../guide/udp.md#transactions) |
 
 Samples preserve TTL/initial-TTL estimate, IPv4 DF/IP ID, window, flags,
 sequence/ACK, option bytes/order, optional MSS/window scale, SACK, timestamps,

@@ -439,6 +439,6 @@ func fromScan(s scan.Observation) observe.Observation {
 		Timestamp: s.Timestamp, Target: s.Target, Transport: s.Transport, Port: s.Port, State: s.State,
 		Confidence: s.Confidence, Reason: s.Reason, Probe: s.Probe, Service: s.Service, MAC: s.MAC, RTT: s.RTT,
 		PacketsTX: s.PacketsTX, PacketsRX: s.PacketsRX, ProbesAttempted: s.ProbesAttempted, ResponseHex: s.ResponseHex, Fields: s.Fields,
-		TCPStack: s.TCPStack, Evidence: s.Evidence, EvidenceTruncated: s.EvidenceTruncated,
+		TCPStack: s.TCPStack, UDP: s.UDP, Evidence: s.Evidence, EvidenceTruncated: s.EvidenceTruncated,
 	}
 }

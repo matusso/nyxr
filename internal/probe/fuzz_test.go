@@ -27,5 +27,9 @@ func FuzzDefinitionAndMatcher(f *testing.F) {
 		}
 		request := Prepare(p, 12345)
 		_ = Match(p, request, response)
+		if seq, total, ok := Segment(p, request, response); ok && (seq >= total || total > MaxSegments) {
+			t.Fatalf("segment %d/%d escaped its bounds", seq, total)
+		}
+		_ = Truncated(p, response)
 	})
 }

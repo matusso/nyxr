@@ -21,25 +21,26 @@ import (
 )
 
 type Observation struct {
-	Evidence          []observe.Evidence `json:"evidence,omitempty"`
-	EvidenceTruncated bool               `json:"evidence_truncated,omitempty"`
-	Timestamp         time.Time          `json:"timestamp"`
-	Target            netip.Addr         `json:"target"`
-	Transport         string             `json:"transport"`
-	Port              uint16             `json:"port,omitempty"`
-	State             string             `json:"state"`
-	Confidence        int                `json:"confidence"`
-	Reason            string             `json:"reason"`
-	Probe             string             `json:"probe"`
-	Service           string             `json:"service,omitempty"`
-	MAC               string             `json:"mac,omitempty"`
-	RTT               time.Duration      `json:"rtt_ns"`
-	PacketsTX         int                `json:"packets_tx"`
-	PacketsRX         int                `json:"packets_rx"`
-	ProbesAttempted   []string           `json:"probes_attempted,omitempty"`
-	ResponseHex       string             `json:"response_hex,omitempty"`
-	Fields            map[string]string  `json:"fields,omitempty"`
-	TCPStack          *observe.TCPStack  `json:"tcp_stack,omitempty"`
+	Evidence          []observe.Evidence      `json:"evidence,omitempty"`
+	EvidenceTruncated bool                    `json:"evidence_truncated,omitempty"`
+	Timestamp         time.Time               `json:"timestamp"`
+	Target            netip.Addr              `json:"target"`
+	Transport         string                  `json:"transport"`
+	Port              uint16                  `json:"port,omitempty"`
+	State             string                  `json:"state"`
+	Confidence        int                     `json:"confidence"`
+	Reason            string                  `json:"reason"`
+	Probe             string                  `json:"probe"`
+	Service           string                  `json:"service,omitempty"`
+	MAC               string                  `json:"mac,omitempty"`
+	RTT               time.Duration           `json:"rtt_ns"`
+	PacketsTX         int                     `json:"packets_tx"`
+	PacketsRX         int                     `json:"packets_rx"`
+	ProbesAttempted   []string                `json:"probes_attempted,omitempty"`
+	ResponseHex       string                  `json:"response_hex,omitempty"`
+	Fields            map[string]string       `json:"fields,omitempty"`
+	TCPStack          *observe.TCPStack       `json:"tcp_stack,omitempty"`
+	UDP               *observe.UDPTransaction `json:"udp_transaction,omitempty"`
 }
 
 type task struct {
@@ -112,7 +113,7 @@ func RunWithIO(parent context.Context, cfg config.Config, emit func(Observation)
 					}
 					result = probeTCP(ctx, t, cfg.Timeout)
 				case "udp":
-					result = probeUDPCampaignWithICMPMode(ctx, t, cfg.Timeout, udpProbes, cfg.UDPRetries+udpSignals.retryBonus(t.target), secret[:], limiter, icmpObserver, cfg.UDPMode)
+					result = probeUDPCampaignWithICMPMode(ctx, t, cfg.Timeout, udpProbes, cfg.UDPRetries+udpSignals.retryBonus(t.target), secret[:], limiter, icmpObserver, cfg.UDPMode, udpSignals)
 					udpSignals.record(result)
 				case "icmp":
 					if limiter.WaitFor(ctx, t.target) != nil {

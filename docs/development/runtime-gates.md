@@ -16,15 +16,25 @@ and update the [Roadmap](../roadmap.md) when a gate passes.
 ## Linux AF_PACKET
 
 Run `sudo bash tests/lab/linux-netns.sh` on Linux with `iproute2`, Python 3,
-Go, and optionally `iptables`. The script builds nyxr, creates two disposable
+Go, `iptables`/`ip6tables` and optionally `tcpdump`. The script builds nyxr, creates two disposable
 network namespaces and a veth pair, and verifies automatic ARP resolution,
 raw SYN open/closed/filtered classification, IPv4 ARP/IPv6 NDP discovery, and
 IPv6 raw SYN open/closed/filtered classification for a ULA target (automatic
 route and NDP next hop) and a zoned link-local target, including
 `nyxr-syn6-v1` stack evidence without DF or IP ID,
-plus UDP open/closed/filtered classification with an echo responder and a
-closed port. The UDP gate checks that a raw ICMP listener opened in the source
-namespace; packet fixtures separately check exact ICMP quote correlation.
+plus UDP transactions over IPv4 and IPv6. For both families the UDP gate
+checks:
+
+- open, closed, silently dropped (`open|filtered`), REJECT
+  administratively prohibited (`filtered`), and a path that drops every
+  second datagram (answered on attempt 2);
+- raw ICMPv4/ICMPv6 quote correlation for unconnected sockets;
+- an ICMP rate-limit sweep over 20 closed ports, where silence must never
+  become `open` and 1 s paced retries must recover errors.
+
+With `tcpdump` installed, the ICMP errors are saved as `udp-icmp.pcap`.
+`internal/scan/testdata/udp-icmp-veth.pcap` is such a capture, replayed by the
+scan tests.
 It then runs a fixed 100-port closed scan. It records throughput, observed
 reply loss, and source-veth TX/RX packet and drop deltas across that scan in
 `tests/performance/latest-linux/`, alongside the command, environment and

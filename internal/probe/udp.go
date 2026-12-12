@@ -398,13 +398,44 @@ func Match(p Probe, request, response []byte) bool {
 		return len(request) == 17 && len(response) >= 17 &&
 			bytes.Equal(request[:2], response[:2]) &&
 			binary.BigEndian.Uint16(response[2:4]) == 0 &&
-			binary.BigEndian.Uint16(response[4:6]) == 1 &&
+			validMemcachedTotal(binary.BigEndian.Uint16(response[4:6])) &&
 			bytes.HasPrefix(response[8:], []byte("VERSION "))
 	case "any":
 		return true
 	default:
 		return matchExtra(p.Matcher, request, response)
 	}
+}
+
+// MaxSegments bounds a protocol-segmented reply. memcached splits large
+// UDP responses into ~1400-byte frames; 16 frames covers any version reply.
+const MaxSegments = 16
+
+func validMemcachedTotal(total uint16) bool { return total >= 1 && total <= MaxSegments }
+
+// Segment decodes a protocol-level frame header of a reply to request. Only
+// memcached's UDP frame header (request ID, sequence, total) is decoded: it is
+// the one catalog protocol that splits a reply and numbers its frames. A frame
+// must echo the request ID and stay within MaxSegments; anything else is not a
+// segment of this transaction.
+func Segment(p Probe, request, response []byte) (seq, total int, ok bool) {
+	if p.Matcher != "memcached" || len(request) < 8 || len(response) < 8 || !bytes.Equal(request[:2], response[:2]) {
+		return 0, 0, false
+	}
+	s, t := binary.BigEndian.Uint16(response[2:4]), binary.BigEndian.Uint16(response[4:6])
+	if !validMemcachedTotal(t) || s >= t {
+		return 0, 0, false
+	}
+	return int(s), int(t), true
+}
+
+// SegmentBody strips the frame header Segment decoded.
+func SegmentBody(response []byte) []byte { return response[8:] }
+
+// Truncated reports a reply the peer itself marked incomplete (DNS TC bit).
+// The scanner records it; it does not retry over TCP.
+func Truncated(p Probe, response []byte) bool {
+	return p.Matcher == "dns" && len(response) >= 12 && response[2]&0x02 != 0
 }
 
 func sipCallID(request []byte) string {

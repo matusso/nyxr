@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/hex"
 	"errors"
+	"fmt"
 	"net"
 	"net/netip"
 	"syscall"
@@ -20,6 +21,8 @@ type sentProbe struct {
 	sent     time.Time
 	length   uint16
 	checksum uint16
+	token    uint64
+	attempt  int // 1-based send of this probe
 }
 
 func isBACnetMatcher(matcher string) bool {
@@ -77,14 +80,14 @@ func matchRecent(recent []sentProbe, response []byte) (sentProbe, bool) {
 }
 
 func probeUDPCampaign(ctx context.Context, t task, timeout time.Duration, all []probe.Probe, extraRetries int, secret []byte, limiter *probeLimiter) Observation {
-	return probeUDPCampaignWithICMPMode(ctx, t, timeout, all, extraRetries, secret, limiter, nil, config.UDPFull)
+	return probeUDPCampaignWithICMPMode(ctx, t, timeout, all, extraRetries, secret, limiter, nil, config.UDPFull, nil)
 }
 
 func probeUDPCampaignWithICMP(ctx context.Context, t task, timeout time.Duration, all []probe.Probe, extraRetries int, secret []byte, limiter *probeLimiter, observer *udpICMPObserver) Observation {
-	return probeUDPCampaignWithICMPMode(ctx, t, timeout, all, extraRetries, secret, limiter, observer, config.UDPFull)
+	return probeUDPCampaignWithICMPMode(ctx, t, timeout, all, extraRetries, secret, limiter, observer, config.UDPFull, nil)
 }
 
-func probeUDPCampaignWithICMPMode(ctx context.Context, t task, timeout time.Duration, all []probe.Probe, extraRetries int, secret []byte, limiter *probeLimiter, observer *udpICMPObserver, mode config.UDPMode) Observation {
+func probeUDPCampaignWithICMPMode(ctx context.Context, t task, timeout time.Duration, all []probe.Probe, extraRetries int, secret []byte, limiter *probeLimiter, observer *udpICMPObserver, mode config.UDPMode, feedback *udpFeedback) Observation {
 	var selected []probe.Probe
 	switch mode {
 	case config.UDPBasic:
@@ -173,6 +176,9 @@ func probeUDPCampaignWithICMPMode(ctx context.Context, t task, timeout time.Dura
 		}
 	}
 	flow := udpFlow{source: localIP.Unmap().WithZone(""), target: t.target.Unmap().WithZone(""), sourcePort: uint16(local.Port), targetPort: t.port}
+	tx := &observe.UDPTransaction{Schema: observe.UDPTransactionSchema, SourcePorts: []uint16{flow.sourcePort}}
+	o.UDP = tx
+	var seen udpSeen
 	icmp := observer.register(flow)
 	defer func() { observer.unregister(flow) }()
 	watch := func(c *net.UDPConn) func() bool {
@@ -191,9 +197,16 @@ func probeUDPCampaignWithICMPMode(ctx context.Context, t task, timeout time.Dura
 		for i := 0; i < 8; i++ {
 			select {
 			case event := <-icmp:
+				// An exact checksum names the attempt. With UDP checksum offload
+				// (veth, virtual NICs) the quote carries only the pseudo-header
+				// sum, equal for every send of this length: newest wins, attempt unknown.
+				exact := false
+				for j := len(recent) - 1; j >= 0 && !exact; j-- {
+					exact = event.length == recent[j].length && event.checksum == recent[j].checksum
+				}
 				for j := len(recent) - 1; j >= 0; j-- {
 					sent := recent[j]
-					if event.length == sent.length && event.checksum == sent.checksum {
+					if event.length == sent.length && (event.checksum == sent.checksum || !exact && event.checksum == udpPseudoSum(flow, sent.length)) {
 						if o.State == "open" {
 							o.PacketsRX++
 							break
@@ -203,6 +216,11 @@ func probeUDPCampaignWithICMPMode(ctx context.Context, t task, timeout time.Dura
 							o.Confidence = 85
 						}
 						o.Probe, o.RTT, o.PacketsRX = sent.probe.Name, time.Since(sent.sent), o.PacketsRX+1
+						if exact {
+							tx.Attempt = sent.attempt
+						} else {
+							o.Reason += "; offloaded checksum, attempt not distinguished"
+						}
 						return true
 					}
 				}
@@ -227,6 +245,7 @@ probeLoop:
 			observer.unregister(flow)
 			conn, boundFor = next, p.SourcePort
 			flow.sourcePort = uint16(conn.LocalAddr().(*net.UDPAddr).Port)
+			tx.SourcePorts = append(tx.SourcePorts, flow.sourcePort)
 			icmp = observer.register(flow)
 			stop = watch(conn)
 			recent = recent[:0]
@@ -240,6 +259,19 @@ probeLoop:
 			retries = 5
 		}
 		for retry := 0; retry <= retries; retry++ {
+			if delay := feedback.retryDelay(t.target, retry); delay > 0 {
+				if len(tx.RetryDelays) < 32 {
+					tx.RetryDelays = append(tx.RetryDelays, delay)
+				}
+				timer := time.NewTimer(delay)
+				select {
+				case <-timer.C:
+				case <-ctx.Done():
+					timer.Stop()
+					o.State, o.Reason = "error", ctx.Err().Error()
+					return o
+				}
+			}
 			if err := limiter.WaitFor(ctx, t.target); err != nil {
 				o.State, o.Reason = "error", err.Error()
 				return o
@@ -247,7 +279,8 @@ probeLoop:
 			o.Probe = p.Name
 			o.ProbesAttempted = append(o.ProbesAttempted, p.Name)
 			attempt++
-			request := probe.Prepare(p, probe.Token(secret, t.target.String(), t.port, p.Name, attempt))
+			token := probe.Token(secret, t.target.String(), t.port, p.Name, attempt)
+			request := probe.Prepare(p, token)
 			deadline := time.Now().Add(probeTimeout)
 			if d, ok := ctx.Deadline(); ok && d.Before(deadline) {
 				deadline = d
@@ -282,7 +315,7 @@ probeLoop:
 				recent = recent[:31]
 			}
 			recent = append(recent, sentProbe{probe: p, request: request, sent: start,
-				length: uint16(len(request) + 8), checksum: udpChecksum(flow, request)})
+				length: uint16(len(request) + 8), checksum: udpChecksum(flow, request), token: token, attempt: retry + 1})
 			// A late response to a previous attempt must not be mistaken for this
 			// attempt. Continue reading until a matching token or the deadline.
 			for received := 0; received < 16 && time.Now().Before(deadline); {
@@ -314,14 +347,22 @@ probeLoop:
 						continue probeLoop
 					}
 					o.State, o.Confidence, o.Reason, o.PacketsRX = "closed", 95, "ICMP port unreachable", o.PacketsRX+1
+					tx.Attempt = retry + 1
 					return o
 				}
-				if isUDPFiltered(err) {
+				// Linux reports ICMPv6 administratively prohibited as EACCES on
+				// the reading socket; on a send it can mean a local refusal.
+				prohibited := errors.Is(err, syscall.EACCES)
+				if isUDPFiltered(err) || prohibited {
 					if o.State == "open" {
 						o.PacketsRX++
 						continue probeLoop
 					}
 					o.State, o.Confidence, o.Reason, o.PacketsRX = "filtered", 85, "network/host unreachable (socket ICMP error)", o.PacketsRX+1
+					if prohibited {
+						o.Reason = "administratively prohibited (socket ICMP error)"
+					}
+					tx.Attempt = retry + 1
 					return o
 				}
 				if isTimeout(err) {
@@ -337,6 +378,16 @@ probeLoop:
 				}
 				o.PacketsRX++
 				received++
+				tx.Datagrams++
+				tx.Bytes += n
+				if tx.Datagrams > maxUDPDatagrams || tx.Bytes > maxUDPBytes {
+					tx.Capped = true
+					break probeLoop
+				}
+				if !seen.add(buf[:n]) {
+					tx.Duplicates++
+					continue
+				}
 				if n > 128 {
 					o.ResponseHex = hex.EncodeToString(buf[:128])
 				} else {
@@ -352,6 +403,7 @@ probeLoop:
 						if o.Confidence < 80 {
 							o.State, o.Confidence, o.Reason = "open", 80, "socket-scoped UDP response; probe identity unconfirmed"
 							o.Probe, o.RTT = matched.probe.Name, time.Since(matched.sent)
+							tx.Attempt, tx.PeerPort = matched.attempt, uint16(addr.Port)
 							socketResponseProbe, socketResponseRTT, socketResponseHex = o.Probe, o.RTT, o.ResponseHex
 						}
 						continue probeLoop
@@ -373,6 +425,24 @@ probeLoop:
 					o.Probe = matched.probe.Name
 					o.Fields = probe.Extract(matched.probe, buf[:n])
 					o.State, o.Confidence, o.Reason, o.RTT = "open", confidence, reason, time.Since(matched.sent)
+					tx.PeerPort, tx.Attempt = uint16(addr.Port), matched.attempt
+					if peer != nil {
+						tx.PeerPort = uint16(peer.Port)
+					}
+					if !isUntokenedMatcher(matched.probe.Matcher) {
+						tx.Token = fmt.Sprintf("%016x", matched.token)
+					}
+					if !matched.sent.Equal(recent[len(recent)-1].sent) {
+						tx.Late++
+					}
+					tx.ProtocolTruncated = probe.Truncated(matched.probe, buf[:n])
+					wait := min(max(2*o.RTT, 10*time.Millisecond), 100*time.Millisecond)
+					if _, total, ok := probe.Segment(matched.probe, matched.request, buf[:n]); ok && total > 1 {
+						wait = max(wait, time.Until(deadline)) // missing frames get the probe's own timeout
+					}
+					if whole := lingerUDP(conn, unconnected, addr, matched, buf[:n], recent, wait, &seen, &o); whole != nil {
+						o.Fields = probe.Extract(matched.probe, whole)
+					}
 					if isBACnetMatcher(matched.probe.Matcher) {
 						enrichBACnet(ctx, conn, addr, t.target, t.port, timeout, secret, limiter, &o)
 					}
@@ -382,6 +452,7 @@ probeLoop:
 				if o.State != "open" {
 					o.State, o.Confidence, o.Reason = "open", 75, "UDP response with unknown fingerprint"
 					o.RTT = time.Since(start)
+					tx.Attempt, tx.PeerPort = retry+1, uint16(addr.Port)
 					socketResponseProbe, socketResponseRTT, socketResponseHex = p.Name, o.RTT, o.ResponseHex
 				}
 			}
