@@ -44,9 +44,58 @@ length and checksum. Without that permission the result notes that raw ICMP is
 unavailable, and connected UDP sockets still classify port-unreachable errors
 when the OS delivers them.
 
+With checksum offload (veth peers, many virtual NICs) the quoted UDP checksum is
+still the pseudo-header sum, the same for every send of that length. nyxr then
+still correlates the error to the flow but leaves `attempt` unset and adds
+`offloaded checksum, attempt not distinguished` to the reason. On Linux, a
+connected socket reports ICMPv6 administratively prohibited as a permission
+error; nyxr classifies it as `filtered`.
+
 **Adaptive retries.** `--udp-retries` sets extra attempts per probe. When
 feedback on a host suggests loss or ICMP rate limiting, later ports on that host
-get one additional adaptive retry. `--rate` counts retries too.
+get one additional adaptive retry, and retries are paced:
+
+| Host feedback | Wait before retry *n* |
+| --- | --- |
+| None | none; the probe timeout already separates attempts |
+| Loss: a reply answered a later attempt | 2 × smoothed RTT (at least 10 ms), raised by the measured loss ratio, doubled for each further retry |
+| ICMP rate limiting: an ICMP error, then silence | 1 s, the Linux default per-peer ICMP refill interval |
+
+The wait is capped at 1 s and recorded in `udp_transaction.retry_delays_ns`.
+Every send, retries and BACnet follow-up reads included, passes the global,
+host, subnet and interface rate limits (`--rate` and the scoped rates).
+Silence stays `open|filtered` however many attempts were made.
+
+### Transactions
+
+Each UDP port result carries a `udp_transaction` record
+(`nyxr-udp-transaction/v1`):
+
+| Field | Meaning |
+| --- | --- |
+| `source_ports` | Local ports in use order. A probe that needs a fixed source port (IKE 500/4500) gets its own socket, and later replies to the earlier socket are not read |
+| `peer_port` | Source port of the answering datagram (a TFTP transfer port differs from the target port) |
+| `token` | The transaction token the reply had to echo, such as the DNS ID or SNMP request ID. Absent for protocols without one |
+| `attempt` | Which send of the matched probe was answered (1 = first) |
+| `datagrams`, `bytes` | Every datagram read on the probe sockets, and their total size |
+| `duplicates` | Byte-identical repeats. They are counted but not matched again |
+| `late` | Validated replies to an earlier attempt that arrived after a newer send |
+| `capped` | Reading stopped at the bound: 256 datagrams or 1 MiB per port |
+| `protocol_truncated` | The peer marked its reply truncated (DNS TC). nyxr does not retry over TCP |
+| `segments` | A reply the protocol split into numbered frames |
+
+After a validated reply, nyxr keeps reading the socket for twice the RTT
+(10–100 ms), so duplicates, late replies and extra datagrams are recorded
+rather than left unread. Further replies never change the validated result.
+
+**Segmented replies.** Only memcached's UDP frame header (request ID,
+sequence, total) is reassembled, because it is the only protocol in the
+catalog that numbers its frames. A reply may use up to 16 frames, and missing
+frames get the probe's own timeout. `segments` reports `expected`, `received`,
+`malformed` and `complete`. An incomplete reply stays incomplete: fields come
+from the first frame only, and the reason ends with `segmented reply
+incomplete`. Frames that echo the request ID but break the frame rules are
+kept as unmatched evidence.
 
 ## Probe strategies
 

@@ -78,7 +78,7 @@ func TestUDPBasicAndCommonFallbackSendEmptyDatagram(t *testing.T) {
 			}()
 			port := uint16(server.LocalAddr().(*net.UDPAddr).Port)
 			got := probeUDPCampaignWithICMPMode(context.Background(), task{target: netip.MustParseAddr("127.0.0.1"), port: port, transport: "udp"},
-				100*time.Millisecond, all, 0, []byte("secret"), newProbeLimiter(0), nil, mode)
+				100*time.Millisecond, all, 0, []byte("secret"), newProbeLimiter(0), nil, mode, nil)
 			wantProbe := "udp-empty"
 			if mode == config.UDPCommon {
 				wantProbe = "udp-null"
@@ -119,7 +119,7 @@ func TestUDPFullFindsSNMPv3OnNonstandardPort(t *testing.T) {
 		}
 	}()
 	got := probeUDPCampaignWithICMPMode(context.Background(), task{target: netip.MustParseAddr("127.0.0.1"), port: port, transport: "udp"},
-		40*time.Millisecond, all, 0, []byte("secret"), newProbeLimiter(0), nil, config.UDPFull)
+		40*time.Millisecond, all, 0, []byte("secret"), newProbeLimiter(0), nil, config.UDPFull, nil)
 	if got.State != "open" || got.Service != "snmp" || got.Probe != "snmp-v3-discovery" ||
 		got.Fields["snmp.engine_id_data"] != "54:a2:74:df:db:42" || got.Fields["snmp.engine_boots"] != "2" {
 		t.Fatalf("deep scan should identify SNMPv3 on port %d: %+v", port, got)

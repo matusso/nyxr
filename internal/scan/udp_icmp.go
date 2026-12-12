@@ -197,6 +197,23 @@ func parseICMPUDP(raw []byte) (icmpUDPError, bool) {
 	return event, event.flow.sourcePort != 0 && event.flow.targetPort != 0 && event.length >= 8
 }
 
+// udpPseudoSum is the folded, uncomplemented pseudo-header sum a sender with
+// UDP checksum offload leaves in the header until the NIC completes it. An
+// ICMP error generated before completion (veth peers) quotes this value.
+func udpPseudoSum(flow udpFlow, length uint16) uint16 {
+	var sum uint32
+	for _, a := range [][]byte{flow.source.AsSlice(), flow.target.AsSlice()} {
+		for i := 0; i+1 < len(a); i += 2 {
+			sum += uint32(binary.BigEndian.Uint16(a[i:]))
+		}
+	}
+	sum += 17 + uint32(length)
+	for sum>>16 != 0 {
+		sum = (sum & 0xffff) + (sum >> 16)
+	}
+	return uint16(sum)
+}
+
 func udpChecksum(flow udpFlow, request []byte) uint16 {
 	var sum uint32
 	add := func(data []byte) {

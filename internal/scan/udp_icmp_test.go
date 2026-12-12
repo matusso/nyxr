@@ -3,13 +3,18 @@ package scan
 import (
 	"context"
 	"encoding/binary"
+	"encoding/hex"
+	"io"
 	"net"
 	"net/netip"
+	"os"
+	"strings"
 	"testing"
 	"time"
 
 	"github.com/gopacket/gopacket"
 	"github.com/gopacket/gopacket/layers"
+	"github.com/matusso/nyxr/internal/capture"
 	"github.com/matusso/nyxr/internal/probe"
 )
 
@@ -108,42 +113,50 @@ func TestUDPChecksumMatchesWireEncoding(t *testing.T) {
 }
 
 func TestUDPCampaignCorrelatesInjectedICMP(t *testing.T) {
-	server, err := net.ListenUDP("udp4", &net.UDPAddr{IP: net.IPv4(127, 0, 0, 1)})
-	if err != nil {
-		t.Skipf("loopback unavailable: %v", err)
-	}
-	defer server.Close()
-	port := uint16(server.LocalAddr().(*net.UDPAddr).Port)
-	observer := &udpICMPObserver{waiters: make(map[udpFlow]chan icmpUDPError), v4: true}
-	p := probe.Probe{Name: "dns-test", Payload: make([]byte, 12), Matcher: "dns"}
-	go func() {
-		var request [32]byte
-		n, _, readErr := server.ReadFromUDP(request[:])
-		if readErr != nil {
-			return
+	for _, offloaded := range []bool{false, true} {
+		server, err := net.ListenUDP("udp4", &net.UDPAddr{IP: net.IPv4(127, 0, 0, 1)})
+		if err != nil {
+			t.Skipf("loopback unavailable: %v", err)
 		}
-		observer.mu.RLock()
-		var flow udpFlow
-		for f := range observer.waiters {
-			flow = f
+		defer server.Close()
+		port := uint16(server.LocalAddr().(*net.UDPAddr).Port)
+		observer := &udpICMPObserver{waiters: make(map[udpFlow]chan icmpUDPError), v4: true}
+		p := probe.Probe{Name: "dns-test", Payload: make([]byte, 12), Matcher: "dns"}
+		go func() {
+			var request [32]byte
+			n, _, readErr := server.ReadFromUDP(request[:])
+			if readErr != nil {
+				return
+			}
+			observer.mu.RLock()
+			var flow udpFlow
+			for f := range observer.waiters {
+				flow = f
+			}
+			observer.mu.RUnlock()
+			if !flow.source.IsValid() {
+				return
+			}
+			bad := quotedICMP(false, 3, flow, []byte{99})
+			if event, ok := parseICMPUDP(bad); ok {
+				observer.dispatch(event)
+			}
+			good := quotedICMP(false, 3, flow, request[:n])
+			if event, ok := parseICMPUDP(good); ok {
+				if offloaded { // the quote a veth peer produces
+					event.checksum = udpPseudoSum(flow, event.length)
+				}
+				observer.dispatch(event)
+			}
+		}()
+		got := probeUDPCampaignWithICMP(context.Background(), task{target: netip.MustParseAddr("127.0.0.1"), port: port, transport: "udp"},
+			time.Second, []probe.Probe{p}, 0, []byte("secret"), newProbeLimiter(0), observer)
+		if got.State != "closed" || got.PacketsRX != 1 || got.Probe != "dns-test" {
+			t.Fatalf("offloaded=%v: got %+v", offloaded, got)
 		}
-		observer.mu.RUnlock()
-		if !flow.source.IsValid() {
-			return
+		if exact := got.UDP.Attempt == 1 && !strings.Contains(got.Reason, "offloaded"); exact == offloaded {
+			t.Fatalf("offloaded=%v: attempt %d, reason %q", offloaded, got.UDP.Attempt, got.Reason)
 		}
-		bad := quotedICMP(false, 3, flow, []byte{99})
-		if event, ok := parseICMPUDP(bad); ok {
-			observer.dispatch(event)
-		}
-		good := quotedICMP(false, 3, flow, request[:n])
-		if event, ok := parseICMPUDP(good); ok {
-			observer.dispatch(event)
-		}
-	}()
-	got := probeUDPCampaignWithICMP(context.Background(), task{target: netip.MustParseAddr("127.0.0.1"), port: port, transport: "udp"},
-		time.Second, []probe.Probe{p}, 0, []byte("secret"), newProbeLimiter(0), observer)
-	if got.State != "closed" || got.PacketsRX != 1 || got.Probe != "dns-test" {
-		t.Fatalf("got %+v", got)
 	}
 }
 
@@ -193,4 +206,55 @@ func TestUDPFeedbackRetryBonus(t *testing.T) {
 	if f.retryBonus(other) != 1 {
 		t.Fatal("delayed reply should gain one retry")
 	}
+}
+
+// testdata/udp-icmp-veth.pcap holds the ICMPv4/ICMPv6 errors captured by
+// tests/lab/linux-netns.sh (udp-icmp.pcap): port unreachable for 53002 and
+// administratively prohibited for 53004, quoting veth probes whose UDP
+// checksum was still the offloaded pseudo-header sum.
+func TestQuotedICMPUDPLabCapture(t *testing.T) {
+	f, err := os.Open("testdata/udp-icmp-veth.pcap")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	r, err := capture.NewReader(f)
+	if err != nil {
+		t.Fatal(err)
+	}
+	payloads := map[uint16][]byte{11: {1, 2, 3}, 25: mustHex(t, "00016e7978722d6c6162006f6374657400")}
+	want := map[uint16]string{53002: "closed", 53004: "filtered"}
+	var v4, v6 int
+	for {
+		frame, err := r.Next()
+		if err == io.EOF {
+			break
+		}
+		if err != nil {
+			t.Fatal(err)
+		}
+		event, ok := parseICMPUDP(frame[14:]) // Ethernet
+		if !ok || event.state != want[event.flow.targetPort] {
+			t.Fatalf("frame %x: %+v %v", frame, event, ok)
+		}
+		if event.flow.source.Is4() {
+			v4++
+		} else {
+			v6++
+		}
+		if event.checksum != udpPseudoSum(event.flow, event.length) || event.checksum == udpChecksum(event.flow, payloads[event.length]) {
+			t.Fatalf("quoted checksum %04x is not the offloaded pseudo-header sum: %+v", event.checksum, event)
+		}
+	}
+	if v4 != 4 || v6 != 4 {
+		t.Fatalf("fixture events v4=%d v6=%d", v4, v6)
+	}
+}
+
+func mustHex(t *testing.T, s string) []byte {
+	b, err := hex.DecodeString(s)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return b
 }

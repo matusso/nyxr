@@ -309,6 +309,49 @@ func TestRPCAndMemcachedUDPProbes(t *testing.T) {
 	}
 }
 
+func TestSegmentAndTruncated(t *testing.T) {
+	all, err := Builtins()
+	if err != nil {
+		t.Fatal(err)
+	}
+	memcached := ForPort(all, 11211)[0]
+	request := Prepare(memcached, 0x1234)
+	frame := func(seq, total uint16, body string) []byte {
+		b := []byte{0x12, 0x34, byte(seq >> 8), byte(seq), byte(total >> 8), byte(total), 0, 0}
+		return append(b, body...)
+	}
+	if !Match(memcached, request, frame(0, 2, "VERSION 1.6.0")) {
+		t.Fatal("first frame of a two-frame reply rejected")
+	}
+	if seq, total, ok := Segment(memcached, request, frame(1, 2, "\r\n")); !ok || seq != 1 || total != 2 {
+		t.Fatalf("continuation frame: %d/%d %v", seq, total, ok)
+	}
+	for name, bad := range map[string][]byte{
+		"seq beyond total": frame(2, 2, ""),
+		"zero total":       frame(0, 0, ""),
+		"unbounded total":  frame(0, MaxSegments+1, "VERSION x"),
+		"wrong request":    append([]byte{0x99, 0x99}, frame(1, 2, "")[2:]...),
+		"short":            {0x12, 0x34, 0},
+	} {
+		if _, _, ok := Segment(memcached, request, bad); ok {
+			t.Fatalf("%s accepted as a segment", name)
+		}
+	}
+	if Match(memcached, request, frame(0, MaxSegments+1, "VERSION x")) {
+		t.Fatal("unbounded segment count matched")
+	}
+	dns := Probe{Name: "dns", Payload: make([]byte, 12), Matcher: "dns"}
+	reply := make([]byte, 12)
+	reply[2] = 0x80
+	if Truncated(dns, reply) {
+		t.Fatal("complete DNS reply flagged truncated")
+	}
+	reply[2] |= 0x02
+	if !Truncated(dns, reply) || Truncated(memcached, reply) {
+		t.Fatal("DNS TC bit not reported, or reported for another protocol")
+	}
+}
+
 func TestNativeProbeValidation(t *testing.T) {
 	const valid = "name: custom\ntransport: udp\nports: [9999]\nsafety: safe\npayload:\n  encoding: base64\n  data: AQID\nmatch:\n  - type: any\n"
 	p, err := Parse(strings.NewReader(valid), "")

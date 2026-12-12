@@ -86,10 +86,11 @@ type Observation struct {
 	AppFingerprints      []AppFingerprint      `json:"app_fingerprints,omitempty"`
 	FingerprintConflicts []FingerprintConflict `json:"fingerprint_conflicts,omitempty"`
 	// Evidence lists every deep-probe exchange, matched or not.
-	Evidence          []Evidence     `json:"evidence,omitempty"`
-	EvidenceTruncated bool           `json:"evidence_truncated,omitempty"`
-	Signals           []DeviceSignal `json:"signals,omitempty"`
-	TCPStack          *TCPStack      `json:"tcp_stack,omitempty"`
+	Evidence          []Evidence      `json:"evidence,omitempty"`
+	EvidenceTruncated bool            `json:"evidence_truncated,omitempty"`
+	Signals           []DeviceSignal  `json:"signals,omitempty"`
+	TCPStack          *TCPStack       `json:"tcp_stack,omitempty"`
+	UDP               *UDPTransaction `json:"udp_transaction,omitempty"`
 }
 
 // ServiceHypothesis records a posterior probability after the last response.
