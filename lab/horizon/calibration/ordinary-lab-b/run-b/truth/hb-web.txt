@@ -1,0 +1,42 @@
+2026-12-12T12:06:07Z
+Linux 7.0.14-32-pve
+12.7
+2: eth0    inet 192.168.1.155/24 brd 192.168.1.255 scope global dynamic eth0\       valid_lft 85980sec preferred_lft 85980sec
+3: eth1    inet 192.168.1.42/24 brd 192.168.1.255 scope global dynamic eth1\       valid_lft 85981sec preferred_lft 85981sec
+LISTEN 0      100    127.0.0.1:25   0.0.0.0:* users:(("master",pid=372,fd=13))                                               
+LISTEN 0      511      0.0.0.0:6379 0.0.0.0:* users:(("redis-server",pid=1191,fd=6))                                         
+LISTEN 0      511      0.0.0.0:80   0.0.0.0:* users:(("nginx",pid=1183,fd=5),("nginx",pid=1182,fd=5),("nginx",pid=1181,fd=5))
+LISTEN 0      511      0.0.0.0:443  0.0.0.0:* users:(("nginx",pid=1183,fd=7),("nginx",pid=1182,fd=7),("nginx",pid=1181,fd=7))
+LISTEN 0      100        [::1]:25      [::]:* users:(("master",pid=372,fd=14))                                               
+LISTEN 0      4096           *:22         *:* users:(("sshd",pid=220,fd=3),("systemd",pid=1,fd=59))                          
+LISTEN 0      32             *:21         *:* users:(("vsftpd",pid=1186,fd=3))                                               
+LISTEN 0      511         [::]:80      [::]:* users:(("nginx",pid=1183,fd=6),("nginx",pid=1182,fd=6),("nginx",pid=1181,fd=6))
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy accept;
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
+table inet lab {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		tcp dport 9100 drop
+	}
+}
+nginx	1.22.1-9+deb12u12
+openssh-server	1:9.2p1-2+deb12u3
+postfix	3.7.11-0+deb12u1
+redis-server	5:7.0.15-1~deb12u10
+vsftpd	3.0.3-13+b2
+256 SHA256:UwnwXLEksuQbWjq2C8yIB6huSEEP1t4QFfvM9bFC3oY root@nyxr78-hb-web (ECDSA)
+256 SHA256:QP+3iQQYBIXOZMtMFRzqPg2N8nGxYONHzpo/+Dna4os root@nyxr78-hb-web (ED25519)
+3072 SHA256:CHqZ3vGc6w6Tk161V6ekkoYb+metO+qxpFbRE6V2RBY root@nyxr78-hb-web (RSA)
+sha256 Fingerprint=34:2C:ED:D1:52:E9:14:CC:55:8A:FA:8E:E1:81:B8:4C:27:5E:98:24:B3:95:22:83:89:A5:16:7F:17:60:21:2E
+subject=CN = lab-shared-b.lab.invalid
