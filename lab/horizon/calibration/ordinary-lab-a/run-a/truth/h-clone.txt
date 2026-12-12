@@ -1,0 +1,47 @@
+2026-12-11T20:26:32Z
+Linux 7.0.14-29-pve
+13.1
+2: eth0    inet 192.168.1.81/24 brd 192.168.1.255 scope global dynamic eth0\       valid_lft 82160sec preferred_lft 82160sec
+LISTEN 0      1024     0.0.0.0:11211 0.0.0.0:* users:(("memcached",pid=4998,fd=26))                   
+LISTEN 0      100    127.0.0.1:25    0.0.0.0:* users:(("master",pid=329,fd=13))                       
+LISTEN 0      100      0.0.0.0:110   0.0.0.0:* users:(("dovecot",pid=4903,fd=37))                     
+LISTEN 0      4096     0.0.0.0:80    0.0.0.0:* users:(("lighttpd",pid=4895,fd=5))                     
+LISTEN 0      100      0.0.0.0:143   0.0.0.0:* users:(("dovecot",pid=4903,fd=33))                     
+LISTEN 0      100      0.0.0.0:995   0.0.0.0:* users:(("dovecot",pid=4903,fd=39))                     
+LISTEN 0      100      0.0.0.0:993   0.0.0.0:* users:(("dovecot",pid=4903,fd=35))                     
+LISTEN 0      80       0.0.0.0:3306  0.0.0.0:* users:(("mariadbd",pid=4912,fd=28))                    
+LISTEN 0      100        [::1]:25       [::]:* users:(("master",pid=329,fd=14))                       
+LISTEN 0      100         [::]:110      [::]:* users:(("dovecot",pid=4903,fd=38))                     
+LISTEN 0      4096        [::]:80       [::]:* users:(("lighttpd",pid=4895,fd=4))                     
+LISTEN 0      4096           *:22          *:* users:(("sshd",pid=4884,fd=3),("systemd",pid=1,fd=132))
+LISTEN 0      100         [::]:143      [::]:* users:(("dovecot",pid=4903,fd=34))                     
+LISTEN 0      100         [::]:995      [::]:* users:(("dovecot",pid=4903,fd=40))                     
+LISTEN 0      100         [::]:993      [::]:* users:(("dovecot",pid=4903,fd=36))                     
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy accept;
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
+table inet lab {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		tcp dport 9100 drop
+	}
+}
+dovecot-core	1:2.4.1+dfsg1-6+deb13u7
+lighttpd	1.4.79-2
+mariadb-server	1:11.8.9+ds-0+deb13u1
+memcached	1.6.38-1
+openssh-server	1:10.0p1-7
+postfix	3.10.4-1~deb13u1
+256 SHA256:ZJRn4OpoH3pQ3+74O9vjdmuL8nUzpMdtGLdPY5BzZ+Y root@nyxr78-h-mix (ECDSA)
+256 SHA256:PDnsMePTtYR64PVBmdEmbVggRUU/lkpzSuAKcedEczE root@nyxr78-h-mix (ED25519)
+3072 SHA256:6PBhOm1wckFA1XRGLxSV7to0ArEu5SHg71C6Vo7C6ow root@nyxr78-h-mix (RSA)

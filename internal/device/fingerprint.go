@@ -136,7 +136,7 @@ func (c *Collector) Results() []observe.Observation {
 				} else {
 					attrs["device.os_family"], attrs["device.os_confidence"] = family, strconv.Itoa(score)
 					attrs["device.os_confidence_method"] = "heuristic"
-					attrs["device.os_confidence_model"] = "nyxr-tcp-stack/v1"
+					attrs["device.os_confidence_model"] = "nyxr-tcp-stack/v2"
 				}
 			}
 		} else if len(s.stackOS) > 1 {

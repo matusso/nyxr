@@ -1,0 +1,1113 @@
+{
+ "id": "ordinary-lab-b",
+ "registered_at": "2026-12-12T12:06:29Z",
+ "record_ref": "git: lab/horizon/calibration/ordinary-lab-b/{registration.json,manifest.json,harness.py,PLAN.md} as first committed on branch issue-78-measured-corpus",
+ "population": "Re-scan of ordinary-lab-a's four tuning machines (t-web, t-mail, t-db LXCs; t-bsd FreeBSD VM) with the frozen candidate revision, plus fresh holdout machines never scanned before: three throwaway Debian 11/12/13 unprivileged LXCs on Proxmox pve2 (vmbr0, DHCP IPv4, shared pve2 kernel) and a Kali Linux arm64 VMware Fusion guest (kernel 7.2, host-only 192.168.254.0/24). TCP IPv4 only. Scanner: macOS on Apple silicon (en0 to the LAN, bridge101 to Fusion guests).",
+ "model_ref": "nyxr source b13a8bc (frozen after ordinary-lab-a tuning: darwin connect ECN grace, FreeBSD 15 stack rule) at the registration commit; scoring rules nyxr-rules/v1, nyxr-planner/v1, nyxr-tcp-stack/v2, nyxr-identity/v2; scanner argv in manifest.json",
+ "cases": [
+  {
+   "id": "t-web:port_state:21",
+   "group": "t-web",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-web:port_state:22",
+   "group": "t-web",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-web:port_state:80",
+   "group": "t-web",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-web:port_state:443",
+   "group": "t-web",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-web:port_state:6379",
+   "group": "t-web",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-web:port_state:8080",
+   "group": "t-web",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-web:port_state:9100",
+   "group": "t-web",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-web:protocol:21",
+   "group": "t-web",
+   "split": "tuning",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-web:product:21",
+   "group": "t-web",
+   "split": "tuning",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-web:protocol:22",
+   "group": "t-web",
+   "split": "tuning",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-web:product:22",
+   "group": "t-web",
+   "split": "tuning",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-web:protocol:80",
+   "group": "t-web",
+   "split": "tuning",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-web:product:80",
+   "group": "t-web",
+   "split": "tuning",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-web:protocol:443",
+   "group": "t-web",
+   "split": "tuning",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-web:product:443",
+   "group": "t-web",
+   "split": "tuning",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-web:protocol:6379",
+   "group": "t-web",
+   "split": "tuning",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-web:product:6379",
+   "group": "t-web",
+   "split": "tuning",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-web:os",
+   "group": "pve2-shared-kernel",
+   "split": "tuning",
+   "kind": "os",
+   "model": "nyxr-tcp-stack/v2",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-mail:port_state:22",
+   "group": "t-mail",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-mail:port_state:25",
+   "group": "t-mail",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-mail:port_state:110",
+   "group": "t-mail",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-mail:port_state:143",
+   "group": "t-mail",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-mail:port_state:3306",
+   "group": "t-mail",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-mail:port_state:8080",
+   "group": "t-mail",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-mail:port_state:9100",
+   "group": "t-mail",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-mail:protocol:22",
+   "group": "t-mail",
+   "split": "tuning",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-mail:product:22",
+   "group": "t-mail",
+   "split": "tuning",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-mail:protocol:25",
+   "group": "t-mail",
+   "split": "tuning",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-mail:product:25",
+   "group": "t-mail",
+   "split": "tuning",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-mail:protocol:110",
+   "group": "t-mail",
+   "split": "tuning",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-mail:product:110",
+   "group": "t-mail",
+   "split": "tuning",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-mail:protocol:143",
+   "group": "t-mail",
+   "split": "tuning",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-mail:product:143",
+   "group": "t-mail",
+   "split": "tuning",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-mail:protocol:3306",
+   "group": "t-mail",
+   "split": "tuning",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-mail:product:3306",
+   "group": "t-mail",
+   "split": "tuning",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-mail:os",
+   "group": "pve2-shared-kernel",
+   "split": "tuning",
+   "kind": "os",
+   "model": "nyxr-tcp-stack/v2",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-db:port_state:22",
+   "group": "t-db",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-db:port_state:80",
+   "group": "t-db",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-db:port_state:443",
+   "group": "t-db",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-db:port_state:5432",
+   "group": "t-db",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-db:port_state:8080",
+   "group": "t-db",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-db:port_state:9100",
+   "group": "t-db",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-db:port_state:11211",
+   "group": "t-db",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-db:protocol:22",
+   "group": "t-db",
+   "split": "tuning",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-db:product:22",
+   "group": "t-db",
+   "split": "tuning",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-db:protocol:80",
+   "group": "t-db",
+   "split": "tuning",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-db:product:80",
+   "group": "t-db",
+   "split": "tuning",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-db:protocol:443",
+   "group": "t-db",
+   "split": "tuning",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-db:product:443",
+   "group": "t-db",
+   "split": "tuning",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-db:protocol:5432",
+   "group": "t-db",
+   "split": "tuning",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-db:product:5432",
+   "group": "t-db",
+   "split": "tuning",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-db:protocol:11211",
+   "group": "t-db",
+   "split": "tuning",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-db:product:11211",
+   "group": "t-db",
+   "split": "tuning",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-db:os",
+   "group": "pve2-shared-kernel",
+   "split": "tuning",
+   "kind": "os",
+   "model": "nyxr-tcp-stack/v2",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-bsd:port_state:22",
+   "group": "t-bsd",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "t-bsd:port_state:53",
+   "group": "t-bsd",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "t-bsd:port_state:515",
+   "group": "t-bsd",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "t-bsd:port_state:8080",
+   "group": "t-bsd",
+   "split": "tuning",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "t-bsd:protocol:22",
+   "group": "t-bsd",
+   "split": "tuning",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "t-bsd:product:22",
+   "group": "t-bsd",
+   "split": "tuning",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "t-bsd:protocol:53",
+   "group": "t-bsd",
+   "split": "tuning",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "t-bsd:product:53",
+   "group": "t-bsd",
+   "split": "tuning",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "t-bsd:protocol:515",
+   "group": "t-bsd",
+   "split": "tuning",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "t-bsd:product:515",
+   "group": "t-bsd",
+   "split": "tuning",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "t-bsd:os",
+   "group": "t-bsd",
+   "split": "tuning",
+   "kind": "os",
+   "model": "nyxr-tcp-stack/v2",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "hb-web:port_state:21",
+   "group": "hb-web",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-web:port_state:22",
+   "group": "hb-web",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-web:port_state:80",
+   "group": "hb-web",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-web:port_state:443",
+   "group": "hb-web",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-web:port_state:6379",
+   "group": "hb-web",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-web:port_state:8080",
+   "group": "hb-web",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-web:port_state:9100",
+   "group": "hb-web",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-web:protocol:21",
+   "group": "hb-web",
+   "split": "holdout",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-web:product:21",
+   "group": "hb-web",
+   "split": "holdout",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-web:protocol:22",
+   "group": "hb-web",
+   "split": "holdout",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-web:product:22",
+   "group": "hb-web",
+   "split": "holdout",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-web:protocol:80",
+   "group": "hb-web",
+   "split": "holdout",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-web:product:80",
+   "group": "hb-web",
+   "split": "holdout",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-web:protocol:443",
+   "group": "hb-web",
+   "split": "holdout",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-web:product:443",
+   "group": "hb-web",
+   "split": "holdout",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-web:protocol:6379",
+   "group": "hb-web",
+   "split": "holdout",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-web:product:6379",
+   "group": "hb-web",
+   "split": "holdout",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-web:os",
+   "group": "pve2-shared-kernel",
+   "split": "tuning",
+   "kind": "os",
+   "model": "nyxr-tcp-stack/v2",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-mail:port_state:22",
+   "group": "hb-mail",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-mail:port_state:25",
+   "group": "hb-mail",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-mail:port_state:110",
+   "group": "hb-mail",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-mail:port_state:143",
+   "group": "hb-mail",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-mail:port_state:5432",
+   "group": "hb-mail",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-mail:port_state:8080",
+   "group": "hb-mail",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-mail:port_state:9100",
+   "group": "hb-mail",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-mail:protocol:22",
+   "group": "hb-mail",
+   "split": "holdout",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-mail:product:22",
+   "group": "hb-mail",
+   "split": "holdout",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-mail:protocol:25",
+   "group": "hb-mail",
+   "split": "holdout",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-mail:product:25",
+   "group": "hb-mail",
+   "split": "holdout",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-mail:protocol:110",
+   "group": "hb-mail",
+   "split": "holdout",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-mail:product:110",
+   "group": "hb-mail",
+   "split": "holdout",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-mail:protocol:143",
+   "group": "hb-mail",
+   "split": "holdout",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-mail:product:143",
+   "group": "hb-mail",
+   "split": "holdout",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-mail:protocol:5432",
+   "group": "hb-mail",
+   "split": "holdout",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-mail:product:5432",
+   "group": "hb-mail",
+   "split": "holdout",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-mail:os",
+   "group": "pve2-shared-kernel",
+   "split": "tuning",
+   "kind": "os",
+   "model": "nyxr-tcp-stack/v2",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-db:port_state:22",
+   "group": "hb-db",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-db:port_state:80",
+   "group": "hb-db",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-db:port_state:443",
+   "group": "hb-db",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-db:port_state:3306",
+   "group": "hb-db",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-db:port_state:8080",
+   "group": "hb-db",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-db:port_state:9100",
+   "group": "hb-db",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-db:port_state:11211",
+   "group": "hb-db",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-db:protocol:22",
+   "group": "hb-db",
+   "split": "holdout",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-db:product:22",
+   "group": "hb-db",
+   "split": "holdout",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-db:protocol:80",
+   "group": "hb-db",
+   "split": "holdout",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-db:product:80",
+   "group": "hb-db",
+   "split": "holdout",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-db:protocol:443",
+   "group": "hb-db",
+   "split": "holdout",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-db:product:443",
+   "group": "hb-db",
+   "split": "holdout",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-db:protocol:3306",
+   "group": "hb-db",
+   "split": "holdout",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-db:product:3306",
+   "group": "hb-db",
+   "split": "holdout",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-db:protocol:11211",
+   "group": "hb-db",
+   "split": "holdout",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-db:product:11211",
+   "group": "hb-db",
+   "split": "holdout",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-db:os",
+   "group": "pve2-shared-kernel",
+   "split": "tuning",
+   "kind": "os",
+   "model": "nyxr-tcp-stack/v2",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-kali:port_state:21",
+   "group": "hb-kali",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "hb-kali:port_state:22",
+   "group": "hb-kali",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "hb-kali:port_state:80",
+   "group": "hb-kali",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "hb-kali:port_state:8080",
+   "group": "hb-kali",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "hb-kali:port_state:9100",
+   "group": "hb-kali",
+   "split": "holdout",
+   "kind": "port_state",
+   "model": "nyxr-rules/v1",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "hb-kali:protocol:21",
+   "group": "hb-kali",
+   "split": "holdout",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "hb-kali:product:21",
+   "group": "hb-kali",
+   "split": "holdout",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "hb-kali:protocol:22",
+   "group": "hb-kali",
+   "split": "holdout",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "hb-kali:product:22",
+   "group": "hb-kali",
+   "split": "holdout",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "hb-kali:protocol:80",
+   "group": "hb-kali",
+   "split": "holdout",
+   "kind": "protocol",
+   "model": "nyxr-planner/v1",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "hb-kali:product:80",
+   "group": "hb-kali",
+   "split": "holdout",
+   "kind": "product",
+   "model": "nyxr-rules/v1",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "hb-kali:os",
+   "group": "hb-kali",
+   "split": "holdout",
+   "kind": "os",
+   "model": "nyxr-tcp-stack/v2",
+   "stratum": "hostonly-l2-ipv4"
+  },
+  {
+   "id": "t-web-two-addresses:asset_link",
+   "group": "pair:t-web-two-addresses",
+   "split": "tuning",
+   "kind": "asset_link",
+   "model": "nyxr-identity/v2",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-web-t-db-shared-cert:asset_link",
+   "group": "pair:t-web-t-db-shared-cert",
+   "split": "tuning",
+   "kind": "asset_link",
+   "model": "nyxr-identity/v2",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "t-mail-t-bsd-unrelated:asset_link",
+   "group": "pair:t-mail-t-bsd-unrelated",
+   "split": "tuning",
+   "kind": "asset_link",
+   "model": "nyxr-identity/v2",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-web-two-addresses:asset_link",
+   "group": "pair:hb-web-two-addresses",
+   "split": "holdout",
+   "kind": "asset_link",
+   "model": "nyxr-identity/v2",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-web-hb-db-shared-cert:asset_link",
+   "group": "pair:hb-web-hb-db-shared-cert",
+   "split": "holdout",
+   "kind": "asset_link",
+   "model": "nyxr-identity/v2",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-mail-hb-db-shared-hostkey:asset_link",
+   "group": "pair:hb-mail-hb-db-shared-hostkey",
+   "split": "holdout",
+   "kind": "asset_link",
+   "model": "nyxr-identity/v2",
+   "stratum": "lan-l2-ipv4"
+  },
+  {
+   "id": "hb-mail-hb-kali-unrelated:asset_link",
+   "group": "pair:hb-mail-hb-kali-unrelated",
+   "split": "holdout",
+   "kind": "asset_link",
+   "model": "nyxr-identity/v2",
+   "stratum": "lan-l2-ipv4"
+  }
+ ]
+}

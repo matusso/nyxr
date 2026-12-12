@@ -227,7 +227,7 @@ func classify(s observe.StackSample) []observe.StackCandidate {
 		if s.InitialTTL == 128 {
 			family, confidence = "Windows", 65
 		}
-	case "2,1,3,1,1,8,4":
+	case "2,1,3,1,1,8,4", "2,1,3,4,8": // macOS; FreeBSD 15 (measured in ordinary-lab-a)
 		if s.InitialTTL == 64 {
 			family, confidence = "BSD/macOS", 60
 		}
@@ -239,7 +239,7 @@ func classify(s observe.StackSample) []observe.StackCandidate {
 	if s.IPVersion == 6 {
 		ttl = "hop limit"
 	}
-	return []observe.StackCandidate{{Family: family, Confidence: confidence, Method: "heuristic", Model: "nyxr-tcp-stack/v1", Reasons: []string{
+	return []observe.StackCandidate{{Family: family, Confidence: confidence, Method: "heuristic", Model: "nyxr-tcp-stack/v2", Reasons: []string{
 		"native SYN/ACK option-order rule", fmt.Sprintf("estimated initial %s %d (observed %d)", ttl, s.InitialTTL, s.TTL),
 		"MSS, SACK and window scaling observed; OS versions and intermediary roles remain unverified"}}}
 }

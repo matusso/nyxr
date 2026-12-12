@@ -176,7 +176,7 @@ func base(t task, probe string) Observation {
 func probeTCP(ctx context.Context, t task, timeout time.Duration) Observation {
 	o := base(t, "tcp-connect")
 	start := time.Now()
-	d := net.Dialer{Timeout: timeout}
+	d := net.Dialer{Timeout: timeout + ecnFallback}
 	conn, err := d.DialContext(ctx, "tcp", net.JoinHostPort(t.target.String(), fmt.Sprint(t.port)))
 	o.RTT = time.Since(start)
 	o.PacketsTX = 1

@@ -1,0 +1,28 @@
+2026-12-12T12:06:13Z
+Linux 7.2.15+kali-arm64
+kali-rolling
+2: eth0    inet 192.168.254.133/24 brd 192.168.254.255 scope global dynamic noprefixroute eth0\       valid_lft 965sec preferred_lft 965sec
+LISTEN 0      128    0.0.0.0:22 0.0.0.0:* users:(("sshd",pid=5511,fd=6))
+LISTEN 0      32           *:21       *:* users:(("vsftpd",pid=83435,fd=3))
+LISTEN 0      128       [::]:22    [::]:* users:(("sshd",pid=5511,fd=7))
+LISTEN 0      511          *:80       *:* users:(("apache2",pid=83538,fd=4),("apache2",pid=83537,fd=4),("apache2",pid=83536,fd=4),("apache2",pid=83534,fd=4),("apache2",pid=83533,fd=4),("apache2",pid=83517,fd=4))
+table inet lab {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		tcp dport 9100 drop
+		tcp dport 9100 drop
+	}
+}
+apache2	2.4.71-1
+lighttpd	
+mariadb-server	1:11.8.9+ds-4
+memcached	
+nginx	1.30.6-6
+openssh-server	1:10.6p2-1
+postgresql	18+295
+redis-server	5:8.0.6-3
+vsftpd	3.0.5-1
+256 SHA256:DL6oTQicDdgiHV6HPcmqgilAf8o/LK+uwiR1DgcgYZg root@kali (ECDSA)
+256 SHA256:7p2BMC6+7EscDWGTrSk2j7BYml8a2PRP/bnSZmfPzYA root@kali (ED25519)
+512 SHA256:f/Mw51liaDldq95d8AhpF8NvmHbZvKuB9oSSB7au65U root@kali (MLDSA44-ED25519)
+3072 SHA256:rM4rMBUp4G8+u7upfmUjh52v+LLzqmpE+CAJxaewcEk root@kali (RSA)

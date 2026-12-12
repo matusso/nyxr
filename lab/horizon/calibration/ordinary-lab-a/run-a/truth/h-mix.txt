@@ -1,0 +1,46 @@
+2026-12-11T20:26:30Z
+Linux 7.0.14-29-pve
+11.7
+2: eth0    inet 192.168.1.186/24 brd 192.168.1.255 scope global dynamic eth0\       valid_lft 82127sec preferred_lft 82127sec
+LISTEN 0      4096   127.0.0.53%lo:53   0.0.0.0:* users:(("systemd-resolve",pid=102,fd=17))                                      
+LISTEN 0      511          0.0.0.0:80   0.0.0.0:* users:(("nginx",pid=6544,fd=6),("nginx",pid=6543,fd=6),("nginx",pid=6542,fd=6))
+LISTEN 0      20           0.0.0.0:25   0.0.0.0:* users:(("exim4",pid=7017,fd=5))                                                
+LISTEN 0      511          0.0.0.0:443  0.0.0.0:* users:(("nginx",pid=6544,fd=8),("nginx",pid=6543,fd=8),("nginx",pid=6542,fd=8))
+LISTEN 0      4096         0.0.0.0:5355 0.0.0.0:* users:(("systemd-resolve",pid=102,fd=12))                                      
+LISTEN 0      244          0.0.0.0:5432 0.0.0.0:* users:(("postgres",pid=7029,fd=5))                                             
+LISTEN 0      511             [::]:80      [::]:* users:(("nginx",pid=6544,fd=7),("nginx",pid=6543,fd=7),("nginx",pid=6542,fd=7))
+LISTEN 0      20              [::]:25      [::]:* users:(("exim4",pid=7017,fd=4))                                                
+LISTEN 0      4096               *:22         *:* users:(("systemd",pid=1,fd=49))                                                
+LISTEN 0      4096            [::]:5355    [::]:* users:(("systemd-resolve",pid=102,fd=14))                                      
+LISTEN 0      244             [::]:5432    [::]:* users:(("postgres",pid=7029,fd=6))                                             
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy accept;
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
+table inet lab {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		tcp dport 9100 drop
+		tcp dport 9100 drop
+	}
+}
+exim4-daemon-light	4.94.2-7+deb11u6
+lighttpd	
+nginx	1.18.0-6.1+deb11u8
+openssh-server	1:8.4p1-5+deb11u1
+postfix	3.5.18-0+deb11u1
+postgresql	13+225+deb11u1
+256 SHA256:ZJRn4OpoH3pQ3+74O9vjdmuL8nUzpMdtGLdPY5BzZ+Y root@nyxr78-h-mix (ECDSA)
+256 SHA256:PDnsMePTtYR64PVBmdEmbVggRUU/lkpzSuAKcedEczE root@nyxr78-h-mix (ED25519)
+3072 SHA256:6PBhOm1wckFA1XRGLxSV7to0ArEu5SHg71C6Vo7C6ow root@nyxr78-h-mix (RSA)
+SHA256 Fingerprint=D5:A1:C2:42:C1:12:83:AB:7B:07:22:1D:B4:1E:16:AA:EF:AB:C0:8B:7F:80:CC:01:17:D7:50:72:76:37:DA:30
+subject=CN = lab-shared-h.lab.invalid

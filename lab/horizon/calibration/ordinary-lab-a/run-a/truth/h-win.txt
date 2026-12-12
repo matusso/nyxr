@@ -1,0 +1,33 @@
+2026-12-11T22:24:32.9846316+01:00
+Microsoft Windows NT 10.0.26200.0
+:::49681 svchost
+:::49669 services
+:::49668 spoolsv
+:::49667 svchost
+:::49666 svchost
+:::49665 wininit
+:::49664 lsass
+:::47001 System
+:::5985 System
+:::445 System
+:::135 svchost
+0.0.0.0:49681 svchost
+0.0.0.0:49669 services
+0.0.0.0:49668 spoolsv
+0.0.0.0:49667 svchost
+0.0.0.0:49666 svchost
+0.0.0.0:49665 wininit
+0.0.0.0:49664 lsass
+0.0.0.0:5040 svchost
+192.168.254.130:139 System
+0.0.0.0:135 svchost
+
+Name    Enabled
+----    -------
+Domain    False
+Private   False
+Public    False
+
+
+
+fDenyTSConnections=1

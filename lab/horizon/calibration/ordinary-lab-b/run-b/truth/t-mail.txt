@@ -1,0 +1,33 @@
+2026-12-12T12:06:02Z
+Linux 7.0.14-32-pve
+11.7
+2: eth0    inet 192.168.1.176/24 brd 192.168.1.255 scope global dynamic eth0\       valid_lft 86291sec preferred_lft 86291sec
+LISTEN 0      4096   127.0.0.53%lo:53   0.0.0.0:* users:(("systemd-resolve",pid=105,fd=18))
+LISTEN 0      4096         0.0.0.0:5355 0.0.0.0:* users:(("systemd-resolve",pid=105,fd=12))
+LISTEN 0      80           0.0.0.0:3306 0.0.0.0:* users:(("mariadbd",pid=193,fd=19))       
+LISTEN 0      100          0.0.0.0:25   0.0.0.0:* users:(("master",pid=414,fd=13))         
+LISTEN 0      100          0.0.0.0:110  0.0.0.0:* users:(("dovecot",pid=259,fd=21))        
+LISTEN 0      100          0.0.0.0:143  0.0.0.0:* users:(("dovecot",pid=259,fd=38))        
+LISTEN 0      100          0.0.0.0:995  0.0.0.0:* users:(("dovecot",pid=259,fd=23))        
+LISTEN 0      100          0.0.0.0:993  0.0.0.0:* users:(("dovecot",pid=259,fd=40))        
+LISTEN 0      4096            [::]:5355    [::]:* users:(("systemd-resolve",pid=105,fd=14))
+LISTEN 0      4096               *:22         *:* users:(("systemd",pid=1,fd=39))          
+LISTEN 0      100             [::]:25      [::]:* users:(("master",pid=414,fd=14))         
+LISTEN 0      100             [::]:110     [::]:* users:(("dovecot",pid=259,fd=22))        
+LISTEN 0      100             [::]:143     [::]:* users:(("dovecot",pid=259,fd=39))        
+LISTEN 0      100             [::]:995     [::]:* users:(("dovecot",pid=259,fd=24))        
+LISTEN 0      100             [::]:993     [::]:* users:(("dovecot",pid=259,fd=41))        
+table inet lab {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		tcp dport 9100 drop
+	}
+}
+dovecot-core	1:2.3.13+dfsg1-2+deb11u4
+lighttpd	
+mariadb-server	1:10.5.29-0+deb11u1
+openssh-server	1:8.4p1-5+deb11u1
+postfix	3.5.25-0+deb11u1
+256 SHA256:UMgi/JKKo0MK/3lVLmfx2rx4jknBuSnv34AuG2dDLWg root@nyxr78-t-mail (ECDSA)
+256 SHA256:RtLvMju5CJU8ahc9hl+3UgfQc/w3kpx2wWCiuo+fsJg root@nyxr78-t-mail (ED25519)
+3072 SHA256:7Hvltb4mFY8xSUcHDIXO6KJ3KmOndyKKMkOlnpPZtBw root@nyxr78-t-mail (RSA)

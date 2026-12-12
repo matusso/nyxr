@@ -1,0 +1,4 @@
+✓ scan finished in 0:01 (1.4s)
+  tasks      7/7 • 5 found • 5.0/s
+  workers    128
+  packets    ↑ 1,509 sent (756 KB, 1.1k pkt/s) • ↓ 0 recv (0 B, 0 pkt/s) on en0

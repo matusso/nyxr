@@ -32,6 +32,7 @@ func TestNativeFamiliesAndUnknowns(t *testing.T) {
 		{"linux-no-timestamp", []byte{2, 4, 5, 180, 1, 1, 4, 2, 1, 3, 3, 7}, 64, "Linux"},
 		{"windows", []byte{2, 4, 5, 180, 1, 3, 3, 8, 1, 1, 4, 2}, 120, "Windows"},
 		{"bsd", []byte{2, 4, 5, 180, 1, 3, 3, 6, 1, 1, 8, 10, 0, 0, 0, 1, 0, 0, 0, 2, 4, 2, 0, 0}, 64, "BSD/macOS"},
+		{"freebsd-15", []byte{2, 4, 5, 180, 1, 3, 3, 8, 4, 2, 8, 10, 0, 0, 0, 1, 0, 0, 0, 2}, 64, "BSD/macOS"},
 		{"ttl-alone", nil, 64, ""}, {"incompatible-ttl", linuxOptions, 128, ""},
 		{"generic-mss", []byte{2, 4, 5, 180}, 64, ""},
 	} {

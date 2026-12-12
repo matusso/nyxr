@@ -1,0 +1,10 @@
+2026-10-19T19:33:01Z
+FreeBSD 15.1-RELEASE-p4
+USER    COMMAND     PID FD PROTO LOCAL ADDRESS         FOREIGN ADDRESS      
+root    lpd        4219  7 tcp4  *:515                 *:*                  
+unbound local-unbo 4168  4 tcp4  *:53                  *:*                  
+root    sshd       1414  7 tcp4  *:22                  *:*                  
+pfctl: /dev/pf: No such file or directory
+256 SHA256:aWFd0ffH8fhXDNPhiGRtj1QQuUX6LdfPoXx/kKxF49Y root@bsd (ECDSA)
+256 SHA256:1AIwtxybUM7W8HamntucFEPp2S30m6iCSFsQ4UFLuQc root@bsd (ED25519)
+3072 SHA256:uGhAfOvyc8WEIwongmVHkpwVeiC0vHPk789RbNxDWM4 root@bsd (RSA)

@@ -20,7 +20,7 @@ This page is the single status tracker: what the repository implements today, wh
 | Portable scans | Partial | TCP connect and UDP socket scans on IPv4/IPv6; privileged ICMP echo, ARP/NDP discovery and raw IPv4/IPv6 SYN with automatic next hops; guarded raw research probes | Privileged live validation on macOS and Windows |
 | Packet path | Partial | Shared decoder; bounded asynchronous raw SYN engine; AF_PACKET, BPF and Npcap backends; opt-in Linux AF_XDP copy mode; `nyxr-packetd` privilege split | Live runtime gates, multi-queue RX, measured throughput and drops ([#77](https://github.com/matusso/nyxr/issues/77)) |
 | UDP intelligence | Partial | ICMPv4/v6 quote correlation, token matching, late replies, feedback retries; about 40 native probes; runtime-imported Nmap payloads; native QUIC/HTTP/3 and DTLS | Multi-datagram transactions ([#84](https://github.com/matusso/nyxr/issues/84)), multicast discovery ([#91](https://github.com/matusso/nyxr/issues/91)), VPN protocols ([#92](https://github.com/matusso/nyxr/issues/92)), 0-RTT and WebTransport ([#93](https://github.com/matusso/nyxr/issues/93)) |
-| Service intelligence | Partial | Adaptive planner and deep-probe queue; Protocol DSL v1/v2; banner, SSH, TLS (SNI, ClientHello profiles, TLS/SSH fingerprints), HTTP, DNS, mail, FTP, Windows, directory, filesystem and database identities; Nmap banner matching and safe NSE bridge | Measured calibration ([#78](https://github.com/matusso/nyxr/issues/78)), efficiency metrics ([#90](https://github.com/matusso/nyxr/issues/90)), unknown-protocol families ([#88](https://github.com/matusso/nyxr/issues/88)) |
+| Service intelligence | Partial | Adaptive planner and deep-probe queue; Protocol DSL v1/v2; banner, SSH, TLS (SNI, ClientHello profiles, TLS/SSH fingerprints), HTTP, DNS, mail, FTP, Windows, directory, filesystem and database identities; Nmap banner matching and safe NSE bridge | Device/UDP calibration beyond the #78 [lab results](../lab/horizon/calibration/RESULTS-ordinary-lab.md), efficiency metrics ([#90](https://github.com/matusso/nyxr/issues/90)), unknown-protocol families ([#88](https://github.com/matusso/nyxr/issues/88)) |
 | Stack fingerprinting | Partial | Opt-in IPv4/IPv6 SYN option/ECN profiles, native signatures, family hypotheses with separate OS confidence | Kernel and embedded-stack signatures from a measured corpus ([#86](https://github.com/matusso/nyxr/issues/86)) |
 | OT and IoT | Partial | `ot-safe` allowlists and caps; read-only Modbus, EtherNet/IP, BACnet, S7 and OPC UA identity probes; multi-signal device records | Live device validation ([#87](https://github.com/matusso/nyxr/issues/87)), further protocols ([#97](https://github.com/matusso/nyxr/issues/97)) |
 | Evidence and storage | Partial | `nyxr/v1` records for every scan; pcapng capture and import; SQLite store; claim → exchange → packet traces and probe replay; coverage-aware scan diffs; central PostgreSQL and object storage | Live capture runtime gates |
@@ -33,14 +33,13 @@ Cross-compilation confirms that a binary builds; it does **not** prove that live
 
 ## Open work
 
-Sixteen issues are open. They are ordered by what blocks them, not by their original priority label: most P1 issues list [#78](https://github.com/matusso/nyxr/issues/78) as a prerequisite, but #78 waits on a measured corpus, so it is treated as a soft dependency. Scores stay labeled `heuristic` until it lands.
+Issues are ordered by what blocks them, not by their original priority label. Most P1 issues list [#78](https://github.com/matusso/nyxr/issues/78) as a prerequisite. Its two registered lab studies are done ([lab results](../lab/horizon/calibration/RESULTS-ordinary-lab.md)), and they support no calibrated score, so scores stay labeled `heuristic`.
 
 ### 1. Housekeeping (no code)
 
 | Issue | State | Action |
 | --- | --- | --- |
 | [#87](https://github.com/matusso/nyxr/issues/87) S7 and OPC UA | Merged in PR #127; simulators and python-snap7/asyncua only | Stays open for live-device validation; no code work planned |
-| [#78](https://github.com/matusso/nyxr/issues/78) Confidence calibration | Evaluator, provenance and `nyxr/calibration/v2` schema done; no measured corpus | Remaining scope is corpus collection and tuning |
 
 ### 2. Unblocked, self-contained
 
@@ -64,8 +63,7 @@ Sixteen issues are open. They are ordered by what blocks them, not by their orig
 
 | Issue | Gate |
 | --- | --- |
-| [#78](https://github.com/matusso/nyxr/issues/78) Measured calibration | Registered, labeled, held-out corpus of real services and devices |
-| [#86](https://github.com/matusso/nyxr/issues/86) Stack and device signatures | Same corpus, with OS versions and tuned stacks |
+| [#86](https://github.com/matusso/nyxr/issues/86) Stack and device signatures | Measured stacks with OS versions; the #78 lab corpus covers only Linux, FreeBSD 15 and Windows 11 26200 |
 | [#77](https://github.com/matusso/nyxr/issues/77) AF_XDP validation | Privileged Linux run of the scripted gate; a multi-queue NIC for RSS |
 | [#87](https://github.com/matusso/nyxr/issues/87) S7 and OPC UA live validation | Authorized Siemens CPU and production OPC UA server |
 

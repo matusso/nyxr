@@ -1,0 +1,43 @@
+2026-12-12T12:06:10Z
+Linux 7.0.14-32-pve
+13.1
+2: eth0    inet 192.168.1.124/24 brd 192.168.1.255 scope global dynamic eth0\       valid_lft 86013sec preferred_lft 86013sec
+LISTEN 0      100    0.0.0.0:143  0.0.0.0:* users:(("dovecot",pid=6284,fd=33))                    
+LISTEN 0      100    0.0.0.0:110  0.0.0.0:* users:(("dovecot",pid=6284,fd=37))                    
+LISTEN 0      100    0.0.0.0:25   0.0.0.0:* users:(("master",pid=6274,fd=13))                     
+LISTEN 0      100    0.0.0.0:995  0.0.0.0:* users:(("dovecot",pid=6284,fd=39))                    
+LISTEN 0      100    0.0.0.0:993  0.0.0.0:* users:(("dovecot",pid=6284,fd=35))                    
+LISTEN 0      200    0.0.0.0:5432 0.0.0.0:* users:(("postgres",pid=6298,fd=6))                    
+LISTEN 0      100       [::]:143     [::]:* users:(("dovecot",pid=6284,fd=34))                    
+LISTEN 0      100       [::]:110     [::]:* users:(("dovecot",pid=6284,fd=38))                    
+LISTEN 0      100       [::]:25      [::]:* users:(("master",pid=6274,fd=14))                     
+LISTEN 0      4096         *:22         *:* users:(("sshd",pid=143,fd=3),("systemd",pid=1,fd=107))
+LISTEN 0      100       [::]:995     [::]:* users:(("dovecot",pid=6284,fd=40))                    
+LISTEN 0      100       [::]:993     [::]:* users:(("dovecot",pid=6284,fd=36))                    
+LISTEN 0      200       [::]:5432    [::]:* users:(("postgres",pid=6298,fd=7))                    
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy accept;
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
+table inet lab {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		tcp dport 9100 drop
+	}
+}
+dovecot-core	1:2.4.1+dfsg1-6+deb13u7
+openssh-server	1:10.0p1-7
+postfix	3.10.13-0+deb13u1
+postgresql	17+278+deb13u1
+256 SHA256:A0Cm0iAuHIpKZ7zMC4Sa/cIhDBWxOQCiO5rX2U4aRGk root@nyxr78-hb-mail (ECDSA)
+256 SHA256:zIGe3JEd4bg4G4SE/kizaGzoEgjSkNAfQggZXxtRS64 root@nyxr78-hb-mail (ED25519)
+3072 SHA256:Xz0yMR093+2eqonH4d8IUuReU638PeBvxQci1kaJUJ8 root@nyxr78-hb-mail (RSA)

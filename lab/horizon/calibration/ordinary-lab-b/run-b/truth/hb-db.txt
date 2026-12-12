@@ -1,0 +1,45 @@
+2026-12-12T12:06:13Z
+Linux 7.0.14-32-pve
+11.7
+2: eth0    inet 192.168.1.94/24 brd 192.168.1.255 scope global dynamic eth0\       valid_lft 86092sec preferred_lft 86092sec
+LISTEN 0      4096   127.0.0.53%lo:53    0.0.0.0:* users:(("systemd-resolve",pid=102,fd=17))                                            
+LISTEN 0      100        127.0.0.1:25    0.0.0.0:* users:(("master",pid=325,fd=13))                                                     
+LISTEN 0      4096         0.0.0.0:5355  0.0.0.0:* users:(("systemd-resolve",pid=102,fd=12))                                            
+LISTEN 0      80           0.0.0.0:3306  0.0.0.0:* users:(("mariadbd",pid=3855,fd=19))                                                  
+LISTEN 0      128          0.0.0.0:22    0.0.0.0:* users:(("sshd",pid=3711,fd=3))                                                       
+LISTEN 0      1024         0.0.0.0:11211 0.0.0.0:* users:(("memcached",pid=3923,fd=26))                                                 
+LISTEN 0      100            [::1]:25       [::]:* users:(("master",pid=325,fd=14))                                                     
+LISTEN 0      4096            [::]:5355     [::]:* users:(("systemd-resolve",pid=102,fd=14))                                            
+LISTEN 0      128             [::]:22       [::]:* users:(("sshd",pid=3711,fd=4))                                                       
+LISTEN 0      511                *:80          *:* users:(("apache2",pid=3748,fd=4),("apache2",pid=3747,fd=4),("apache2",pid=3746,fd=4))
+LISTEN 0      511                *:443         *:* users:(("apache2",pid=3748,fd=6),("apache2",pid=3747,fd=6),("apache2",pid=3746,fd=6))
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy accept;
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
+table inet lab {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		tcp dport 9100 drop
+	}
+}
+apache2	2.4.67-1~deb11u3
+lighttpd	
+mariadb-server	1:10.5.29-0+deb11u1
+memcached	1.6.9+dfsg-1+deb11u1
+openssh-server	1:8.4p1-5+deb11u1
+postfix	3.5.18-0+deb11u1
+256 SHA256:A0Cm0iAuHIpKZ7zMC4Sa/cIhDBWxOQCiO5rX2U4aRGk root@nyxr78-hb-mail (ECDSA)
+256 SHA256:zIGe3JEd4bg4G4SE/kizaGzoEgjSkNAfQggZXxtRS64 root@nyxr78-hb-mail (ED25519)
+3072 SHA256:Xz0yMR093+2eqonH4d8IUuReU638PeBvxQci1kaJUJ8 root@nyxr78-hb-mail (RSA)
+SHA256 Fingerprint=34:2C:ED:D1:52:E9:14:CC:55:8A:FA:8E:E1:81:B8:4C:27:5E:98:24:B3:95:22:83:89:A5:16:7F:17:60:21:2E
+subject=CN = lab-shared-b.lab.invalid
