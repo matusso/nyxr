@@ -53,6 +53,10 @@ described as population calibration.
 
 ## Measured datasets (v2)
 
+The registered #78 studies [ordinary-lab-a](ordinary-lab-a/PLAN.md) and
+[ordinary-lab-b](ordinary-lab-b/PLAN.md) use this schema. Their held-out
+results and decision are in [RESULTS-ordinary-lab.md](RESULTS-ordinary-lab.md).
+
 Use `schema: "nyxr/calibration/v2"` for measured ordinary claims. The same CLI
 accepts both versions. V1 remains supported for diagnostic fixtures; it does
 not enforce measurement provenance. V2 adds a `registration` object:
