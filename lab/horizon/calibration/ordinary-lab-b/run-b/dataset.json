@@ -1,0 +1,4111 @@
+{
+ "schema": "nyxr/calibration/v2",
+ "id": "ordinary-lab-b",
+ "registration": {
+  "id": "ordinary-lab-b",
+  "registered_at": "2026-12-12T12:06:29Z",
+  "record_ref": "git: lab/horizon/calibration/ordinary-lab-b/{registration.json,manifest.json,harness.py,PLAN.md} as first committed on branch issue-78-measured-corpus",
+  "population": "Re-scan of ordinary-lab-a's four tuning machines (t-web, t-mail, t-db LXCs; t-bsd FreeBSD VM) with the frozen candidate revision, plus fresh holdout machines never scanned before: three throwaway Debian 11/12/13 unprivileged LXCs on Proxmox pve2 (vmbr0, DHCP IPv4, shared pve2 kernel) and a Kali Linux arm64 VMware Fusion guest (kernel 7.2, host-only 192.168.254.0/24). TCP IPv4 only. Scanner: macOS on Apple silicon (en0 to the LAN, bridge101 to Fusion guests).",
+  "model_ref": "nyxr source b13a8bc (frozen after ordinary-lab-a tuning: darwin connect ECN grace, FreeBSD 15 stack rule) at the registration commit; scoring rules nyxr-rules/v1, nyxr-planner/v1, nyxr-tcp-stack/v2, nyxr-identity/v2; scanner argv in manifest.json",
+  "cases": [
+   {
+    "id": "t-web:port_state:21",
+    "group": "t-web",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-web:port_state:22",
+    "group": "t-web",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-web:port_state:80",
+    "group": "t-web",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-web:port_state:443",
+    "group": "t-web",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-web:port_state:6379",
+    "group": "t-web",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-web:port_state:8080",
+    "group": "t-web",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-web:port_state:9100",
+    "group": "t-web",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-web:protocol:21",
+    "group": "t-web",
+    "split": "tuning",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-web:product:21",
+    "group": "t-web",
+    "split": "tuning",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-web:protocol:22",
+    "group": "t-web",
+    "split": "tuning",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-web:product:22",
+    "group": "t-web",
+    "split": "tuning",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-web:protocol:80",
+    "group": "t-web",
+    "split": "tuning",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-web:product:80",
+    "group": "t-web",
+    "split": "tuning",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-web:protocol:443",
+    "group": "t-web",
+    "split": "tuning",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-web:product:443",
+    "group": "t-web",
+    "split": "tuning",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-web:protocol:6379",
+    "group": "t-web",
+    "split": "tuning",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-web:product:6379",
+    "group": "t-web",
+    "split": "tuning",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-web:os",
+    "group": "pve2-shared-kernel",
+    "split": "tuning",
+    "kind": "os",
+    "model": "nyxr-tcp-stack/v2",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-mail:port_state:22",
+    "group": "t-mail",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-mail:port_state:25",
+    "group": "t-mail",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-mail:port_state:110",
+    "group": "t-mail",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-mail:port_state:143",
+    "group": "t-mail",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-mail:port_state:3306",
+    "group": "t-mail",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-mail:port_state:8080",
+    "group": "t-mail",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-mail:port_state:9100",
+    "group": "t-mail",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-mail:protocol:22",
+    "group": "t-mail",
+    "split": "tuning",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-mail:product:22",
+    "group": "t-mail",
+    "split": "tuning",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-mail:protocol:25",
+    "group": "t-mail",
+    "split": "tuning",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-mail:product:25",
+    "group": "t-mail",
+    "split": "tuning",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-mail:protocol:110",
+    "group": "t-mail",
+    "split": "tuning",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-mail:product:110",
+    "group": "t-mail",
+    "split": "tuning",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-mail:protocol:143",
+    "group": "t-mail",
+    "split": "tuning",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-mail:product:143",
+    "group": "t-mail",
+    "split": "tuning",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-mail:protocol:3306",
+    "group": "t-mail",
+    "split": "tuning",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-mail:product:3306",
+    "group": "t-mail",
+    "split": "tuning",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-mail:os",
+    "group": "pve2-shared-kernel",
+    "split": "tuning",
+    "kind": "os",
+    "model": "nyxr-tcp-stack/v2",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-db:port_state:22",
+    "group": "t-db",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-db:port_state:80",
+    "group": "t-db",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-db:port_state:443",
+    "group": "t-db",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-db:port_state:5432",
+    "group": "t-db",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-db:port_state:8080",
+    "group": "t-db",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-db:port_state:9100",
+    "group": "t-db",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-db:port_state:11211",
+    "group": "t-db",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-db:protocol:22",
+    "group": "t-db",
+    "split": "tuning",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-db:product:22",
+    "group": "t-db",
+    "split": "tuning",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-db:protocol:80",
+    "group": "t-db",
+    "split": "tuning",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-db:product:80",
+    "group": "t-db",
+    "split": "tuning",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-db:protocol:443",
+    "group": "t-db",
+    "split": "tuning",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-db:product:443",
+    "group": "t-db",
+    "split": "tuning",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-db:protocol:5432",
+    "group": "t-db",
+    "split": "tuning",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-db:product:5432",
+    "group": "t-db",
+    "split": "tuning",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-db:protocol:11211",
+    "group": "t-db",
+    "split": "tuning",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-db:product:11211",
+    "group": "t-db",
+    "split": "tuning",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-db:os",
+    "group": "pve2-shared-kernel",
+    "split": "tuning",
+    "kind": "os",
+    "model": "nyxr-tcp-stack/v2",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-bsd:port_state:22",
+    "group": "t-bsd",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "t-bsd:port_state:53",
+    "group": "t-bsd",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "t-bsd:port_state:515",
+    "group": "t-bsd",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "t-bsd:port_state:8080",
+    "group": "t-bsd",
+    "split": "tuning",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "t-bsd:protocol:22",
+    "group": "t-bsd",
+    "split": "tuning",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "t-bsd:product:22",
+    "group": "t-bsd",
+    "split": "tuning",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "t-bsd:protocol:53",
+    "group": "t-bsd",
+    "split": "tuning",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "t-bsd:product:53",
+    "group": "t-bsd",
+    "split": "tuning",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "t-bsd:protocol:515",
+    "group": "t-bsd",
+    "split": "tuning",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "t-bsd:product:515",
+    "group": "t-bsd",
+    "split": "tuning",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "t-bsd:os",
+    "group": "t-bsd",
+    "split": "tuning",
+    "kind": "os",
+    "model": "nyxr-tcp-stack/v2",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "hb-web:port_state:21",
+    "group": "hb-web",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-web:port_state:22",
+    "group": "hb-web",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-web:port_state:80",
+    "group": "hb-web",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-web:port_state:443",
+    "group": "hb-web",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-web:port_state:6379",
+    "group": "hb-web",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-web:port_state:8080",
+    "group": "hb-web",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-web:port_state:9100",
+    "group": "hb-web",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-web:protocol:21",
+    "group": "hb-web",
+    "split": "holdout",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-web:product:21",
+    "group": "hb-web",
+    "split": "holdout",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-web:protocol:22",
+    "group": "hb-web",
+    "split": "holdout",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-web:product:22",
+    "group": "hb-web",
+    "split": "holdout",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-web:protocol:80",
+    "group": "hb-web",
+    "split": "holdout",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-web:product:80",
+    "group": "hb-web",
+    "split": "holdout",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-web:protocol:443",
+    "group": "hb-web",
+    "split": "holdout",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-web:product:443",
+    "group": "hb-web",
+    "split": "holdout",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-web:protocol:6379",
+    "group": "hb-web",
+    "split": "holdout",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-web:product:6379",
+    "group": "hb-web",
+    "split": "holdout",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-web:os",
+    "group": "pve2-shared-kernel",
+    "split": "tuning",
+    "kind": "os",
+    "model": "nyxr-tcp-stack/v2",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-mail:port_state:22",
+    "group": "hb-mail",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-mail:port_state:25",
+    "group": "hb-mail",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-mail:port_state:110",
+    "group": "hb-mail",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-mail:port_state:143",
+    "group": "hb-mail",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-mail:port_state:5432",
+    "group": "hb-mail",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-mail:port_state:8080",
+    "group": "hb-mail",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-mail:port_state:9100",
+    "group": "hb-mail",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-mail:protocol:22",
+    "group": "hb-mail",
+    "split": "holdout",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-mail:product:22",
+    "group": "hb-mail",
+    "split": "holdout",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-mail:protocol:25",
+    "group": "hb-mail",
+    "split": "holdout",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-mail:product:25",
+    "group": "hb-mail",
+    "split": "holdout",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-mail:protocol:110",
+    "group": "hb-mail",
+    "split": "holdout",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-mail:product:110",
+    "group": "hb-mail",
+    "split": "holdout",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-mail:protocol:143",
+    "group": "hb-mail",
+    "split": "holdout",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-mail:product:143",
+    "group": "hb-mail",
+    "split": "holdout",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-mail:protocol:5432",
+    "group": "hb-mail",
+    "split": "holdout",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-mail:product:5432",
+    "group": "hb-mail",
+    "split": "holdout",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-mail:os",
+    "group": "pve2-shared-kernel",
+    "split": "tuning",
+    "kind": "os",
+    "model": "nyxr-tcp-stack/v2",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-db:port_state:22",
+    "group": "hb-db",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-db:port_state:80",
+    "group": "hb-db",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-db:port_state:443",
+    "group": "hb-db",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-db:port_state:3306",
+    "group": "hb-db",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-db:port_state:8080",
+    "group": "hb-db",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-db:port_state:9100",
+    "group": "hb-db",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-db:port_state:11211",
+    "group": "hb-db",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-db:protocol:22",
+    "group": "hb-db",
+    "split": "holdout",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-db:product:22",
+    "group": "hb-db",
+    "split": "holdout",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-db:protocol:80",
+    "group": "hb-db",
+    "split": "holdout",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-db:product:80",
+    "group": "hb-db",
+    "split": "holdout",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-db:protocol:443",
+    "group": "hb-db",
+    "split": "holdout",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-db:product:443",
+    "group": "hb-db",
+    "split": "holdout",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-db:protocol:3306",
+    "group": "hb-db",
+    "split": "holdout",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-db:product:3306",
+    "group": "hb-db",
+    "split": "holdout",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-db:protocol:11211",
+    "group": "hb-db",
+    "split": "holdout",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-db:product:11211",
+    "group": "hb-db",
+    "split": "holdout",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-db:os",
+    "group": "pve2-shared-kernel",
+    "split": "tuning",
+    "kind": "os",
+    "model": "nyxr-tcp-stack/v2",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-kali:port_state:21",
+    "group": "hb-kali",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "hb-kali:port_state:22",
+    "group": "hb-kali",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "hb-kali:port_state:80",
+    "group": "hb-kali",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "hb-kali:port_state:8080",
+    "group": "hb-kali",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "hb-kali:port_state:9100",
+    "group": "hb-kali",
+    "split": "holdout",
+    "kind": "port_state",
+    "model": "nyxr-rules/v1",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "hb-kali:protocol:21",
+    "group": "hb-kali",
+    "split": "holdout",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "hb-kali:product:21",
+    "group": "hb-kali",
+    "split": "holdout",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "hb-kali:protocol:22",
+    "group": "hb-kali",
+    "split": "holdout",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "hb-kali:product:22",
+    "group": "hb-kali",
+    "split": "holdout",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "hb-kali:protocol:80",
+    "group": "hb-kali",
+    "split": "holdout",
+    "kind": "protocol",
+    "model": "nyxr-planner/v1",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "hb-kali:product:80",
+    "group": "hb-kali",
+    "split": "holdout",
+    "kind": "product",
+    "model": "nyxr-rules/v1",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "hb-kali:os",
+    "group": "hb-kali",
+    "split": "holdout",
+    "kind": "os",
+    "model": "nyxr-tcp-stack/v2",
+    "stratum": "hostonly-l2-ipv4"
+   },
+   {
+    "id": "t-web-two-addresses:asset_link",
+    "group": "pair:t-web-two-addresses",
+    "split": "tuning",
+    "kind": "asset_link",
+    "model": "nyxr-identity/v2",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-web-t-db-shared-cert:asset_link",
+    "group": "pair:t-web-t-db-shared-cert",
+    "split": "tuning",
+    "kind": "asset_link",
+    "model": "nyxr-identity/v2",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "t-mail-t-bsd-unrelated:asset_link",
+    "group": "pair:t-mail-t-bsd-unrelated",
+    "split": "tuning",
+    "kind": "asset_link",
+    "model": "nyxr-identity/v2",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-web-two-addresses:asset_link",
+    "group": "pair:hb-web-two-addresses",
+    "split": "holdout",
+    "kind": "asset_link",
+    "model": "nyxr-identity/v2",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-web-hb-db-shared-cert:asset_link",
+    "group": "pair:hb-web-hb-db-shared-cert",
+    "split": "holdout",
+    "kind": "asset_link",
+    "model": "nyxr-identity/v2",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-mail-hb-db-shared-hostkey:asset_link",
+    "group": "pair:hb-mail-hb-db-shared-hostkey",
+    "split": "holdout",
+    "kind": "asset_link",
+    "model": "nyxr-identity/v2",
+    "stratum": "lan-l2-ipv4"
+   },
+   {
+    "id": "hb-mail-hb-kali-unrelated:asset_link",
+    "group": "pair:hb-mail-hb-kali-unrelated",
+    "split": "holdout",
+    "kind": "asset_link",
+    "model": "nyxr-identity/v2",
+    "stratum": "lan-l2-ipv4"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "group": "t-web",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-web.txt (sha256:97435ce05d6c207667905e7924a6f074867034469f028566b66ef2c66dfb1024)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-web/connect.jsonl",
+   "packets_tx": 15,
+   "duration_ns": 5382727936,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:38.121195+00:00",
+    "truth_ref": "truth/t-web.txt",
+    "evidence_sha256": "sha256:94b01b462b6a67cc5addb118ddfab8a7c282f538eddea0406a054fc0ac7ea30b",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "t-web:port_state:21"
+  },
+  {
+   "group": "t-web",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-web.txt (sha256:97435ce05d6c207667905e7924a6f074867034469f028566b66ef2c66dfb1024)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-web/connect.jsonl",
+   "packets_tx": 19,
+   "duration_ns": 369545984,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:38.121195+00:00",
+    "truth_ref": "truth/t-web.txt",
+    "evidence_sha256": "sha256:94b01b462b6a67cc5addb118ddfab8a7c282f538eddea0406a054fc0ac7ea30b",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "t-web:port_state:22"
+  },
+  {
+   "group": "t-web",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-web.txt (sha256:97435ce05d6c207667905e7924a6f074867034469f028566b66ef2c66dfb1024)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-web/connect.jsonl",
+   "packets_tx": 14,
+   "duration_ns": 2440506112,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:38.121195+00:00",
+    "truth_ref": "truth/t-web.txt",
+    "evidence_sha256": "sha256:94b01b462b6a67cc5addb118ddfab8a7c282f538eddea0406a054fc0ac7ea30b",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "t-web:port_state:80"
+  },
+  {
+   "group": "t-web",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-web.txt (sha256:97435ce05d6c207667905e7924a6f074867034469f028566b66ef2c66dfb1024)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-web/connect.jsonl",
+   "packets_tx": 20,
+   "duration_ns": 2403086848,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:38.121195+00:00",
+    "truth_ref": "truth/t-web.txt",
+    "evidence_sha256": "sha256:94b01b462b6a67cc5addb118ddfab8a7c282f538eddea0406a054fc0ac7ea30b",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "t-web:port_state:443"
+  },
+  {
+   "group": "t-web",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-web.txt (sha256:97435ce05d6c207667905e7924a6f074867034469f028566b66ef2c66dfb1024)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-web/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 2054725120,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:38.121195+00:00",
+    "truth_ref": "truth/t-web.txt",
+    "evidence_sha256": "sha256:94b01b462b6a67cc5addb118ddfab8a7c282f538eddea0406a054fc0ac7ea30b",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "t-web:port_state:6379"
+  },
+  {
+   "group": "t-web",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-web.txt (sha256:97435ce05d6c207667905e7924a6f074867034469f028566b66ef2c66dfb1024)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-web/connect.jsonl",
+   "packets_tx": 1,
+   "duration_ns": 8239104,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:38.121195+00:00",
+    "truth_ref": "truth/t-web.txt",
+    "evidence_sha256": "sha256:94b01b462b6a67cc5addb118ddfab8a7c282f538eddea0406a054fc0ac7ea30b",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "closed",
+   "prediction": "closed",
+   "score": 1.0,
+   "id": "t-web:port_state:8080"
+  },
+  {
+   "group": "t-web",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-web.txt (sha256:97435ce05d6c207667905e7924a6f074867034469f028566b66ef2c66dfb1024)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-web/connect.jsonl",
+   "packets_tx": 2,
+   "duration_ns": 1000984064,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:38.121195+00:00",
+    "truth_ref": "truth/t-web.txt",
+    "evidence_sha256": "sha256:94b01b462b6a67cc5addb118ddfab8a7c282f538eddea0406a054fc0ac7ea30b",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "filtered",
+   "prediction": "filtered",
+   "score": 0.65,
+   "id": "t-web:port_state:9100"
+  },
+  {
+   "group": "t-web",
+   "split": "tuning",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/t-web.txt (sha256:97435ce05d6c207667905e7924a6f074867034469f028566b66ef2c66dfb1024)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-web/connect.jsonl",
+   "packets_tx": 15,
+   "duration_ns": 5382727936,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:38.121195+00:00",
+    "truth_ref": "truth/t-web.txt",
+    "evidence_sha256": "sha256:94b01b462b6a67cc5addb118ddfab8a7c282f538eddea0406a054fc0ac7ea30b",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "ftp",
+   "prediction": "unknown",
+   "id": "t-web:protocol:21"
+  },
+  {
+   "group": "t-web",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-web.txt (sha256:97435ce05d6c207667905e7924a6f074867034469f028566b66ef2c66dfb1024)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-web/connect.jsonl",
+   "packets_tx": 15,
+   "duration_ns": 5382727936,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:38.121195+00:00",
+    "truth_ref": "truth/t-web.txt",
+    "evidence_sha256": "sha256:94b01b462b6a67cc5addb118ddfab8a7c282f538eddea0406a054fc0ac7ea30b",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "vsftpd",
+   "prediction": "unknown",
+   "id": "t-web:product:21"
+  },
+  {
+   "group": "t-web",
+   "split": "tuning",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/t-web.txt (sha256:97435ce05d6c207667905e7924a6f074867034469f028566b66ef2c66dfb1024)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-web/connect.jsonl",
+   "packets_tx": 19,
+   "duration_ns": 369545984,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:38.121195+00:00",
+    "truth_ref": "truth/t-web.txt",
+    "evidence_sha256": "sha256:94b01b462b6a67cc5addb118ddfab8a7c282f538eddea0406a054fc0ac7ea30b",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "ssh",
+   "prediction": "ssh",
+   "score": 0.9993664343592649,
+   "id": "t-web:protocol:22"
+  },
+  {
+   "group": "t-web",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-web.txt (sha256:97435ce05d6c207667905e7924a6f074867034469f028566b66ef2c66dfb1024)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-web/connect.jsonl",
+   "packets_tx": 19,
+   "duration_ns": 369545984,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:38.121195+00:00",
+    "truth_ref": "truth/t-web.txt",
+    "evidence_sha256": "sha256:94b01b462b6a67cc5addb118ddfab8a7c282f538eddea0406a054fc0ac7ea30b",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "openssh",
+   "prediction": "openssh",
+   "score": 1.0,
+   "id": "t-web:product:22"
+  },
+  {
+   "group": "t-web",
+   "split": "tuning",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/t-web.txt (sha256:97435ce05d6c207667905e7924a6f074867034469f028566b66ef2c66dfb1024)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-web/connect.jsonl",
+   "packets_tx": 14,
+   "duration_ns": 2440506112,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:38.121195+00:00",
+    "truth_ref": "truth/t-web.txt",
+    "evidence_sha256": "sha256:94b01b462b6a67cc5addb118ddfab8a7c282f538eddea0406a054fc0ac7ea30b",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "http",
+   "prediction": "http",
+   "score": 0.9990215768062212,
+   "id": "t-web:protocol:80"
+  },
+  {
+   "group": "t-web",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-web.txt (sha256:97435ce05d6c207667905e7924a6f074867034469f028566b66ef2c66dfb1024)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-web/connect.jsonl",
+   "packets_tx": 14,
+   "duration_ns": 2440506112,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:38.121195+00:00",
+    "truth_ref": "truth/t-web.txt",
+    "evidence_sha256": "sha256:94b01b462b6a67cc5addb118ddfab8a7c282f538eddea0406a054fc0ac7ea30b",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "nginx",
+   "prediction": "nginx",
+   "score": 1.0,
+   "id": "t-web:product:80"
+  },
+  {
+   "group": "t-web",
+   "split": "tuning",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/t-web.txt (sha256:97435ce05d6c207667905e7924a6f074867034469f028566b66ef2c66dfb1024)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-web/connect.jsonl",
+   "packets_tx": 20,
+   "duration_ns": 2403086848,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:38.121195+00:00",
+    "truth_ref": "truth/t-web.txt",
+    "evidence_sha256": "sha256:94b01b462b6a67cc5addb118ddfab8a7c282f538eddea0406a054fc0ac7ea30b",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "https",
+   "prediction": "https",
+   "id": "t-web:protocol:443"
+  },
+  {
+   "group": "t-web",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-web.txt (sha256:97435ce05d6c207667905e7924a6f074867034469f028566b66ef2c66dfb1024)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-web/connect.jsonl",
+   "packets_tx": 20,
+   "duration_ns": 2403086848,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:38.121195+00:00",
+    "truth_ref": "truth/t-web.txt",
+    "evidence_sha256": "sha256:94b01b462b6a67cc5addb118ddfab8a7c282f538eddea0406a054fc0ac7ea30b",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "nginx",
+   "prediction": "nginx",
+   "score": 1.0,
+   "id": "t-web:product:443"
+  },
+  {
+   "group": "t-web",
+   "split": "tuning",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/t-web.txt (sha256:97435ce05d6c207667905e7924a6f074867034469f028566b66ef2c66dfb1024)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-web/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 2054725120,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:38.121195+00:00",
+    "truth_ref": "truth/t-web.txt",
+    "evidence_sha256": "sha256:94b01b462b6a67cc5addb118ddfab8a7c282f538eddea0406a054fc0ac7ea30b",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "redis",
+   "prediction": "unknown",
+   "id": "t-web:protocol:6379"
+  },
+  {
+   "group": "t-web",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-web.txt (sha256:97435ce05d6c207667905e7924a6f074867034469f028566b66ef2c66dfb1024)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-web/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 2054725120,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:38.121195+00:00",
+    "truth_ref": "truth/t-web.txt",
+    "evidence_sha256": "sha256:94b01b462b6a67cc5addb118ddfab8a7c282f538eddea0406a054fc0ac7ea30b",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "redis",
+   "prediction": "unknown",
+   "id": "t-web:product:6379"
+  },
+  {
+   "group": "pve2-shared-kernel",
+   "split": "tuning",
+   "kind": "os",
+   "model": "nyxr-tcp-stack/v2",
+   "label_source": "native: truth/t-web.txt (sha256:97435ce05d6c207667905e7924a6f074867034469f028566b66ef2c66dfb1024)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-web/fingerprint.jsonl",
+   "truth": "Linux",
+   "prediction": "Linux",
+   "score": 0.7,
+   "packets_tx": 8,
+   "duration_ns": 1166411264,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:45.909044+00:00",
+    "truth_ref": "truth/t-web.txt",
+    "evidence_sha256": "sha256:65c5283991706ebb7c7a875dc60983d47932c9b07d68903ed2d7cb19574971b0",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "id": "t-web:os"
+  },
+  {
+   "group": "t-mail",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-mail.txt (sha256:9aa3eb4edb98aa9e85671475521d68da89105e0718781302127b9307c9dd1473)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-mail/connect.jsonl",
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:54.384042+00:00",
+    "truth_ref": "truth/t-mail.txt",
+    "evidence_sha256": "sha256:6bf03263fce817de3ef25ca94e733537bde360200d3bd629c726333df1dcfd6d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "filtered",
+   "score": 0.65,
+   "id": "t-mail:port_state:22"
+  },
+  {
+   "group": "t-mail",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-mail.txt (sha256:9aa3eb4edb98aa9e85671475521d68da89105e0718781302127b9307c9dd1473)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-mail/connect.jsonl",
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:54.384042+00:00",
+    "truth_ref": "truth/t-mail.txt",
+    "evidence_sha256": "sha256:6bf03263fce817de3ef25ca94e733537bde360200d3bd629c726333df1dcfd6d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "filtered",
+   "score": 0.65,
+   "id": "t-mail:port_state:25"
+  },
+  {
+   "group": "t-mail",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-mail.txt (sha256:9aa3eb4edb98aa9e85671475521d68da89105e0718781302127b9307c9dd1473)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-mail/connect.jsonl",
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:54.384042+00:00",
+    "truth_ref": "truth/t-mail.txt",
+    "evidence_sha256": "sha256:6bf03263fce817de3ef25ca94e733537bde360200d3bd629c726333df1dcfd6d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "filtered",
+   "score": 0.65,
+   "id": "t-mail:port_state:110"
+  },
+  {
+   "group": "t-mail",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-mail.txt (sha256:9aa3eb4edb98aa9e85671475521d68da89105e0718781302127b9307c9dd1473)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-mail/connect.jsonl",
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:54.384042+00:00",
+    "truth_ref": "truth/t-mail.txt",
+    "evidence_sha256": "sha256:6bf03263fce817de3ef25ca94e733537bde360200d3bd629c726333df1dcfd6d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "filtered",
+   "score": 0.65,
+   "id": "t-mail:port_state:143"
+  },
+  {
+   "group": "t-mail",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-mail.txt (sha256:9aa3eb4edb98aa9e85671475521d68da89105e0718781302127b9307c9dd1473)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-mail/connect.jsonl",
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:54.384042+00:00",
+    "truth_ref": "truth/t-mail.txt",
+    "evidence_sha256": "sha256:6bf03263fce817de3ef25ca94e733537bde360200d3bd629c726333df1dcfd6d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "filtered",
+   "score": 0.65,
+   "id": "t-mail:port_state:3306"
+  },
+  {
+   "group": "t-mail",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-mail.txt (sha256:9aa3eb4edb98aa9e85671475521d68da89105e0718781302127b9307c9dd1473)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-mail/connect.jsonl",
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:54.384042+00:00",
+    "truth_ref": "truth/t-mail.txt",
+    "evidence_sha256": "sha256:6bf03263fce817de3ef25ca94e733537bde360200d3bd629c726333df1dcfd6d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "closed",
+   "prediction": "filtered",
+   "score": 0.65,
+   "id": "t-mail:port_state:8080"
+  },
+  {
+   "group": "t-mail",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-mail.txt (sha256:9aa3eb4edb98aa9e85671475521d68da89105e0718781302127b9307c9dd1473)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-mail/connect.jsonl",
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:54.384042+00:00",
+    "truth_ref": "truth/t-mail.txt",
+    "evidence_sha256": "sha256:6bf03263fce817de3ef25ca94e733537bde360200d3bd629c726333df1dcfd6d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "filtered",
+   "prediction": "filtered",
+   "score": 0.65,
+   "id": "t-mail:port_state:9100"
+  },
+  {
+   "group": "t-mail",
+   "split": "tuning",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/t-mail.txt (sha256:9aa3eb4edb98aa9e85671475521d68da89105e0718781302127b9307c9dd1473)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-mail/connect.jsonl",
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:54.384042+00:00",
+    "truth_ref": "truth/t-mail.txt",
+    "evidence_sha256": "sha256:6bf03263fce817de3ef25ca94e733537bde360200d3bd629c726333df1dcfd6d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "ssh",
+   "prediction": "unknown",
+   "id": "t-mail:protocol:22"
+  },
+  {
+   "group": "t-mail",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-mail.txt (sha256:9aa3eb4edb98aa9e85671475521d68da89105e0718781302127b9307c9dd1473)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-mail/connect.jsonl",
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:54.384042+00:00",
+    "truth_ref": "truth/t-mail.txt",
+    "evidence_sha256": "sha256:6bf03263fce817de3ef25ca94e733537bde360200d3bd629c726333df1dcfd6d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "openssh",
+   "prediction": "unknown",
+   "id": "t-mail:product:22"
+  },
+  {
+   "group": "t-mail",
+   "split": "tuning",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/t-mail.txt (sha256:9aa3eb4edb98aa9e85671475521d68da89105e0718781302127b9307c9dd1473)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-mail/connect.jsonl",
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:54.384042+00:00",
+    "truth_ref": "truth/t-mail.txt",
+    "evidence_sha256": "sha256:6bf03263fce817de3ef25ca94e733537bde360200d3bd629c726333df1dcfd6d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "smtp",
+   "prediction": "unknown",
+   "id": "t-mail:protocol:25"
+  },
+  {
+   "group": "t-mail",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-mail.txt (sha256:9aa3eb4edb98aa9e85671475521d68da89105e0718781302127b9307c9dd1473)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-mail/connect.jsonl",
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:54.384042+00:00",
+    "truth_ref": "truth/t-mail.txt",
+    "evidence_sha256": "sha256:6bf03263fce817de3ef25ca94e733537bde360200d3bd629c726333df1dcfd6d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "postfix",
+   "prediction": "unknown",
+   "id": "t-mail:product:25"
+  },
+  {
+   "group": "t-mail",
+   "split": "tuning",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/t-mail.txt (sha256:9aa3eb4edb98aa9e85671475521d68da89105e0718781302127b9307c9dd1473)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-mail/connect.jsonl",
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:54.384042+00:00",
+    "truth_ref": "truth/t-mail.txt",
+    "evidence_sha256": "sha256:6bf03263fce817de3ef25ca94e733537bde360200d3bd629c726333df1dcfd6d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "pop3",
+   "prediction": "unknown",
+   "id": "t-mail:protocol:110"
+  },
+  {
+   "group": "t-mail",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-mail.txt (sha256:9aa3eb4edb98aa9e85671475521d68da89105e0718781302127b9307c9dd1473)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-mail/connect.jsonl",
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:54.384042+00:00",
+    "truth_ref": "truth/t-mail.txt",
+    "evidence_sha256": "sha256:6bf03263fce817de3ef25ca94e733537bde360200d3bd629c726333df1dcfd6d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "dovecot",
+   "prediction": "unknown",
+   "id": "t-mail:product:110"
+  },
+  {
+   "group": "t-mail",
+   "split": "tuning",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/t-mail.txt (sha256:9aa3eb4edb98aa9e85671475521d68da89105e0718781302127b9307c9dd1473)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-mail/connect.jsonl",
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:54.384042+00:00",
+    "truth_ref": "truth/t-mail.txt",
+    "evidence_sha256": "sha256:6bf03263fce817de3ef25ca94e733537bde360200d3bd629c726333df1dcfd6d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "imap",
+   "prediction": "unknown",
+   "id": "t-mail:protocol:143"
+  },
+  {
+   "group": "t-mail",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-mail.txt (sha256:9aa3eb4edb98aa9e85671475521d68da89105e0718781302127b9307c9dd1473)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-mail/connect.jsonl",
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:54.384042+00:00",
+    "truth_ref": "truth/t-mail.txt",
+    "evidence_sha256": "sha256:6bf03263fce817de3ef25ca94e733537bde360200d3bd629c726333df1dcfd6d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "dovecot",
+   "prediction": "unknown",
+   "id": "t-mail:product:143"
+  },
+  {
+   "group": "t-mail",
+   "split": "tuning",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/t-mail.txt (sha256:9aa3eb4edb98aa9e85671475521d68da89105e0718781302127b9307c9dd1473)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-mail/connect.jsonl",
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:54.384042+00:00",
+    "truth_ref": "truth/t-mail.txt",
+    "evidence_sha256": "sha256:6bf03263fce817de3ef25ca94e733537bde360200d3bd629c726333df1dcfd6d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "mysql",
+   "prediction": "unknown",
+   "id": "t-mail:protocol:3306"
+  },
+  {
+   "group": "t-mail",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-mail.txt (sha256:9aa3eb4edb98aa9e85671475521d68da89105e0718781302127b9307c9dd1473)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-mail/connect.jsonl",
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:54.384042+00:00",
+    "truth_ref": "truth/t-mail.txt",
+    "evidence_sha256": "sha256:6bf03263fce817de3ef25ca94e733537bde360200d3bd629c726333df1dcfd6d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "mariadb",
+   "prediction": "unknown",
+   "id": "t-mail:product:3306"
+  },
+  {
+   "group": "pve2-shared-kernel",
+   "split": "tuning",
+   "kind": "os",
+   "model": "nyxr-tcp-stack/v2",
+   "label_source": "native: truth/t-mail.txt (sha256:9aa3eb4edb98aa9e85671475521d68da89105e0718781302127b9307c9dd1473)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-mail/fingerprint.jsonl",
+   "truth": "Linux",
+   "prediction": "unknown",
+   "packets_tx": 15,
+   "duration_ns": 88832,
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:59.440291+00:00",
+    "truth_ref": "truth/t-mail.txt",
+    "evidence_sha256": "sha256:964a4084db368c065ebd3beaa23b8cfb61cead8a1efc82a47328aaaab06caf8d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "id": "t-mail:os"
+  },
+  {
+   "group": "t-db",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-db.txt (sha256:2c9d2560d8c52364014848016309a691908f0ea24ab1c2350e124519f9dbc845)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-db/connect.jsonl",
+   "packets_tx": 19,
+   "duration_ns": 370554112,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:05.801424+00:00",
+    "truth_ref": "truth/t-db.txt",
+    "evidence_sha256": "sha256:afcba1d93970dff0b7884027f7791fb2ae024115ec909885bff3a66df9dd6423",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "t-db:port_state:22"
+  },
+  {
+   "group": "t-db",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-db.txt (sha256:2c9d2560d8c52364014848016309a691908f0ea24ab1c2350e124519f9dbc845)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-db/connect.jsonl",
+   "packets_tx": 15,
+   "duration_ns": 2233360128,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:05.801424+00:00",
+    "truth_ref": "truth/t-db.txt",
+    "evidence_sha256": "sha256:afcba1d93970dff0b7884027f7791fb2ae024115ec909885bff3a66df9dd6423",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "t-db:port_state:80"
+  },
+  {
+   "group": "t-db",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-db.txt (sha256:2c9d2560d8c52364014848016309a691908f0ea24ab1c2350e124519f9dbc845)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-db/connect.jsonl",
+   "packets_tx": 20,
+   "duration_ns": 2121846784,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:05.801424+00:00",
+    "truth_ref": "truth/t-db.txt",
+    "evidence_sha256": "sha256:afcba1d93970dff0b7884027f7791fb2ae024115ec909885bff3a66df9dd6423",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "t-db:port_state:443"
+  },
+  {
+   "group": "t-db",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-db.txt (sha256:2c9d2560d8c52364014848016309a691908f0ea24ab1c2350e124519f9dbc845)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-db/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 2130380032,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:05.801424+00:00",
+    "truth_ref": "truth/t-db.txt",
+    "evidence_sha256": "sha256:afcba1d93970dff0b7884027f7791fb2ae024115ec909885bff3a66df9dd6423",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "t-db:port_state:5432"
+  },
+  {
+   "group": "t-db",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-db.txt (sha256:2c9d2560d8c52364014848016309a691908f0ea24ab1c2350e124519f9dbc845)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-db/connect.jsonl",
+   "packets_tx": 1,
+   "duration_ns": 7825152,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:05.801424+00:00",
+    "truth_ref": "truth/t-db.txt",
+    "evidence_sha256": "sha256:afcba1d93970dff0b7884027f7791fb2ae024115ec909885bff3a66df9dd6423",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "closed",
+   "prediction": "closed",
+   "score": 1.0,
+   "id": "t-db:port_state:8080"
+  },
+  {
+   "group": "t-db",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-db.txt (sha256:2c9d2560d8c52364014848016309a691908f0ea24ab1c2350e124519f9dbc845)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-db/connect.jsonl",
+   "packets_tx": 2,
+   "duration_ns": 782918144,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:05.801424+00:00",
+    "truth_ref": "truth/t-db.txt",
+    "evidence_sha256": "sha256:afcba1d93970dff0b7884027f7791fb2ae024115ec909885bff3a66df9dd6423",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "filtered",
+   "prediction": "filtered",
+   "score": 0.65,
+   "id": "t-db:port_state:9100"
+  },
+  {
+   "group": "t-db",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-db.txt (sha256:2c9d2560d8c52364014848016309a691908f0ea24ab1c2350e124519f9dbc845)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-db/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 2121850112,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:05.801424+00:00",
+    "truth_ref": "truth/t-db.txt",
+    "evidence_sha256": "sha256:afcba1d93970dff0b7884027f7791fb2ae024115ec909885bff3a66df9dd6423",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "t-db:port_state:11211"
+  },
+  {
+   "group": "t-db",
+   "split": "tuning",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/t-db.txt (sha256:2c9d2560d8c52364014848016309a691908f0ea24ab1c2350e124519f9dbc845)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-db/connect.jsonl",
+   "packets_tx": 19,
+   "duration_ns": 370554112,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:05.801424+00:00",
+    "truth_ref": "truth/t-db.txt",
+    "evidence_sha256": "sha256:afcba1d93970dff0b7884027f7791fb2ae024115ec909885bff3a66df9dd6423",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "ssh",
+   "prediction": "ssh",
+   "score": 0.9993664343592649,
+   "id": "t-db:protocol:22"
+  },
+  {
+   "group": "t-db",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-db.txt (sha256:2c9d2560d8c52364014848016309a691908f0ea24ab1c2350e124519f9dbc845)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-db/connect.jsonl",
+   "packets_tx": 19,
+   "duration_ns": 370554112,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:05.801424+00:00",
+    "truth_ref": "truth/t-db.txt",
+    "evidence_sha256": "sha256:afcba1d93970dff0b7884027f7791fb2ae024115ec909885bff3a66df9dd6423",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "openssh",
+   "prediction": "openssh",
+   "score": 1.0,
+   "id": "t-db:product:22"
+  },
+  {
+   "group": "t-db",
+   "split": "tuning",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/t-db.txt (sha256:2c9d2560d8c52364014848016309a691908f0ea24ab1c2350e124519f9dbc845)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-db/connect.jsonl",
+   "packets_tx": 15,
+   "duration_ns": 2233360128,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:05.801424+00:00",
+    "truth_ref": "truth/t-db.txt",
+    "evidence_sha256": "sha256:afcba1d93970dff0b7884027f7791fb2ae024115ec909885bff3a66df9dd6423",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "http",
+   "prediction": "http",
+   "score": 0.9990215768062212,
+   "id": "t-db:protocol:80"
+  },
+  {
+   "group": "t-db",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-db.txt (sha256:2c9d2560d8c52364014848016309a691908f0ea24ab1c2350e124519f9dbc845)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-db/connect.jsonl",
+   "packets_tx": 15,
+   "duration_ns": 2233360128,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:05.801424+00:00",
+    "truth_ref": "truth/t-db.txt",
+    "evidence_sha256": "sha256:afcba1d93970dff0b7884027f7791fb2ae024115ec909885bff3a66df9dd6423",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "apache",
+   "prediction": "apache",
+   "score": 1.0,
+   "id": "t-db:product:80"
+  },
+  {
+   "group": "t-db",
+   "split": "tuning",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/t-db.txt (sha256:2c9d2560d8c52364014848016309a691908f0ea24ab1c2350e124519f9dbc845)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-db/connect.jsonl",
+   "packets_tx": 20,
+   "duration_ns": 2121846784,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:05.801424+00:00",
+    "truth_ref": "truth/t-db.txt",
+    "evidence_sha256": "sha256:afcba1d93970dff0b7884027f7791fb2ae024115ec909885bff3a66df9dd6423",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "https",
+   "prediction": "https",
+   "id": "t-db:protocol:443"
+  },
+  {
+   "group": "t-db",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-db.txt (sha256:2c9d2560d8c52364014848016309a691908f0ea24ab1c2350e124519f9dbc845)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-db/connect.jsonl",
+   "packets_tx": 20,
+   "duration_ns": 2121846784,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:05.801424+00:00",
+    "truth_ref": "truth/t-db.txt",
+    "evidence_sha256": "sha256:afcba1d93970dff0b7884027f7791fb2ae024115ec909885bff3a66df9dd6423",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "apache",
+   "prediction": "apache",
+   "score": 1.0,
+   "id": "t-db:product:443"
+  },
+  {
+   "group": "t-db",
+   "split": "tuning",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/t-db.txt (sha256:2c9d2560d8c52364014848016309a691908f0ea24ab1c2350e124519f9dbc845)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-db/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 2130380032,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:05.801424+00:00",
+    "truth_ref": "truth/t-db.txt",
+    "evidence_sha256": "sha256:afcba1d93970dff0b7884027f7791fb2ae024115ec909885bff3a66df9dd6423",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "postgresql",
+   "prediction": "unknown",
+   "id": "t-db:protocol:5432"
+  },
+  {
+   "group": "t-db",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-db.txt (sha256:2c9d2560d8c52364014848016309a691908f0ea24ab1c2350e124519f9dbc845)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-db/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 2130380032,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:05.801424+00:00",
+    "truth_ref": "truth/t-db.txt",
+    "evidence_sha256": "sha256:afcba1d93970dff0b7884027f7791fb2ae024115ec909885bff3a66df9dd6423",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "postgresql",
+   "prediction": "unknown",
+   "id": "t-db:product:5432"
+  },
+  {
+   "group": "t-db",
+   "split": "tuning",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/t-db.txt (sha256:2c9d2560d8c52364014848016309a691908f0ea24ab1c2350e124519f9dbc845)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-db/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 2121850112,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:05.801424+00:00",
+    "truth_ref": "truth/t-db.txt",
+    "evidence_sha256": "sha256:afcba1d93970dff0b7884027f7791fb2ae024115ec909885bff3a66df9dd6423",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "memcached",
+   "prediction": "unknown",
+   "id": "t-db:protocol:11211"
+  },
+  {
+   "group": "t-db",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-db.txt (sha256:2c9d2560d8c52364014848016309a691908f0ea24ab1c2350e124519f9dbc845)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-db/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 2121850112,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:05.801424+00:00",
+    "truth_ref": "truth/t-db.txt",
+    "evidence_sha256": "sha256:afcba1d93970dff0b7884027f7791fb2ae024115ec909885bff3a66df9dd6423",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "memcached",
+   "prediction": "unknown",
+   "id": "t-db:product:11211"
+  },
+  {
+   "group": "pve2-shared-kernel",
+   "split": "tuning",
+   "kind": "os",
+   "model": "nyxr-tcp-stack/v2",
+   "label_source": "native: truth/t-db.txt (sha256:2c9d2560d8c52364014848016309a691908f0ea24ab1c2350e124519f9dbc845)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/t-db/fingerprint.jsonl",
+   "truth": "Linux",
+   "prediction": "Linux",
+   "score": 0.7,
+   "packets_tx": 8,
+   "duration_ns": 1146980096,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:10.264658+00:00",
+    "truth_ref": "truth/t-db.txt",
+    "evidence_sha256": "sha256:a96a72a68f151f5892a63902c114d69e241dc35265e58230d75283a5f9cf806c",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "id": "t-db:os"
+  },
+  {
+   "group": "t-bsd",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-bsd.txt (sha256:25a42d2b232886fbb268b963883c0f92058ec94205534e360e9ab930a1e3039a)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/t-bsd/connect.jsonl",
+   "packets_tx": 20,
+   "duration_ns": 268488704,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:13.674253+00:00",
+    "truth_ref": "truth/t-bsd.txt",
+    "evidence_sha256": "sha256:23dea73ae35f0270e8991607f1a26c797cf7433b7ac39ab78d759dd8bcbb3cfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "t-bsd:port_state:22"
+  },
+  {
+   "group": "t-bsd",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-bsd.txt (sha256:25a42d2b232886fbb268b963883c0f92058ec94205534e360e9ab930a1e3039a)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/t-bsd/connect.jsonl",
+   "packets_tx": 14,
+   "duration_ns": 2066970880,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:13.674253+00:00",
+    "truth_ref": "truth/t-bsd.txt",
+    "evidence_sha256": "sha256:23dea73ae35f0270e8991607f1a26c797cf7433b7ac39ab78d759dd8bcbb3cfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "t-bsd:port_state:53"
+  },
+  {
+   "group": "t-bsd",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-bsd.txt (sha256:25a42d2b232886fbb268b963883c0f92058ec94205534e360e9ab930a1e3039a)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/t-bsd/connect.jsonl",
+   "packets_tx": 15,
+   "duration_ns": 2286475264,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:13.674253+00:00",
+    "truth_ref": "truth/t-bsd.txt",
+    "evidence_sha256": "sha256:23dea73ae35f0270e8991607f1a26c797cf7433b7ac39ab78d759dd8bcbb3cfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "t-bsd:port_state:515"
+  },
+  {
+   "group": "t-bsd",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-bsd.txt (sha256:25a42d2b232886fbb268b963883c0f92058ec94205534e360e9ab930a1e3039a)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/t-bsd/connect.jsonl",
+   "packets_tx": 2,
+   "duration_ns": 1001708032,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:13.674253+00:00",
+    "truth_ref": "truth/t-bsd.txt",
+    "evidence_sha256": "sha256:23dea73ae35f0270e8991607f1a26c797cf7433b7ac39ab78d759dd8bcbb3cfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "closed",
+   "prediction": "closed",
+   "score": 1.0,
+   "id": "t-bsd:port_state:8080"
+  },
+  {
+   "group": "t-bsd",
+   "split": "tuning",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/t-bsd.txt (sha256:25a42d2b232886fbb268b963883c0f92058ec94205534e360e9ab930a1e3039a)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/t-bsd/connect.jsonl",
+   "packets_tx": 20,
+   "duration_ns": 268488704,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:13.674253+00:00",
+    "truth_ref": "truth/t-bsd.txt",
+    "evidence_sha256": "sha256:23dea73ae35f0270e8991607f1a26c797cf7433b7ac39ab78d759dd8bcbb3cfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "ssh",
+   "prediction": "ssh",
+   "score": 0.9993664343592649,
+   "id": "t-bsd:protocol:22"
+  },
+  {
+   "group": "t-bsd",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-bsd.txt (sha256:25a42d2b232886fbb268b963883c0f92058ec94205534e360e9ab930a1e3039a)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/t-bsd/connect.jsonl",
+   "packets_tx": 20,
+   "duration_ns": 268488704,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:13.674253+00:00",
+    "truth_ref": "truth/t-bsd.txt",
+    "evidence_sha256": "sha256:23dea73ae35f0270e8991607f1a26c797cf7433b7ac39ab78d759dd8bcbb3cfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "openssh",
+   "prediction": "openssh",
+   "score": 1.0,
+   "id": "t-bsd:product:22"
+  },
+  {
+   "group": "t-bsd",
+   "split": "tuning",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/t-bsd.txt (sha256:25a42d2b232886fbb268b963883c0f92058ec94205534e360e9ab930a1e3039a)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/t-bsd/connect.jsonl",
+   "packets_tx": 14,
+   "duration_ns": 2066970880,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:13.674253+00:00",
+    "truth_ref": "truth/t-bsd.txt",
+    "evidence_sha256": "sha256:23dea73ae35f0270e8991607f1a26c797cf7433b7ac39ab78d759dd8bcbb3cfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "dns",
+   "prediction": "dns",
+   "score": 0.9993407127242441,
+   "id": "t-bsd:protocol:53"
+  },
+  {
+   "group": "t-bsd",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-bsd.txt (sha256:25a42d2b232886fbb268b963883c0f92058ec94205534e360e9ab930a1e3039a)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/t-bsd/connect.jsonl",
+   "packets_tx": 14,
+   "duration_ns": 2066970880,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:13.674253+00:00",
+    "truth_ref": "truth/t-bsd.txt",
+    "evidence_sha256": "sha256:23dea73ae35f0270e8991607f1a26c797cf7433b7ac39ab78d759dd8bcbb3cfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "unbound",
+   "prediction": "unknown",
+   "id": "t-bsd:product:53"
+  },
+  {
+   "group": "t-bsd",
+   "split": "tuning",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/t-bsd.txt (sha256:25a42d2b232886fbb268b963883c0f92058ec94205534e360e9ab930a1e3039a)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/t-bsd/connect.jsonl",
+   "packets_tx": 15,
+   "duration_ns": 2286475264,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:13.674253+00:00",
+    "truth_ref": "truth/t-bsd.txt",
+    "evidence_sha256": "sha256:23dea73ae35f0270e8991607f1a26c797cf7433b7ac39ab78d759dd8bcbb3cfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "printer",
+   "prediction": "unknown",
+   "id": "t-bsd:protocol:515"
+  },
+  {
+   "group": "t-bsd",
+   "split": "tuning",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/t-bsd.txt (sha256:25a42d2b232886fbb268b963883c0f92058ec94205534e360e9ab930a1e3039a)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/t-bsd/connect.jsonl",
+   "packets_tx": 15,
+   "duration_ns": 2286475264,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:13.674253+00:00",
+    "truth_ref": "truth/t-bsd.txt",
+    "evidence_sha256": "sha256:23dea73ae35f0270e8991607f1a26c797cf7433b7ac39ab78d759dd8bcbb3cfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "lpd",
+   "prediction": "unknown",
+   "id": "t-bsd:product:515"
+  },
+  {
+   "group": "t-bsd",
+   "split": "tuning",
+   "kind": "os",
+   "model": "nyxr-tcp-stack/v2",
+   "label_source": "native: truth/t-bsd.txt (sha256:25a42d2b232886fbb268b963883c0f92058ec94205534e360e9ab930a1e3039a)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/t-bsd/fingerprint.jsonl",
+   "truth": "BSD/macOS",
+   "prediction": "BSD/macOS",
+   "score": 0.6,
+   "packets_tx": 6,
+   "duration_ns": 1072842240,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:18.076114+00:00",
+    "truth_ref": "truth/t-bsd.txt",
+    "evidence_sha256": "sha256:b9230d48bc7e5ddaa6dfe58b6c3d989001ca9166c0ec3f0e6e4b4cffef281d0c",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "id": "t-bsd:os"
+  },
+  {
+   "group": "hb-web",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-web.txt (sha256:0606d0ec7b35f18dcbca815523f67c0b51ce8f01bfb04dbca42034099564c0a2)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-web/connect.jsonl",
+   "packets_tx": 15,
+   "duration_ns": 5895617024,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:21.487683+00:00",
+    "truth_ref": "truth/hb-web.txt",
+    "evidence_sha256": "sha256:dd9513ca88ad514ff34d0a0da497b0b3d03081d75ef00992443a9836e248ce5d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "hb-web:port_state:21"
+  },
+  {
+   "group": "hb-web",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-web.txt (sha256:0606d0ec7b35f18dcbca815523f67c0b51ce8f01bfb04dbca42034099564c0a2)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-web/connect.jsonl",
+   "packets_tx": 19,
+   "duration_ns": 748258048,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:21.487683+00:00",
+    "truth_ref": "truth/hb-web.txt",
+    "evidence_sha256": "sha256:dd9513ca88ad514ff34d0a0da497b0b3d03081d75ef00992443a9836e248ce5d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "hb-web:port_state:22"
+  },
+  {
+   "group": "hb-web",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-web.txt (sha256:0606d0ec7b35f18dcbca815523f67c0b51ce8f01bfb04dbca42034099564c0a2)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-web/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 2490177792,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:21.487683+00:00",
+    "truth_ref": "truth/hb-web.txt",
+    "evidence_sha256": "sha256:dd9513ca88ad514ff34d0a0da497b0b3d03081d75ef00992443a9836e248ce5d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "hb-web:port_state:80"
+  },
+  {
+   "group": "hb-web",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-web.txt (sha256:0606d0ec7b35f18dcbca815523f67c0b51ce8f01bfb04dbca42034099564c0a2)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-web/connect.jsonl",
+   "packets_tx": 19,
+   "duration_ns": 2495789056,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:21.487683+00:00",
+    "truth_ref": "truth/hb-web.txt",
+    "evidence_sha256": "sha256:dd9513ca88ad514ff34d0a0da497b0b3d03081d75ef00992443a9836e248ce5d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "hb-web:port_state:443"
+  },
+  {
+   "group": "hb-web",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-web.txt (sha256:0606d0ec7b35f18dcbca815523f67c0b51ce8f01bfb04dbca42034099564c0a2)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-web/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 2438795776,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:21.487683+00:00",
+    "truth_ref": "truth/hb-web.txt",
+    "evidence_sha256": "sha256:dd9513ca88ad514ff34d0a0da497b0b3d03081d75ef00992443a9836e248ce5d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "hb-web:port_state:6379"
+  },
+  {
+   "group": "hb-web",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-web.txt (sha256:0606d0ec7b35f18dcbca815523f67c0b51ce8f01bfb04dbca42034099564c0a2)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-web/connect.jsonl",
+   "packets_tx": 1,
+   "duration_ns": 64542208,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:21.487683+00:00",
+    "truth_ref": "truth/hb-web.txt",
+    "evidence_sha256": "sha256:dd9513ca88ad514ff34d0a0da497b0b3d03081d75ef00992443a9836e248ce5d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "closed",
+   "prediction": "closed",
+   "score": 1.0,
+   "id": "hb-web:port_state:8080"
+  },
+  {
+   "group": "hb-web",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-web.txt (sha256:0606d0ec7b35f18dcbca815523f67c0b51ce8f01bfb04dbca42034099564c0a2)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-web/connect.jsonl",
+   "packets_tx": 3,
+   "duration_ns": 2001338880,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:21.487683+00:00",
+    "truth_ref": "truth/hb-web.txt",
+    "evidence_sha256": "sha256:dd9513ca88ad514ff34d0a0da497b0b3d03081d75ef00992443a9836e248ce5d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "filtered",
+   "prediction": "filtered",
+   "score": 0.65,
+   "id": "hb-web:port_state:9100"
+  },
+  {
+   "group": "hb-web",
+   "split": "holdout",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/hb-web.txt (sha256:0606d0ec7b35f18dcbca815523f67c0b51ce8f01bfb04dbca42034099564c0a2)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-web/connect.jsonl",
+   "packets_tx": 15,
+   "duration_ns": 5895617024,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:21.487683+00:00",
+    "truth_ref": "truth/hb-web.txt",
+    "evidence_sha256": "sha256:dd9513ca88ad514ff34d0a0da497b0b3d03081d75ef00992443a9836e248ce5d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "ftp",
+   "prediction": "unknown",
+   "id": "hb-web:protocol:21"
+  },
+  {
+   "group": "hb-web",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-web.txt (sha256:0606d0ec7b35f18dcbca815523f67c0b51ce8f01bfb04dbca42034099564c0a2)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-web/connect.jsonl",
+   "packets_tx": 15,
+   "duration_ns": 5895617024,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:21.487683+00:00",
+    "truth_ref": "truth/hb-web.txt",
+    "evidence_sha256": "sha256:dd9513ca88ad514ff34d0a0da497b0b3d03081d75ef00992443a9836e248ce5d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "vsftpd",
+   "prediction": "unknown",
+   "id": "hb-web:product:21"
+  },
+  {
+   "group": "hb-web",
+   "split": "holdout",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/hb-web.txt (sha256:0606d0ec7b35f18dcbca815523f67c0b51ce8f01bfb04dbca42034099564c0a2)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-web/connect.jsonl",
+   "packets_tx": 19,
+   "duration_ns": 748258048,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:21.487683+00:00",
+    "truth_ref": "truth/hb-web.txt",
+    "evidence_sha256": "sha256:dd9513ca88ad514ff34d0a0da497b0b3d03081d75ef00992443a9836e248ce5d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "ssh",
+   "prediction": "ssh",
+   "score": 0.9993664343592649,
+   "id": "hb-web:protocol:22"
+  },
+  {
+   "group": "hb-web",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-web.txt (sha256:0606d0ec7b35f18dcbca815523f67c0b51ce8f01bfb04dbca42034099564c0a2)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-web/connect.jsonl",
+   "packets_tx": 19,
+   "duration_ns": 748258048,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:21.487683+00:00",
+    "truth_ref": "truth/hb-web.txt",
+    "evidence_sha256": "sha256:dd9513ca88ad514ff34d0a0da497b0b3d03081d75ef00992443a9836e248ce5d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "openssh",
+   "prediction": "openssh",
+   "score": 1.0,
+   "id": "hb-web:product:22"
+  },
+  {
+   "group": "hb-web",
+   "split": "holdout",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/hb-web.txt (sha256:0606d0ec7b35f18dcbca815523f67c0b51ce8f01bfb04dbca42034099564c0a2)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-web/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 2490177792,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:21.487683+00:00",
+    "truth_ref": "truth/hb-web.txt",
+    "evidence_sha256": "sha256:dd9513ca88ad514ff34d0a0da497b0b3d03081d75ef00992443a9836e248ce5d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "http",
+   "prediction": "http",
+   "score": 0.9990215768062212,
+   "id": "hb-web:protocol:80"
+  },
+  {
+   "group": "hb-web",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-web.txt (sha256:0606d0ec7b35f18dcbca815523f67c0b51ce8f01bfb04dbca42034099564c0a2)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-web/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 2490177792,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:21.487683+00:00",
+    "truth_ref": "truth/hb-web.txt",
+    "evidence_sha256": "sha256:dd9513ca88ad514ff34d0a0da497b0b3d03081d75ef00992443a9836e248ce5d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "nginx",
+   "prediction": "nginx",
+   "score": 1.0,
+   "id": "hb-web:product:80"
+  },
+  {
+   "group": "hb-web",
+   "split": "holdout",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/hb-web.txt (sha256:0606d0ec7b35f18dcbca815523f67c0b51ce8f01bfb04dbca42034099564c0a2)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-web/connect.jsonl",
+   "packets_tx": 19,
+   "duration_ns": 2495789056,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:21.487683+00:00",
+    "truth_ref": "truth/hb-web.txt",
+    "evidence_sha256": "sha256:dd9513ca88ad514ff34d0a0da497b0b3d03081d75ef00992443a9836e248ce5d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "https",
+   "prediction": "https",
+   "id": "hb-web:protocol:443"
+  },
+  {
+   "group": "hb-web",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-web.txt (sha256:0606d0ec7b35f18dcbca815523f67c0b51ce8f01bfb04dbca42034099564c0a2)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-web/connect.jsonl",
+   "packets_tx": 19,
+   "duration_ns": 2495789056,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:21.487683+00:00",
+    "truth_ref": "truth/hb-web.txt",
+    "evidence_sha256": "sha256:dd9513ca88ad514ff34d0a0da497b0b3d03081d75ef00992443a9836e248ce5d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "nginx",
+   "prediction": "nginx",
+   "score": 1.0,
+   "id": "hb-web:product:443"
+  },
+  {
+   "group": "hb-web",
+   "split": "holdout",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/hb-web.txt (sha256:0606d0ec7b35f18dcbca815523f67c0b51ce8f01bfb04dbca42034099564c0a2)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-web/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 2438795776,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:21.487683+00:00",
+    "truth_ref": "truth/hb-web.txt",
+    "evidence_sha256": "sha256:dd9513ca88ad514ff34d0a0da497b0b3d03081d75ef00992443a9836e248ce5d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "redis",
+   "prediction": "unknown",
+   "id": "hb-web:protocol:6379"
+  },
+  {
+   "group": "hb-web",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-web.txt (sha256:0606d0ec7b35f18dcbca815523f67c0b51ce8f01bfb04dbca42034099564c0a2)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-web/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 2438795776,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:21.487683+00:00",
+    "truth_ref": "truth/hb-web.txt",
+    "evidence_sha256": "sha256:dd9513ca88ad514ff34d0a0da497b0b3d03081d75ef00992443a9836e248ce5d",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "redis",
+   "prediction": "unknown",
+   "id": "hb-web:product:6379"
+  },
+  {
+   "group": "pve2-shared-kernel",
+   "split": "tuning",
+   "kind": "os",
+   "model": "nyxr-tcp-stack/v2",
+   "label_source": "native: truth/hb-web.txt (sha256:0606d0ec7b35f18dcbca815523f67c0b51ce8f01bfb04dbca42034099564c0a2)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-web/fingerprint.jsonl",
+   "truth": "Linux",
+   "prediction": "Linux",
+   "score": 0.7,
+   "packets_tx": 8,
+   "duration_ns": 1187467008,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:29.371687+00:00",
+    "truth_ref": "truth/hb-web.txt",
+    "evidence_sha256": "sha256:b6818de7dfa4d07bbd1baa0f4c9b4a8c13771e9324a7cb34425cead32b5858b2",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "id": "hb-web:os"
+  },
+  {
+   "group": "hb-mail",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-mail.txt (sha256:f4c56d7e81599971d66d2047e7a69bc645db9da30ca337fa5c7ab33292bdc0dc)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-mail/connect.jsonl",
+   "packets_tx": 19,
+   "duration_ns": 774094848,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:40.430639+00:00",
+    "truth_ref": "truth/hb-mail.txt",
+    "evidence_sha256": "sha256:d52efd8ee49e7ee98c0b8033b37474d058a75a26d6d930e8a4067b573564ebfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "hb-mail:port_state:22"
+  },
+  {
+   "group": "hb-mail",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-mail.txt (sha256:f4c56d7e81599971d66d2047e7a69bc645db9da30ca337fa5c7ab33292bdc0dc)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-mail/connect.jsonl",
+   "packets_tx": 9,
+   "duration_ns": 432256768,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:40.430639+00:00",
+    "truth_ref": "truth/hb-mail.txt",
+    "evidence_sha256": "sha256:d52efd8ee49e7ee98c0b8033b37474d058a75a26d6d930e8a4067b573564ebfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "hb-mail:port_state:25"
+  },
+  {
+   "group": "hb-mail",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-mail.txt (sha256:f4c56d7e81599971d66d2047e7a69bc645db9da30ca337fa5c7ab33292bdc0dc)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-mail/connect.jsonl",
+   "packets_tx": 9,
+   "duration_ns": 488817920,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:40.430639+00:00",
+    "truth_ref": "truth/hb-mail.txt",
+    "evidence_sha256": "sha256:d52efd8ee49e7ee98c0b8033b37474d058a75a26d6d930e8a4067b573564ebfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "hb-mail:port_state:110"
+  },
+  {
+   "group": "hb-mail",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-mail.txt (sha256:f4c56d7e81599971d66d2047e7a69bc645db9da30ca337fa5c7ab33292bdc0dc)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-mail/connect.jsonl",
+   "packets_tx": 9,
+   "duration_ns": 480965120,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:40.430639+00:00",
+    "truth_ref": "truth/hb-mail.txt",
+    "evidence_sha256": "sha256:d52efd8ee49e7ee98c0b8033b37474d058a75a26d6d930e8a4067b573564ebfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "hb-mail:port_state:143"
+  },
+  {
+   "group": "hb-mail",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-mail.txt (sha256:f4c56d7e81599971d66d2047e7a69bc645db9da30ca337fa5c7ab33292bdc0dc)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-mail/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 2258891264,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:40.430639+00:00",
+    "truth_ref": "truth/hb-mail.txt",
+    "evidence_sha256": "sha256:d52efd8ee49e7ee98c0b8033b37474d058a75a26d6d930e8a4067b573564ebfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "hb-mail:port_state:5432"
+  },
+  {
+   "group": "hb-mail",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-mail.txt (sha256:f4c56d7e81599971d66d2047e7a69bc645db9da30ca337fa5c7ab33292bdc0dc)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-mail/connect.jsonl",
+   "packets_tx": 1,
+   "duration_ns": 37063168,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:40.430639+00:00",
+    "truth_ref": "truth/hb-mail.txt",
+    "evidence_sha256": "sha256:d52efd8ee49e7ee98c0b8033b37474d058a75a26d6d930e8a4067b573564ebfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "closed",
+   "prediction": "closed",
+   "score": 1.0,
+   "id": "hb-mail:port_state:8080"
+  },
+  {
+   "group": "hb-mail",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-mail.txt (sha256:f4c56d7e81599971d66d2047e7a69bc645db9da30ca337fa5c7ab33292bdc0dc)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-mail/connect.jsonl",
+   "packets_tx": 2,
+   "duration_ns": 966590720,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:40.430639+00:00",
+    "truth_ref": "truth/hb-mail.txt",
+    "evidence_sha256": "sha256:d52efd8ee49e7ee98c0b8033b37474d058a75a26d6d930e8a4067b573564ebfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "filtered",
+   "prediction": "filtered",
+   "score": 0.65,
+   "id": "hb-mail:port_state:9100"
+  },
+  {
+   "group": "hb-mail",
+   "split": "holdout",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/hb-mail.txt (sha256:f4c56d7e81599971d66d2047e7a69bc645db9da30ca337fa5c7ab33292bdc0dc)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-mail/connect.jsonl",
+   "packets_tx": 19,
+   "duration_ns": 774094848,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:40.430639+00:00",
+    "truth_ref": "truth/hb-mail.txt",
+    "evidence_sha256": "sha256:d52efd8ee49e7ee98c0b8033b37474d058a75a26d6d930e8a4067b573564ebfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "ssh",
+   "prediction": "ssh",
+   "score": 0.9993664343592649,
+   "id": "hb-mail:protocol:22"
+  },
+  {
+   "group": "hb-mail",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-mail.txt (sha256:f4c56d7e81599971d66d2047e7a69bc645db9da30ca337fa5c7ab33292bdc0dc)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-mail/connect.jsonl",
+   "packets_tx": 19,
+   "duration_ns": 774094848,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:40.430639+00:00",
+    "truth_ref": "truth/hb-mail.txt",
+    "evidence_sha256": "sha256:d52efd8ee49e7ee98c0b8033b37474d058a75a26d6d930e8a4067b573564ebfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "openssh",
+   "prediction": "openssh",
+   "score": 1.0,
+   "id": "hb-mail:product:22"
+  },
+  {
+   "group": "hb-mail",
+   "split": "holdout",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/hb-mail.txt (sha256:f4c56d7e81599971d66d2047e7a69bc645db9da30ca337fa5c7ab33292bdc0dc)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-mail/connect.jsonl",
+   "packets_tx": 9,
+   "duration_ns": 432256768,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:40.430639+00:00",
+    "truth_ref": "truth/hb-mail.txt",
+    "evidence_sha256": "sha256:d52efd8ee49e7ee98c0b8033b37474d058a75a26d6d930e8a4067b573564ebfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "smtp",
+   "prediction": "smtp",
+   "score": 0.95,
+   "id": "hb-mail:protocol:25"
+  },
+  {
+   "group": "hb-mail",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-mail.txt (sha256:f4c56d7e81599971d66d2047e7a69bc645db9da30ca337fa5c7ab33292bdc0dc)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-mail/connect.jsonl",
+   "packets_tx": 9,
+   "duration_ns": 432256768,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:40.430639+00:00",
+    "truth_ref": "truth/hb-mail.txt",
+    "evidence_sha256": "sha256:d52efd8ee49e7ee98c0b8033b37474d058a75a26d6d930e8a4067b573564ebfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "postfix",
+   "prediction": "unknown",
+   "id": "hb-mail:product:25"
+  },
+  {
+   "group": "hb-mail",
+   "split": "holdout",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/hb-mail.txt (sha256:f4c56d7e81599971d66d2047e7a69bc645db9da30ca337fa5c7ab33292bdc0dc)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-mail/connect.jsonl",
+   "packets_tx": 9,
+   "duration_ns": 488817920,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:40.430639+00:00",
+    "truth_ref": "truth/hb-mail.txt",
+    "evidence_sha256": "sha256:d52efd8ee49e7ee98c0b8033b37474d058a75a26d6d930e8a4067b573564ebfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "pop3",
+   "prediction": "pop3",
+   "score": 0.95,
+   "id": "hb-mail:protocol:110"
+  },
+  {
+   "group": "hb-mail",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-mail.txt (sha256:f4c56d7e81599971d66d2047e7a69bc645db9da30ca337fa5c7ab33292bdc0dc)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-mail/connect.jsonl",
+   "packets_tx": 9,
+   "duration_ns": 488817920,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:40.430639+00:00",
+    "truth_ref": "truth/hb-mail.txt",
+    "evidence_sha256": "sha256:d52efd8ee49e7ee98c0b8033b37474d058a75a26d6d930e8a4067b573564ebfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "dovecot",
+   "prediction": "dovecot",
+   "score": 0.95,
+   "id": "hb-mail:product:110"
+  },
+  {
+   "group": "hb-mail",
+   "split": "holdout",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/hb-mail.txt (sha256:f4c56d7e81599971d66d2047e7a69bc645db9da30ca337fa5c7ab33292bdc0dc)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-mail/connect.jsonl",
+   "packets_tx": 9,
+   "duration_ns": 480965120,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:40.430639+00:00",
+    "truth_ref": "truth/hb-mail.txt",
+    "evidence_sha256": "sha256:d52efd8ee49e7ee98c0b8033b37474d058a75a26d6d930e8a4067b573564ebfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "imap",
+   "prediction": "imap",
+   "score": 0.95,
+   "id": "hb-mail:protocol:143"
+  },
+  {
+   "group": "hb-mail",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-mail.txt (sha256:f4c56d7e81599971d66d2047e7a69bc645db9da30ca337fa5c7ab33292bdc0dc)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-mail/connect.jsonl",
+   "packets_tx": 9,
+   "duration_ns": 480965120,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:40.430639+00:00",
+    "truth_ref": "truth/hb-mail.txt",
+    "evidence_sha256": "sha256:d52efd8ee49e7ee98c0b8033b37474d058a75a26d6d930e8a4067b573564ebfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "dovecot",
+   "prediction": "dovecot",
+   "score": 0.95,
+   "id": "hb-mail:product:143"
+  },
+  {
+   "group": "hb-mail",
+   "split": "holdout",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/hb-mail.txt (sha256:f4c56d7e81599971d66d2047e7a69bc645db9da30ca337fa5c7ab33292bdc0dc)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-mail/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 2258891264,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:40.430639+00:00",
+    "truth_ref": "truth/hb-mail.txt",
+    "evidence_sha256": "sha256:d52efd8ee49e7ee98c0b8033b37474d058a75a26d6d930e8a4067b573564ebfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "postgresql",
+   "prediction": "unknown",
+   "id": "hb-mail:protocol:5432"
+  },
+  {
+   "group": "hb-mail",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-mail.txt (sha256:f4c56d7e81599971d66d2047e7a69bc645db9da30ca337fa5c7ab33292bdc0dc)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-mail/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 2258891264,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:40.430639+00:00",
+    "truth_ref": "truth/hb-mail.txt",
+    "evidence_sha256": "sha256:d52efd8ee49e7ee98c0b8033b37474d058a75a26d6d930e8a4067b573564ebfb",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "postgresql",
+   "prediction": "unknown",
+   "id": "hb-mail:product:5432"
+  },
+  {
+   "group": "pve2-shared-kernel",
+   "split": "tuning",
+   "kind": "os",
+   "model": "nyxr-tcp-stack/v2",
+   "label_source": "native: truth/hb-mail.txt (sha256:f4c56d7e81599971d66d2047e7a69bc645db9da30ca337fa5c7ab33292bdc0dc)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-mail/fingerprint.jsonl",
+   "truth": "Linux",
+   "prediction": "Linux",
+   "score": 0.7,
+   "packets_tx": 8,
+   "duration_ns": 1188114176,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:44.750569+00:00",
+    "truth_ref": "truth/hb-mail.txt",
+    "evidence_sha256": "sha256:cbaf97a4536c53ced390903936ba372203bf6ad7c7a935478031283423d4c4e9",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "id": "hb-mail:os"
+  },
+  {
+   "group": "hb-db",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-db.txt (sha256:d2353dc67aeda821642e6cf4e328d5af17eacfddb58fe18b9319789fae97fc22)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-db/connect.jsonl",
+   "packets_tx": 19,
+   "duration_ns": 570788096,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:48.187993+00:00",
+    "truth_ref": "truth/hb-db.txt",
+    "evidence_sha256": "sha256:f746e52d07c2e9121b9c958db67d476f4ec848af20fd407360b9f5a4fc9ccfef",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "hb-db:port_state:22"
+  },
+  {
+   "group": "hb-db",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-db.txt (sha256:d2353dc67aeda821642e6cf4e328d5af17eacfddb58fe18b9319789fae97fc22)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-db/connect.jsonl",
+   "packets_tx": 14,
+   "duration_ns": 2395111936,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:48.187993+00:00",
+    "truth_ref": "truth/hb-db.txt",
+    "evidence_sha256": "sha256:f746e52d07c2e9121b9c958db67d476f4ec848af20fd407360b9f5a4fc9ccfef",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "hb-db:port_state:80"
+  },
+  {
+   "group": "hb-db",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-db.txt (sha256:d2353dc67aeda821642e6cf4e328d5af17eacfddb58fe18b9319789fae97fc22)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-db/connect.jsonl",
+   "packets_tx": 18,
+   "duration_ns": 2195588096,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:48.187993+00:00",
+    "truth_ref": "truth/hb-db.txt",
+    "evidence_sha256": "sha256:f746e52d07c2e9121b9c958db67d476f4ec848af20fd407360b9f5a4fc9ccfef",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "hb-db:port_state:443"
+  },
+  {
+   "group": "hb-db",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-db.txt (sha256:d2353dc67aeda821642e6cf4e328d5af17eacfddb58fe18b9319789fae97fc22)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-db/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 481092864,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:48.187993+00:00",
+    "truth_ref": "truth/hb-db.txt",
+    "evidence_sha256": "sha256:f746e52d07c2e9121b9c958db67d476f4ec848af20fd407360b9f5a4fc9ccfef",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "hb-db:port_state:3306"
+  },
+  {
+   "group": "hb-db",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-db.txt (sha256:d2353dc67aeda821642e6cf4e328d5af17eacfddb58fe18b9319789fae97fc22)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-db/connect.jsonl",
+   "packets_tx": 1,
+   "duration_ns": 51161088,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:48.187993+00:00",
+    "truth_ref": "truth/hb-db.txt",
+    "evidence_sha256": "sha256:f746e52d07c2e9121b9c958db67d476f4ec848af20fd407360b9f5a4fc9ccfef",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "closed",
+   "prediction": "closed",
+   "score": 1.0,
+   "id": "hb-db:port_state:8080"
+  },
+  {
+   "group": "hb-db",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-db.txt (sha256:d2353dc67aeda821642e6cf4e328d5af17eacfddb58fe18b9319789fae97fc22)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-db/connect.jsonl",
+   "packets_tx": 2,
+   "duration_ns": 921785088,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:48.187993+00:00",
+    "truth_ref": "truth/hb-db.txt",
+    "evidence_sha256": "sha256:f746e52d07c2e9121b9c958db67d476f4ec848af20fd407360b9f5a4fc9ccfef",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "filtered",
+   "prediction": "filtered",
+   "score": 0.65,
+   "id": "hb-db:port_state:9100"
+  },
+  {
+   "group": "hb-db",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-db.txt (sha256:d2353dc67aeda821642e6cf4e328d5af17eacfddb58fe18b9319789fae97fc22)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-db/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 2247905792,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:48.187993+00:00",
+    "truth_ref": "truth/hb-db.txt",
+    "evidence_sha256": "sha256:f746e52d07c2e9121b9c958db67d476f4ec848af20fd407360b9f5a4fc9ccfef",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "hb-db:port_state:11211"
+  },
+  {
+   "group": "hb-db",
+   "split": "holdout",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/hb-db.txt (sha256:d2353dc67aeda821642e6cf4e328d5af17eacfddb58fe18b9319789fae97fc22)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-db/connect.jsonl",
+   "packets_tx": 19,
+   "duration_ns": 570788096,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:48.187993+00:00",
+    "truth_ref": "truth/hb-db.txt",
+    "evidence_sha256": "sha256:f746e52d07c2e9121b9c958db67d476f4ec848af20fd407360b9f5a4fc9ccfef",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "ssh",
+   "prediction": "ssh",
+   "score": 0.9993664343592649,
+   "id": "hb-db:protocol:22"
+  },
+  {
+   "group": "hb-db",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-db.txt (sha256:d2353dc67aeda821642e6cf4e328d5af17eacfddb58fe18b9319789fae97fc22)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-db/connect.jsonl",
+   "packets_tx": 19,
+   "duration_ns": 570788096,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:48.187993+00:00",
+    "truth_ref": "truth/hb-db.txt",
+    "evidence_sha256": "sha256:f746e52d07c2e9121b9c958db67d476f4ec848af20fd407360b9f5a4fc9ccfef",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "openssh",
+   "prediction": "openssh",
+   "score": 1.0,
+   "id": "hb-db:product:22"
+  },
+  {
+   "group": "hb-db",
+   "split": "holdout",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/hb-db.txt (sha256:d2353dc67aeda821642e6cf4e328d5af17eacfddb58fe18b9319789fae97fc22)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-db/connect.jsonl",
+   "packets_tx": 14,
+   "duration_ns": 2395111936,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:48.187993+00:00",
+    "truth_ref": "truth/hb-db.txt",
+    "evidence_sha256": "sha256:f746e52d07c2e9121b9c958db67d476f4ec848af20fd407360b9f5a4fc9ccfef",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "http",
+   "prediction": "http",
+   "score": 0.9990215768062212,
+   "id": "hb-db:protocol:80"
+  },
+  {
+   "group": "hb-db",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-db.txt (sha256:d2353dc67aeda821642e6cf4e328d5af17eacfddb58fe18b9319789fae97fc22)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-db/connect.jsonl",
+   "packets_tx": 14,
+   "duration_ns": 2395111936,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:48.187993+00:00",
+    "truth_ref": "truth/hb-db.txt",
+    "evidence_sha256": "sha256:f746e52d07c2e9121b9c958db67d476f4ec848af20fd407360b9f5a4fc9ccfef",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "apache",
+   "prediction": "apache",
+   "score": 1.0,
+   "id": "hb-db:product:80"
+  },
+  {
+   "group": "hb-db",
+   "split": "holdout",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/hb-db.txt (sha256:d2353dc67aeda821642e6cf4e328d5af17eacfddb58fe18b9319789fae97fc22)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-db/connect.jsonl",
+   "packets_tx": 18,
+   "duration_ns": 2195588096,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:48.187993+00:00",
+    "truth_ref": "truth/hb-db.txt",
+    "evidence_sha256": "sha256:f746e52d07c2e9121b9c958db67d476f4ec848af20fd407360b9f5a4fc9ccfef",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "https",
+   "prediction": "https",
+   "id": "hb-db:protocol:443"
+  },
+  {
+   "group": "hb-db",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-db.txt (sha256:d2353dc67aeda821642e6cf4e328d5af17eacfddb58fe18b9319789fae97fc22)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-db/connect.jsonl",
+   "packets_tx": 18,
+   "duration_ns": 2195588096,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:48.187993+00:00",
+    "truth_ref": "truth/hb-db.txt",
+    "evidence_sha256": "sha256:f746e52d07c2e9121b9c958db67d476f4ec848af20fd407360b9f5a4fc9ccfef",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "apache",
+   "prediction": "apache",
+   "score": 1.0,
+   "id": "hb-db:product:443"
+  },
+  {
+   "group": "hb-db",
+   "split": "holdout",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/hb-db.txt (sha256:d2353dc67aeda821642e6cf4e328d5af17eacfddb58fe18b9319789fae97fc22)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-db/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 481092864,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:48.187993+00:00",
+    "truth_ref": "truth/hb-db.txt",
+    "evidence_sha256": "sha256:f746e52d07c2e9121b9c958db67d476f4ec848af20fd407360b9f5a4fc9ccfef",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "mysql",
+   "prediction": "unknown",
+   "id": "hb-db:protocol:3306"
+  },
+  {
+   "group": "hb-db",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-db.txt (sha256:d2353dc67aeda821642e6cf4e328d5af17eacfddb58fe18b9319789fae97fc22)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-db/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 481092864,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:48.187993+00:00",
+    "truth_ref": "truth/hb-db.txt",
+    "evidence_sha256": "sha256:f746e52d07c2e9121b9c958db67d476f4ec848af20fd407360b9f5a4fc9ccfef",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "mariadb",
+   "prediction": "unknown",
+   "id": "hb-db:product:3306"
+  },
+  {
+   "group": "hb-db",
+   "split": "holdout",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/hb-db.txt (sha256:d2353dc67aeda821642e6cf4e328d5af17eacfddb58fe18b9319789fae97fc22)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-db/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 2247905792,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:48.187993+00:00",
+    "truth_ref": "truth/hb-db.txt",
+    "evidence_sha256": "sha256:f746e52d07c2e9121b9c958db67d476f4ec848af20fd407360b9f5a4fc9ccfef",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "memcached",
+   "prediction": "unknown",
+   "id": "hb-db:protocol:11211"
+  },
+  {
+   "group": "hb-db",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-db.txt (sha256:d2353dc67aeda821642e6cf4e328d5af17eacfddb58fe18b9319789fae97fc22)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-db/connect.jsonl",
+   "packets_tx": 13,
+   "duration_ns": 2247905792,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:48.187993+00:00",
+    "truth_ref": "truth/hb-db.txt",
+    "evidence_sha256": "sha256:f746e52d07c2e9121b9c958db67d476f4ec848af20fd407360b9f5a4fc9ccfef",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "memcached",
+   "prediction": "unknown",
+   "id": "hb-db:product:11211"
+  },
+  {
+   "group": "pve2-shared-kernel",
+   "split": "tuning",
+   "kind": "os",
+   "model": "nyxr-tcp-stack/v2",
+   "label_source": "native: truth/hb-db.txt (sha256:d2353dc67aeda821642e6cf4e328d5af17eacfddb58fe18b9319789fae97fc22)",
+   "stratum": "lan-l2-ipv4",
+   "evidence_ref": "artifacts/hb-db/fingerprint.jsonl",
+   "truth": "Linux",
+   "prediction": "Linux",
+   "score": 0.7,
+   "packets_tx": 8,
+   "duration_ns": 1173328128,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:52.652899+00:00",
+    "truth_ref": "truth/hb-db.txt",
+    "evidence_sha256": "sha256:b49110976c1309d639e39415a9f680020d506cc620e2861c9c774e2162b22b62",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "id": "hb-db:os"
+  },
+  {
+   "group": "hb-kali",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-kali.txt (sha256:151a9c402cafcef69a57e0ef3f460f175bb41c4b4e2e314e2d397591ba76d2e1)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/hb-kali/connect.jsonl",
+   "packets_tx": 16,
+   "duration_ns": 245192960,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:56.073867+00:00",
+    "truth_ref": "truth/hb-kali.txt",
+    "evidence_sha256": "sha256:d0dc3e490c9bd02e2ea07d9e4626a91198bb6064fd9f8e630dff739e4c2a304e",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "hb-kali:port_state:21"
+  },
+  {
+   "group": "hb-kali",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-kali.txt (sha256:151a9c402cafcef69a57e0ef3f460f175bb41c4b4e2e314e2d397591ba76d2e1)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/hb-kali/connect.jsonl",
+   "packets_tx": 20,
+   "duration_ns": 285715712,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:56.073867+00:00",
+    "truth_ref": "truth/hb-kali.txt",
+    "evidence_sha256": "sha256:d0dc3e490c9bd02e2ea07d9e4626a91198bb6064fd9f8e630dff739e4c2a304e",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "hb-kali:port_state:22"
+  },
+  {
+   "group": "hb-kali",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-kali.txt (sha256:151a9c402cafcef69a57e0ef3f460f175bb41c4b4e2e314e2d397591ba76d2e1)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/hb-kali/connect.jsonl",
+   "packets_tx": 23,
+   "duration_ns": 2125359104,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:56.073867+00:00",
+    "truth_ref": "truth/hb-kali.txt",
+    "evidence_sha256": "sha256:d0dc3e490c9bd02e2ea07d9e4626a91198bb6064fd9f8e630dff739e4c2a304e",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "open",
+   "prediction": "open",
+   "score": 1.0,
+   "id": "hb-kali:port_state:80"
+  },
+  {
+   "group": "hb-kali",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-kali.txt (sha256:151a9c402cafcef69a57e0ef3f460f175bb41c4b4e2e314e2d397591ba76d2e1)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/hb-kali/connect.jsonl",
+   "packets_tx": 2,
+   "duration_ns": 1000921088,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:56.073867+00:00",
+    "truth_ref": "truth/hb-kali.txt",
+    "evidence_sha256": "sha256:d0dc3e490c9bd02e2ea07d9e4626a91198bb6064fd9f8e630dff739e4c2a304e",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "closed",
+   "prediction": "closed",
+   "score": 1.0,
+   "id": "hb-kali:port_state:8080"
+  },
+  {
+   "group": "hb-kali",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-kali.txt (sha256:151a9c402cafcef69a57e0ef3f460f175bb41c4b4e2e314e2d397591ba76d2e1)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/hb-kali/connect.jsonl",
+   "packets_tx": 2,
+   "duration_ns": 1000833792,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:56.073867+00:00",
+    "truth_ref": "truth/hb-kali.txt",
+    "evidence_sha256": "sha256:d0dc3e490c9bd02e2ea07d9e4626a91198bb6064fd9f8e630dff739e4c2a304e",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "port_state",
+   "truth": "filtered",
+   "prediction": "filtered",
+   "score": 0.65,
+   "id": "hb-kali:port_state:9100"
+  },
+  {
+   "group": "hb-kali",
+   "split": "holdout",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/hb-kali.txt (sha256:151a9c402cafcef69a57e0ef3f460f175bb41c4b4e2e314e2d397591ba76d2e1)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/hb-kali/connect.jsonl",
+   "packets_tx": 16,
+   "duration_ns": 245192960,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:56.073867+00:00",
+    "truth_ref": "truth/hb-kali.txt",
+    "evidence_sha256": "sha256:d0dc3e490c9bd02e2ea07d9e4626a91198bb6064fd9f8e630dff739e4c2a304e",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "ftp",
+   "prediction": "unknown",
+   "id": "hb-kali:protocol:21"
+  },
+  {
+   "group": "hb-kali",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-kali.txt (sha256:151a9c402cafcef69a57e0ef3f460f175bb41c4b4e2e314e2d397591ba76d2e1)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/hb-kali/connect.jsonl",
+   "packets_tx": 16,
+   "duration_ns": 245192960,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:56.073867+00:00",
+    "truth_ref": "truth/hb-kali.txt",
+    "evidence_sha256": "sha256:d0dc3e490c9bd02e2ea07d9e4626a91198bb6064fd9f8e630dff739e4c2a304e",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "vsftpd",
+   "prediction": "unknown",
+   "id": "hb-kali:product:21"
+  },
+  {
+   "group": "hb-kali",
+   "split": "holdout",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/hb-kali.txt (sha256:151a9c402cafcef69a57e0ef3f460f175bb41c4b4e2e314e2d397591ba76d2e1)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/hb-kali/connect.jsonl",
+   "packets_tx": 20,
+   "duration_ns": 285715712,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:56.073867+00:00",
+    "truth_ref": "truth/hb-kali.txt",
+    "evidence_sha256": "sha256:d0dc3e490c9bd02e2ea07d9e4626a91198bb6064fd9f8e630dff739e4c2a304e",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "ssh",
+   "prediction": "ssh",
+   "score": 0.9993664343592649,
+   "id": "hb-kali:protocol:22"
+  },
+  {
+   "group": "hb-kali",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-kali.txt (sha256:151a9c402cafcef69a57e0ef3f460f175bb41c4b4e2e314e2d397591ba76d2e1)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/hb-kali/connect.jsonl",
+   "packets_tx": 20,
+   "duration_ns": 285715712,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:56.073867+00:00",
+    "truth_ref": "truth/hb-kali.txt",
+    "evidence_sha256": "sha256:d0dc3e490c9bd02e2ea07d9e4626a91198bb6064fd9f8e630dff739e4c2a304e",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "openssh",
+   "prediction": "openssh",
+   "score": 1.0,
+   "id": "hb-kali:product:22"
+  },
+  {
+   "group": "hb-kali",
+   "split": "holdout",
+   "model": "nyxr-planner/v1",
+   "label_source": "native: truth/hb-kali.txt (sha256:151a9c402cafcef69a57e0ef3f460f175bb41c4b4e2e314e2d397591ba76d2e1)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/hb-kali/connect.jsonl",
+   "packets_tx": 23,
+   "duration_ns": 2125359104,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:56.073867+00:00",
+    "truth_ref": "truth/hb-kali.txt",
+    "evidence_sha256": "sha256:d0dc3e490c9bd02e2ea07d9e4626a91198bb6064fd9f8e630dff739e4c2a304e",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "protocol",
+   "truth": "http",
+   "prediction": "http",
+   "score": 0.9990215768062212,
+   "id": "hb-kali:protocol:80"
+  },
+  {
+   "group": "hb-kali",
+   "split": "holdout",
+   "model": "nyxr-rules/v1",
+   "label_source": "native: truth/hb-kali.txt (sha256:151a9c402cafcef69a57e0ef3f460f175bb41c4b4e2e314e2d397591ba76d2e1)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/hb-kali/connect.jsonl",
+   "packets_tx": 23,
+   "duration_ns": 2125359104,
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:56.073867+00:00",
+    "truth_ref": "truth/hb-kali.txt",
+    "evidence_sha256": "sha256:d0dc3e490c9bd02e2ea07d9e4626a91198bb6064fd9f8e630dff739e4c2a304e",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "kind": "product",
+   "truth": "apache",
+   "prediction": "apache",
+   "score": 1.0,
+   "id": "hb-kali:product:80"
+  },
+  {
+   "group": "hb-kali",
+   "split": "holdout",
+   "kind": "os",
+   "model": "nyxr-tcp-stack/v2",
+   "label_source": "native: truth/hb-kali.txt (sha256:151a9c402cafcef69a57e0ef3f460f175bb41c4b4e2e314e2d397591ba76d2e1)",
+   "stratum": "hostonly-l2-ipv4",
+   "evidence_ref": "artifacts/hb-kali/fingerprint.jsonl",
+   "truth": "Linux",
+   "prediction": "Linux",
+   "score": 0.7,
+   "packets_tx": 6,
+   "duration_ns": 1065572864,
+   "measurement": {
+    "observed_at": "2026-12-12T12:08:00.258614+00:00",
+    "truth_ref": "truth/hb-kali.txt",
+    "evidence_sha256": "sha256:599d495a422c971056d25012b90ea831672c67bdb7456074ae04e9f864742048",
+    "counter_source": "tcpdump on the scanner host of scanner-to-target packets for the claim's port (service claims share the port's cost); independent of nyxr counters",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "id": "hb-kali:os"
+  },
+  {
+   "group": "pair:t-web-two-addresses",
+   "split": "tuning",
+   "kind": "asset_link",
+   "model": "nyxr-identity/v2",
+   "label_source": "native: manifest.json pair t-web-two-addresses (one container, two DHCP addresses on separate interfaces) checked by truth/*.txt keys and addresses",
+   "evidence_ref": "artifacts/identities.jsonl",
+   "truth": "same",
+   "prediction": "unknown",
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "stratum": "lan-l2-ipv4",
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:38.121195+00:00",
+    "truth_ref": "manifest.json pairs + truth/*.txt",
+    "evidence_sha256": "sha256:89af427e6160e186b3c401408bb5204e2ae343a2dd419da252c5c48f68c88671",
+    "counter_source": "tcpdump of the scan of the second address for same-asset pairs; 0 for pairs derived from already-counted scans",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "id": "t-web-two-addresses:asset_link"
+  },
+  {
+   "group": "pair:t-web-t-db-shared-cert",
+   "split": "tuning",
+   "kind": "asset_link",
+   "model": "nyxr-identity/v2",
+   "label_source": "native: manifest.json pair t-web-t-db-shared-cert (distinct containers serving the same TLS key and certificate) checked by truth/*.txt keys and addresses",
+   "evidence_ref": "artifacts/identities.jsonl",
+   "truth": "separate",
+   "prediction": "separate",
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "stratum": "lan-l2-ipv4",
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:38.121195+00:00",
+    "truth_ref": "manifest.json pairs + truth/*.txt",
+    "evidence_sha256": "sha256:89af427e6160e186b3c401408bb5204e2ae343a2dd419da252c5c48f68c88671",
+    "counter_source": "tcpdump of the scan of the second address for same-asset pairs; 0 for pairs derived from already-counted scans",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "id": "t-web-t-db-shared-cert:asset_link"
+  },
+  {
+   "group": "pair:t-mail-t-bsd-unrelated",
+   "split": "tuning",
+   "kind": "asset_link",
+   "model": "nyxr-identity/v2",
+   "label_source": "native: manifest.json pair t-mail-t-bsd-unrelated (unrelated machines) checked by truth/*.txt keys and addresses",
+   "evidence_ref": "artifacts/identities.jsonl",
+   "truth": "separate",
+   "prediction": "unknown",
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "stratum": "lan-l2-ipv4",
+   "measurement": {
+    "observed_at": "2026-12-12T12:06:54.384042+00:00",
+    "truth_ref": "manifest.json pairs + truth/*.txt",
+    "evidence_sha256": "sha256:89af427e6160e186b3c401408bb5204e2ae343a2dd419da252c5c48f68c88671",
+    "counter_source": "tcpdump of the scan of the second address for same-asset pairs; 0 for pairs derived from already-counted scans",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "id": "t-mail-t-bsd-unrelated:asset_link"
+  },
+  {
+   "group": "pair:hb-web-two-addresses",
+   "split": "holdout",
+   "kind": "asset_link",
+   "model": "nyxr-identity/v2",
+   "label_source": "native: manifest.json pair hb-web-two-addresses (one container, two DHCP addresses on separate interfaces) checked by truth/*.txt keys and addresses",
+   "evidence_ref": "artifacts/identities.jsonl",
+   "truth": "same",
+   "prediction": "same",
+   "score": 0.95,
+   "packets_tx": 84,
+   "duration_ns": 5557327872,
+   "stratum": "lan-l2-ipv4",
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:21.487683+00:00",
+    "truth_ref": "manifest.json pairs + truth/*.txt",
+    "evidence_sha256": "sha256:89af427e6160e186b3c401408bb5204e2ae343a2dd419da252c5c48f68c88671",
+    "counter_source": "tcpdump of the scan of the second address for same-asset pairs; 0 for pairs derived from already-counted scans",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "id": "hb-web-two-addresses:asset_link"
+  },
+  {
+   "group": "pair:hb-web-hb-db-shared-cert",
+   "split": "holdout",
+   "kind": "asset_link",
+   "model": "nyxr-identity/v2",
+   "label_source": "native: manifest.json pair hb-web-hb-db-shared-cert (distinct containers serving the same TLS key and certificate) checked by truth/*.txt keys and addresses",
+   "evidence_ref": "artifacts/identities.jsonl",
+   "truth": "separate",
+   "prediction": "separate",
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "stratum": "lan-l2-ipv4",
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:21.487683+00:00",
+    "truth_ref": "manifest.json pairs + truth/*.txt",
+    "evidence_sha256": "sha256:89af427e6160e186b3c401408bb5204e2ae343a2dd419da252c5c48f68c88671",
+    "counter_source": "tcpdump of the scan of the second address for same-asset pairs; 0 for pairs derived from already-counted scans",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "id": "hb-web-hb-db-shared-cert:asset_link"
+  },
+  {
+   "group": "pair:hb-mail-hb-db-shared-hostkey",
+   "split": "holdout",
+   "kind": "asset_link",
+   "model": "nyxr-identity/v2",
+   "label_source": "native: manifest.json pair hb-mail-hb-db-shared-hostkey (distinct containers with copied SSH host keys (cloned image)) checked by truth/*.txt keys and addresses",
+   "evidence_ref": "artifacts/identities.jsonl",
+   "truth": "separate",
+   "prediction": "same",
+   "score": 0.95,
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "stratum": "lan-l2-ipv4",
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:40.430639+00:00",
+    "truth_ref": "manifest.json pairs + truth/*.txt",
+    "evidence_sha256": "sha256:89af427e6160e186b3c401408bb5204e2ae343a2dd419da252c5c48f68c88671",
+    "counter_source": "tcpdump of the scan of the second address for same-asset pairs; 0 for pairs derived from already-counted scans",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "id": "hb-mail-hb-db-shared-hostkey:asset_link"
+  },
+  {
+   "group": "pair:hb-mail-hb-kali-unrelated",
+   "split": "holdout",
+   "kind": "asset_link",
+   "model": "nyxr-identity/v2",
+   "label_source": "native: manifest.json pair hb-mail-hb-kali-unrelated (unrelated machines) checked by truth/*.txt keys and addresses",
+   "evidence_ref": "artifacts/identities.jsonl",
+   "truth": "separate",
+   "prediction": "unknown",
+   "packets_tx": 0,
+   "duration_ns": 0,
+   "stratum": "lan-l2-ipv4",
+   "measurement": {
+    "observed_at": "2026-12-12T12:07:40.430639+00:00",
+    "truth_ref": "manifest.json pairs + truth/*.txt",
+    "evidence_sha256": "sha256:89af427e6160e186b3c401408bb5204e2ae343a2dd419da252c5c48f68c88671",
+    "counter_source": "tcpdump of the scan of the second address for same-asset pairs; 0 for pairs derived from already-counted scans",
+    "clock_source": "span of the claim's captured packet timestamps (host clock); whole-run monotonic elapsed kept in meta.json"
+   },
+   "id": "hb-mail-hb-kali-unrelated:asset_link"
+  }
+ ]
+}

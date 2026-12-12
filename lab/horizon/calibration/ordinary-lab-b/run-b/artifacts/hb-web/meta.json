@@ -1,0 +1,37 @@
+{
+ "connect": {
+  "argv": [
+   "scan",
+   "--service",
+   "--json",
+   "--no-progress",
+   "--db",
+   "run-b/study.db",
+   "--ports",
+   "21,22,80,443,6379,8080,9100",
+   "192.168.1.155"
+  ],
+  "started_at": "2026-12-12T12:07:21.487683+00:00",
+  "monotonic_elapsed_ns": 5863581166,
+  "rc": 0
+ },
+ "fingerprint": {
+  "argv": [
+   "scan",
+   "--tcp-mode",
+   "syn",
+   "--fingerprint",
+   "--json",
+   "--no-progress",
+   "--no-db",
+   "--interface",
+   "en0",
+   "--ports",
+   "21,22,80,443,6379,8080,9100",
+   "192.168.1.155"
+  ],
+  "started_at": "2026-12-12T12:07:29.371687+00:00",
+  "monotonic_elapsed_ns": 1432113417,
+  "rc": 0
+ }
+}

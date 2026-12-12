@@ -1,0 +1,18 @@
+{
+ "connect": {
+  "argv": [
+   "scan",
+   "--service",
+   "--json",
+   "--no-progress",
+   "--db",
+   "run-b/study.db",
+   "--ports",
+   "21,22,80,443,6379,8080,9100",
+   "192.168.1.233"
+  ],
+  "started_at": "2026-12-12T12:06:49.318784+00:00",
+  "monotonic_elapsed_ns": 3049029500,
+  "rc": 0
+ }
+}
